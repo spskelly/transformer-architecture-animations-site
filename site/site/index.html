@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Transformer architecture, animated</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./nav.css">
+<!--
+  Home page: the paper, two large cards (the 2017 design, the field guide) and one card per scene series.
+  Each series card (id series-<n>, the target of a scene page's link back) opens its first scene's page and
+  lists every scene with a link to its own page, site/scene.html?id=<id>.
+  Series cards: site/home.js (seriesCards, tests/unit/site-split.test.mjs) from scenes/manifest.json and
+  site/series-info.js. DOM: home-page.js. A field guide hash (#part= #mech= #model= #tag= #by=) forwards to
+  field-guide.html with the same hash, so links from when the guide was this page keep working.
+  body[data-series] is ready or failed (the manifest did not load; #series-note says so).
+  Serve with npm run serve and open /site/. Works offline: fonts are vendored.
+-->
+<style>
+  .wrap { max-width:1180px; margin:0 auto; padding:20px 32px 56px; display:flex; flex-direction:column; gap:32px; }
+  main.col { display:flex; flex-direction:column; gap:32px; }
+  header.top { display:flex; flex-direction:column; gap:10px; }
+  h1 { margin:8px 0 0; font-size:44px; font-weight:600; letter-spacing:-0.02em; line-height:1.1; }
+  .paper { font-size:13px; color:var(--dim); display:flex; flex-wrap:wrap; gap:4px 14px; min-height:18px; }
+  .paper a { display:inline-block; min-height:24px; line-height:24px; }
+  .lede { margin:0; font-size:17px; line-height:1.55; color:var(--ink2); max-width:760px; }
+  .bigs { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:16px; }
+  a.big { display:flex; flex-direction:column; gap:8px; padding:22px 24px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); text-decoration:none; transition:border-color .15s; }
+  a.big:hover { border-color:var(--accent); }
+  a.big b { font-size:22px; font-weight:600; color:var(--accent); }
+  a.big span { font-size:14px; line-height:1.5; color:var(--ink2); }
+  h2 { margin:0; font-size:22px; font-weight:600; }
+  .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 12px; }
+  .note { margin:0; font-size:13px; color:var(--dim); line-height:1.5; }
+  section { display:flex; flex-direction:column; gap:14px; }
+  .series { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:16px; }
+  .card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:var(--panel2); overflow:hidden; min-width:0; }
+  .card a { display:flex; flex-direction:column; color:var(--ink); text-decoration:none; }
+  .card a:hover h3 { color:var(--accent); }
+  .card img, .card .noimg { display:block; width:100%; height:auto; aspect-ratio:16 / 9; background:#05080c; border-bottom:1px solid var(--line); }
+  .card h3 { margin:0; padding:14px 16px 0; font-size:16px; font-weight:600; line-height:1.35; }
+  .card .summary { margin:0; padding:8px 16px 0; font-size:14px; line-height:1.5; color:var(--ink2); }
+  .card .facts { margin:0; padding:10px 16px 4px; font-size:12px; color:var(--dim); }
+  .card ol.scenes { list-style:none; margin:6px 0 0; padding:4px 8px 12px; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .card ol.scenes a { display:flex; flex-direction:row; align-items:baseline; gap:10px; min-height:32px; padding:5px 8px; border-radius:6px; font-size:14px; line-height:1.35; color:var(--ink2); }
+  .card ol.scenes a:hover { background:var(--panel); color:var(--accent); }
+  .card ol.scenes .num, .card ol.scenes .rt { font-size:12px; color:var(--dim); flex:none; }
+  .card ol.scenes .t { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+  .card ol.scenes a:hover .num { color:var(--accent); }
+  footer { border-top:1px solid var(--line); padding-top:16px; font-size:12px; line-height:1.6; color:var(--dim); }
+  @media (max-width: 600px) {
+    .wrap { padding:14px 14px 40px; gap:26px; }
+    main.col { gap:26px; }
+    h1 { font-size:32px; }
+    .lede { font-size:15px; }
+    a.big { padding:18px; }
+  }
+</style>
+<script type="module" src="./home-page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="site" aria-label="Site"><a href="./index.html" aria-current="page">Home</a><a href="./design.html">The 2017 design</a><a href="./field-guide.html">Field guide</a></nav>
+  <main id="main" class="col">
+  <header class="top">
+    <h1 id="title">Attention Is All You Need</h1>
+    <div class="paper mono" id="paper"></div>
+    <p class="lede">The transformer from the 2017 paper, drawn part by part, and the changes to each part checked since. Short animated scenes show how a model computes, what experiments found inside one, and what a small one can learn.</p>
+  </header>
+
+  <div class="bigs">
+    <a class="big" href="./design.html"><b>The 2017 design</b><span>The grid and the paper figure side by side. Pick one of the nine parts to see what the paper said about it.</span></a>
+    <a class="big" href="./field-guide.html"><b>Field guide</b><span>A timeline of the changes since, model cards and an index of every mechanism, with the evidence behind each value.</span></a>
+  </div>
+
+  <section aria-labelledby="h-series">
+    <div class="head"><h2 id="h-series">Scenes</h2><span class="note">Each scene has its own page. A series card opens its first scene; its list opens any one.</span></div>
+    <p id="series-note" class="note" hidden>The scene list did not load, so the series cannot be shown.</p>
+    <div class="series" id="series"></div>
+  </section>
+  </main>
+
+  <footer>Built from the fact sheets in docs/field-guide and docs/storyboards. Stills are single frames of the scenes, dark theme.</footer>
+</div>
+</body>
+</html>

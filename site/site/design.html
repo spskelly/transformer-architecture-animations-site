@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The 2017 design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./nav.css">
+<!--
+  The 2017 design: the transformer of "Attention Is All You Need" drawn as a grid and as the paper's figure,
+  the nine parts, and a panel for the selected part with a link to its lineage in the field guide.
+  Data: site/field-guide-data.js. Logic: site/field-guide.js (designPart, designPanel, view). Drawings:
+  site/field-guide-drawing.js. DOM: design-page.js.
+    #part=<id>   the selected part; any other key, and an unknown or hostile value, selects nothing
+  body[data-state] is loading, ready or problems (the data check failed; nothing else is drawn).
+  Serve with npm run serve and open /site/design.html. Works offline: fonts are vendored.
+-->
+<style>
+  html, body { overflow-x:clip; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .wrap { max-width:1360px; margin:0 auto; padding:18px 28px 36px; display:flex; flex-direction:column; gap:16px; }
+  main.col { display:flex; flex-direction:column; gap:16px; }
+  header.top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; }
+  h1 { margin:0; font-size:28px; font-weight:600; letter-spacing:-0.01em; }
+  .note { margin:0; font-size:13px; color:var(--dim); line-height:1.5; }
+
+  .layout { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px 20px; align-items:stretch; }
+  .side { display:contents; }
+  .partsbox { grid-column:1 / -1; order:0; }
+  .panel { grid-column:1 / -1; order:1; border:1px solid var(--line); border-left:3px solid var(--c, var(--line)); border-radius:10px; background:var(--panel); padding:14px 18px; display:grid; grid-template-columns:auto auto 1fr auto; grid-template-rows:auto 1fr; align-items:baseline; gap:8px 14px; min-height:112px; }
+  .layout > section.box { order:2; }
+  .side > figure.box { order:3; }
+
+  .box { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:16px 18px; min-width:0; display:flex; flex-direction:column; }
+  .svgbox { overflow-x:auto; overflow-y:hidden; }
+  #grid svg { display:block; width:520px; height:auto; margin:0 auto; } /* the hit rects are 24 units tall: never draw the grid below 1:1 */
+  #figure { margin-top:auto; }
+  #figure svg { display:block; width:100%; max-width:520px; height:auto; margin:0 auto; }
+  figure { margin:0; }
+  /* which drawing is which (owner feedback, 2026-12-04, then 18:1x "more clear labels"): an h2 on each box, the same
+     size, colored apart (the paper's in its figure gold with a solid rule, the interpretation in the accent with a
+     dashed rule), and the caption under it */
+  .label { margin:0 0 6px; padding-left:10px; font-size:17px; font-weight:600; line-height:1.3; }
+  .label.paper { color:#f0cf8c; border-left:3px solid #f0cf8c; }
+  .label.ours { color:var(--accent); border-left:3px dashed var(--accent); }
+  .caption { font-size:13px; line-height:1.45; color:var(--ink2); margin:0 0 12px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+  .caption .dim { color:var(--dim); }
+  .caption a { display:inline-block; min-height:24px; line-height:24px; }
+  .catalog { margin:8px 0 0; font-size:12px; color:var(--dim); line-height:1.45; }
+  svg text { font-family:'JetBrains Mono', ui-monospace, Consolas, monospace; font-size:12.5px; fill:var(--ink2); }
+  svg text.small { font-size:11px; fill:var(--dim); }
+  svg .mk { stroke:var(--c); fill:var(--c); fill-opacity:.12; stroke-width:1.3; transition:opacity .15s, fill-opacity .15s; }
+  svg path.mk { fill:none; stroke-opacity:.78; }
+  svg path.mk.on, svg path.mk.lit { stroke-opacity:1; }
+  svg path.mk.closed { fill:var(--c); fill-opacity:1; }
+  svg .mk.dashed { stroke-dasharray:4 3; }
+  svg .mk.on, svg .mk.lit { stroke-width:2.2; fill-opacity:.38; }
+  svg path.mk.on, svg path.mk.lit { fill-opacity:0; }
+  svg path.mk.closed.on, svg path.mk.closed.lit { fill-opacity:1; }
+  svg text.on, svg text.lit { fill:var(--c); font-weight:600; }
+  svg .under { fill:var(--bg); stroke:none; }
+  svg .hit { fill:transparent; stroke:none; cursor:pointer; outline:none; }
+  #grid svg .hit:hover { stroke:var(--c); stroke-opacity:.5; stroke-width:1; }
+  #grid svg .hit:focus-visible { stroke:var(--c); stroke-width:2; stroke-dasharray:4 3; }
+  #grid svg .hit.sel { stroke:var(--c); stroke-width:1.5; }
+  svg .mk, svg text { cursor:pointer; }
+
+  .parts { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 8px; }
+  .parts li { display:flex; }
+  .parts button { min-height:32px; text-align:left; display:inline-flex; align-items:center; gap:6px; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:12.5px; white-space:nowrap; transition:opacity .15s, border-color .15s; }
+  .parts button:hover { border-color:var(--line2); }
+  .parts button[aria-pressed="true"] { border-color:var(--c); background:var(--chip); }
+  .parts .n { font-size:10.5px; color:var(--dim); white-space:nowrap; }
+  .sw { display:inline-block; flex:none; width:10px; height:10px; border-radius:2px; }
+
+  .panel h2 { grid-column:1; grid-row:1; margin:0; font-size:19px; font-weight:600; color:var(--c); }
+  .panel .when { grid-column:2; grid-row:1; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); }
+  .panel .when.absent { color:var(--amber); }
+  .panel p { grid-column:1 / -1; grid-row:2; margin:0; font-size:14px; line-height:1.5; max-width:none; }
+  .panel .hint { grid-row:1 / span 2; align-self:center; color:var(--dim); }
+  .meta-row { grid-column:3; grid-row:1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:12px; color:var(--dim); }
+  .tag { font-size:10px; padding:2px 6px; border-radius:4px; white-space:nowrap; }
+  .count { color:var(--ink2); }
+  .panel a { grid-column:4; grid-row:1; justify-self:end; display:inline-flex; align-items:center; min-height:28px; font-size:14px; white-space:nowrap; }
+
+  .scrollhint { display:none; }
+  @media (max-width: 1140px) {
+    .layout { grid-template-columns:minmax(0, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .panel { display:flex; flex-direction:column; align-items:flex-start; min-height:0; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding:12px 14px 32px; }
+    .scrollhint { display:block; margin:0 0 6px; }
+    .box { padding:10px; }
+    /* the panel sits directly under the grid, so a grid pick shows its text without a long scroll
+       (review of the site split, 2026-12-04) */
+    .layout { display:flex; flex-direction:column; align-items:stretch; gap:14px; }
+    .layout > section.box { order:0; }
+    .panel { order:1; }
+    .side > figure.box { order:2; }
+    .partsbox { order:3; }
+    .parts button { white-space:normal; }
+    #figure svg { max-width:340px; margin:0 auto; }
+    h1 { font-size:24px; }
+  }
+</style>
+<script type="module" src="./design-page.js"></script>
+</head>
+<body data-state="loading">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="site" aria-label="Site"><a href="./index.html">Home</a><a href="./design.html" aria-current="page">The 2017 design</a><a href="./field-guide.html">Field guide</a></nav>
+  <main id="main" class="col">
+  <header class="top">
+    <h1>The 2017 design</h1>
+    <p class="note">The paper's original figure, and my interpretation of it as a grid. Pick a part in either drawing or in the list; Escape clears.</p>
+  </header>
+
+  <div class="problems" id="problems" role="alert" hidden><h2>The data failed its check, so the drawings are not shown</h2><ul id="problem-list"></ul></div>
+
+  <div class="layout" id="layout">
+    <section class="box" aria-labelledby="grid-h"><h2 class="label ours" id="grid-h"></h2><p class="caption" id="grid-caption"></p><p class="scrollhint note">The drawing scrolls sideways; it opens on the labeled side.</p><div class="svgbox" id="grid" role="region" tabindex="0" aria-label="The grid drawing; scrolls sideways on narrow screens"></div></section>
+    <div class="side">
+      <figure class="box" aria-labelledby="figure-h"><figcaption><h2 class="label paper" id="figure-h"></h2><p class="caption" id="figure-caption"></p></figcaption><div id="figure"></div></figure>
+      <div class="partsbox"><ul class="parts" id="parts" aria-label="The nine parts"></ul><p class="catalog" id="catalog-note" hidden></p></div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+  </main>
+</div>
+</body>
+</html>

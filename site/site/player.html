@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<!-- No static fonts.css link: a stalled stylesheet in <head> would block the module script below.
+     core/runner.js inserts vendor/fonts/fonts.css itself and waits for it at most FONTS_CSS_TIMEOUT_MS. -->
+<!--
+  Single-scene player.
+    ?scene=<id>    looked up in /scenes/manifest.json (run npm run manifest first)
+    ?src=<path>    a scene module path under the site root, for development and tests
+    &theme=dark|light   &track=plain|detail   &t=<seconds> (freeze there)   &ui=0 (no chrome)   &autoplay=0
+  Export hooks: window.renderAt(t) and window.DURATION. body[data-state] is loading, ready or error.
+-->
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#05080c; color:#dcecf5; font-family:Inter, system-ui, 'Segoe UI', sans-serif; }
+  #stage { position:fixed; inset:0; }
+  .page-error { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:min(640px,86vw); padding:24px 28px; border:1px solid rgba(111,138,155,.5); border-radius:6px; background:rgba(5,8,12,.92); color:#dcecf5; font-size:16px; line-height:1.5; z-index:10; }
+  .page-error[hidden] { display:none; }
+  .page-error h1 { margin:0 0 10px; font-family:'JetBrains Mono', ui-monospace, Consolas, monospace; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:#ffb347; }
+  .page-error pre { margin:0; white-space:pre-wrap; word-break:break-word; font-family:'JetBrains Mono', ui-monospace, Consolas, monospace; font-size:13px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three/three.module.js",
+  "three/addons/": "../vendor/three/addons/",
+  "core": "../core/index.js",
+  "core/": "../core/"
+} }
+</script>
+</head>
+<body data-state="loading">
+<div id="stage"></div>
+<div id="webgl-error" class="page-error" role="alert" hidden><h1>WebGL unavailable</h1><p></p></div>
+<div id="scene-error" class="page-error" role="alert" hidden><h1>Scene could not be shown</h1><pre></pre></div>
+<script type="module">
+import { mountScene } from '../core/runner.js';
+import { mountPlayer, parsePlayerParams, loadScene, loadSceneData } from '../core/player.js';
+
+const showError = (id, message) => {
+  const box = document.getElementById(id);
+  box.querySelector('p, pre').textContent = message;
+  box.hidden = false;
+  document.body.dataset.state = 'error';
+};
+
+const params = parsePlayerParams(location.search);
+for (const w of params.warnings) console.warn(w);
+
+try {
+  // Old ids are a convenience: only a ?scene= link needs them, and a failed load must not break live ids.
+  let aliases = null;
+  if (params.scene) {
+    try { aliases = (await import('./aliases.js')).ID_ALIASES; } catch (e) { console.warn('site/aliases.js did not load; old scene ids will not resolve.', e); }
+  }
+  const scene = await loadScene(params, { aliases });
+  const data = await loadSceneData(scene); // data/series2.json for series 2, null for series 1
+  const runner = await mountScene({ container: document.getElementById('stage'), scene, theme: params.theme, data: data ?? undefined });
+  const player = mountPlayer(runner, scene, {
+    root: document.body,
+    ui: params.ui,
+    autoplay: params.autoplay,
+    t: params.t,
+    onError: (e) => { console.error(e); showError('scene-error', e && e.message ? e.message : String(e)); },
+  });
+  window.renderAt = player.renderAt;
+  window.DURATION = runner.duration;
+  window.__runner = runner;
+  window.__player = player;
+  document.body.dataset.state = 'ready';
+} catch (e) {
+  if (e && e.code === 'WEBGL_UNAVAILABLE') {
+    console.warn(e.message);
+    showError('webgl-error', e.message);
+  } else {
+    console.warn(e);
+    showError('scene-error', e && e.message ? e.message : String(e));
+  }
+}
+</script>
+</body>
+</html>

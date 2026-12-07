@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenes moved</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<!--
+  The old scene browser address. Each scene now has its own page (owner feedback 2026-12-04):
+  scenes-redirect.js sends #<scene id> to scene.html?id=<scene id> when the id is well formed, and
+  anything else to the home page. Without scripts the link below goes home.
+-->
+<style>
+  body { margin:0; background:#0e1116; color:#e6edf3; font:15px/1.6 Inter, system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:32px 20px; }
+  a { color:#5cc8e6; }
+</style>
+<script type="module" src="./scenes-redirect.js"></script>
+</head>
+<body>
+<main>
+  <p>Each scene now has its own page. <a href="./index.html">Go to the home page</a> to pick one.</p>
+</main>
+</body>
+</html>

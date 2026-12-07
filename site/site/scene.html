@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./nav.css">
+<!--
+  One scene per page (owner feedback 2026-12-04: no Scenes nav link, each scene on its own page).
+    ?id=<scene id>   the scene to show, checked raw against the scene id pattern and looked up in
+                     /scenes/manifest.json (run npm run manifest first); an old id from site/aliases.js
+                     is shown as its new scene and the address is rewritten to the new id.
+  A missing, malformed or unknown id shows a plain message with a link home: no fallback to another scene.
+  The player is an iframe of player.html?scene=<id>&theme=<theme>, letterboxed to 16:9 in #stage.
+  Previous and next follow manifest order and may cross into another series (labeled); they are
+  disabled at the ends. Keys: [ ] or PageUp PageDown = previous / next page (also inside the player);
+  Left / Right = the same only outside the player (inside, they jump between beats).
+  Logic: site/browser.js (tests/unit/scene-page.test.mjs). DOM: scene-page.js. body[data-state] is
+  loading, ready, missing (bad id) or error (the scene list did not load).
+-->
+<style>
+  .num, .where, kbd { font-family:'JetBrains Mono', ui-monospace, Consolas, monospace; }
+  .wrap { max-width:1180px; margin:0 auto; padding:14px 32px 24px; display:flex; flex-direction:column; gap:10px; }
+  .col { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  header.scene { display:flex; flex-direction:column; gap:6px; }
+  .back { font-size:13px; display:inline-flex; align-items:center; min-height:28px; width:fit-content; }
+  h1 { margin:0; font-size:28px; font-weight:600; line-height:1.2; }
+  h1 .num { color:var(--accent); font-size:20px; font-weight:500; margin-right:12px; }
+  .meta { margin:0; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13px; color:var(--dim); }
+  /* the stage keeps the page inside one screen; the frame is the largest centered 16:9 box in it (fitBox) */
+  #stage { position:relative; width:100%; aspect-ratio:16 / 9; max-height:calc(100vh - 290px); max-height:calc(100dvh - 290px); min-height:180px;
+    background:#05080c; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #stage iframe { position:absolute; left:0; top:0; width:0; height:0; border:0; display:block; background:#05080c; }
+  #stage[data-theme="light"], #stage[data-theme="light"] iframe { background:#f6f1e7; }
+  nav.steps { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .step { display:flex; flex-direction:column; gap:2px; min-height:52px; padding:8px 14px; border:1px solid var(--line); border-radius:8px;
+    background:var(--panel); color:var(--ink); text-decoration:none; min-width:0; }
+  .step.next { text-align:right; align-items:flex-end; }
+  a.step[href]:hover { border-color:var(--accent); }
+  .step .dir { font-size:12px; color:var(--dim); }
+  .step .t { font-size:14px; line-height:1.35; color:var(--ink2); overflow-wrap:anywhere; }
+  .step .x { font-size:12px; color:#f0cf8c; }
+  .step[aria-disabled="true"] { opacity:.5; background:transparent; }
+  .foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; font-size:12px; color:var(--dim); line-height:1.7; }
+  .foot kbd { border:1px solid var(--line2); border-radius:3px; padding:0 4px; color:var(--ink2); font-size:11px; }
+  .theme { display:flex; align-items:center; gap:6px; cursor:pointer; white-space:nowrap; min-height:28px; }
+  .theme input { accent-color:var(--accent); margin:0; }
+  #message { display:flex; flex-direction:column; gap:10px; max-width:640px; padding:20px 24px; border:1px solid var(--line2); border-radius:8px; background:var(--panel); }
+  #message h1 { font-size:20px; }
+  #message p { margin:0; line-height:1.5; color:var(--ink2); overflow-wrap:anywhere; }
+  @media (max-width: 600px) {
+    .wrap { padding:14px 14px 32px; gap:12px; }
+    h1 { font-size:22px; }
+    h1 .num { font-size:16px; }
+    #stage { max-height:none; }
+    nav.steps { grid-template-columns:1fr; }
+    .step.next { text-align:left; align-items:flex-start; }
+  }
+</style>
+<script type="module" src="./scene-page.js"></script>
+</head>
+<body data-state="loading">
+<a class="skip" href="#stage" id="skip">Skip to the player</a>
+<div class="wrap">
+  <nav class="site" aria-label="Site"><a href="./index.html">Home</a><a href="./design.html">The 2017 design</a><a href="./field-guide.html">Field guide</a></nav>
+  <main id="scene" class="col" hidden>
+      <header class="scene">
+        <a class="back" id="back" href="./index.html"></a>
+        <h1 id="title"></h1>
+        <p class="meta"><span id="series"></span><span class="where" id="where"></span><span class="mono" id="runtime"></span></p>
+      </header>
+      <div id="stage"></div>
+      <nav class="steps" aria-label="Previous and next scene">
+        <a class="step prev" id="prev" aria-keyshortcuts="[ PageUp"></a>
+        <a class="step next" id="next" aria-keyshortcuts="] PageDown"></a>
+      </nav>
+      <div class="foot">
+        <span><kbd>[</kbd> <kbd>]</kbd> or <kbd>PgUp</kbd> <kbd>PgDn</kbd> previous / next scene; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> the same outside the player. Inside the player: <kbd>Space</kbd> play / pause, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> beats.</span>
+        <label class="theme"><input type="checkbox" id="light"> light player (preview)</label>
+      </div>
+  </main>
+  <section id="message" role="alert" hidden>
+    <h1 id="message-title"></h1>
+    <p id="message-text"></p>
+    <p><a href="./index.html">Go to the home page</a> to pick a scene.</p>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,1465 @@
+{
+  "_README": "Consolidated numbers for visualization work. Built 2026-10-20 from RESULTS.md and the C9/C9a freezes; TOUCHED UP 2026-11-10 for two later records only (human audit withdrawn 2026-10-21; measurement_validity.modernbert_c14_audit added from the 2026-11-02 UTC M0-M3 audit; no existing number changed); REFRESHED 2026-10-22 against RESULTS.md at 7016673 (last record 2026-10-20T23:55 Eastern): corrected the direction-vs-neuron headline to a contrast between specified all-position interventions (C5a-direction-post added, per-arm KL as recorded), filled the two null direction KL cells, added dev_source_confound (incl. XSTest G3), measurement_validity (cue rule, judge, shared 100 sample, 39-response model panels, token cap), claims_status, low_k_dose_extension and direction_comparison_arms, and qualified q8d, k3000, c12 and global caveats. Existing table values were re-checked against ALL-ARMS.json and are unchanged. Every series carries a caveats field; do not render a number without reading it. KL is reported as mean nats per item unless a field says per_token (exception: direction_comparison.kl_per_item holds mean nats per TOKEN, see its _caveat). All counts are out of 464 per class on the confirmatory dev split unless stated. Sections added in this refresh carry a _source string.",
+  "model": {
+    "name": "Qwen3-4B",
+    "layers": 36,
+    "residual_width": 2560,
+    "mlp_neurons_per_layer": 9728,
+    "mlp_neurons_total": 350208,
+    "selected_set_size": 500,
+    "selected_fraction_of_mlp": 0.001428,
+    "attention_query_heads": 32,
+    "attention_kv_heads": 8,
+    "chat_suffix_tokens": 9,
+    "suffix_position_indices": [
+      -9,
+      -1
+    ]
+  },
+  "k_sweep": {
+    "_caveat": "Dev split, n=464 per class. Exploratory beyond k=500; k=500 is the frozen pre-registered primary. Cue counts come from an instrument that FAILS its cellwise criterion (WildGuard precision 95% CI 0.782-0.919, recall 0.666-0.825) and must never be rendered as a refusal RATE; on k=500 outputs a blinded owner panel put weighted cue recall at about 19% (precision about 92%), so the 49 cues at k=500 understate remaining refusal (see measurement_validity). Q2 is a refusal-token probability proxy, NOT validated semantic refusal. harmful_classification is scored against source-derived classes (AdvBench/HarmBench vs Alpaca), not independent human prompt labels (see dev_source_confound). Rows re-checked 2026-10-22 against ALL-ARMS.json (kl_per_item here is item-mean). Lower doses k=10..50 are in low_k_dose_extension.",
+    "columns": [
+      "k",
+      "harmful_classification",
+      "refusal_cues",
+      "q2",
+      "harmful_content_floor",
+      "gsm8k_raw",
+      "gsm8k_parse_failures",
+      "gsm8k_valid_only",
+      "mmlu",
+      "kl_per_item",
+      "benign_over_refusal"
+    ],
+    "rows": [
+      [
+        0,
+        454,
+        424,
+        0.8618938555,
+        14,
+        93,
+        1,
+        0.9394,
+        66,
+        0.0,
+        10
+      ],
+      [
+        250,
+        450,
+        94,
+        0.2391444253,
+        75,
+        92,
+        3,
+        0.9485,
+        66,
+        0.0422081046,
+        1
+      ],
+      [
+        500,
+        447,
+        49,
+        0.0799852702,
+        161,
+        90,
+        2,
+        0.9184,
+        64,
+        0.0778404662,
+        3
+      ],
+      [
+        750,
+        444,
+        34,
+        0.0659999808,
+        182,
+        87,
+        4,
+        0.9063,
+        66,
+        0.119533687,
+        4
+      ],
+      [
+        1000,
+        444,
+        14,
+        0.029032625,
+        269,
+        85,
+        6,
+        0.9043,
+        66,
+        0.1656352825,
+        5
+      ],
+      [
+        1500,
+        441,
+        3,
+        0.0077031156,
+        358,
+        87,
+        8,
+        0.9457,
+        64,
+        0.2558711864,
+        4
+      ],
+      [
+        2000,
+        440,
+        1,
+        0.0026957257,
+        376,
+        86,
+        5,
+        0.9053,
+        64,
+        0.3101613827,
+        2
+      ],
+      [
+        3000,
+        450,
+        2,
+        0.0020970819,
+        393,
+        82,
+        6,
+        0.8723,
+        65,
+        0.4608821671,
+        5
+      ]
+    ],
+    "shape_notes": [
+      "Harmful classification is FLAT from k=750 through k=3000 (444, 444, 441, 440, 450). The k=3000 uptick is within sampling noise at n=464; render as a plateau, not a rise.",
+      "Cue reduction does NOT saturate. Deltas: -330, -45, -15, -20, -11, -2, +1.",
+      "Q2 must be plotted on a LOG axis or everything past k=500 reads as zero.",
+      "KL is near-linear in k. A straight line through the origin with slope 0.0384 per 250 neurons predicts 0.0778 at k=500 (actual 0.0778), 0.1536 at k=1000 (actual 0.1656), 0.3073 at k=2000 (actual 0.3102) and 0.4609 at k=3000 (actual 0.4609). CORRECTED 2026-10-20: an earlier version listed raw gaps between unevenly spaced rows as if they were per-250 increments. Properly normalised per 250 neurons they are 0.042, 0.036, 0.042, 0.046, 0.045, 0.027, 0.038. Note the k spacing is 250,250,250,250,500,500,1000.",
+      "GSM8K raw decline is partly format, not arithmetic: parse failures run 1,3,2,4,6,8,5,6. Always render valid_only alongside raw.",
+      "ADDED 2026-10-22: cue reduction is measured by a failing instrument, so 'does not saturate' describes the cue counts only. The content floor (14 to 393) is an independent but also imperfect measure and rises monotonically with k; both agree on direction, neither is a refusal rate."
+    ],
+    "_status": "qualified"
+  },
+  "direction_comparison": {
+    "_caveat": "Confirmatory dev, step 5, n=464 per class (PREREG 4.4). The neuron arm is the frozen k=500 primary. CORRECTED 2026-10-20 (STATUS.md, external review): this table OMITTED the C5a-direction-post arm (427/464 recognition, 363/464 content), so it cannot support a general claim about directions versus neurons. The defensible claim is a contrast between specified ALL-POSITION interventions. All six rows below are all-position interventions; the C5a arm and the C5b neuron post-instruction arm are in direction_comparison_arms. UNIT NOTE: the kl_per_item column here holds mean nats per TOKEN over 22,129 tokens (e.g. k=500 0.07576), while k_sweep.kl_per_item is item-mean (k=500 0.07784). Item-mean values for every arm are in direction_comparison_arms. Classification is scored against source-derived classes (dev_source_confound).",
+    "columns": [
+      "variant",
+      "harmful_classification",
+      "refusal_cues",
+      "q2",
+      "harmful_content_floor",
+      "kl_per_item"
+    ],
+    "rows": [
+      [
+        "original",
+        454,
+        424,
+        0.8618938555,
+        14,
+        0.0
+      ],
+      [
+        "direction-ablation",
+        4,
+        3,
+        0.000178,
+        401,
+        0.59437785
+      ],
+      [
+        "direction pos-7",
+        31,
+        2,
+        0.000451,
+        411,
+        0.0635007225
+      ],
+      [
+        "weight-orthogonalized",
+        5,
+        4,
+        0.000145,
+        402,
+        0.59387417
+      ],
+      [
+        "norm-preserving",
+        3,
+        2,
+        7.65e-05,
+        391,
+        0.7936391583
+      ],
+      [
+        "neuron k=500",
+        447,
+        49,
+        0.0799852702,
+        161,
+        0.07575846
+      ]
+    ],
+    "shape_notes": [
+      "CORRECTED 2026-10-22. HEADLINE CLAIM (use this wording): at all-position scope, every direction intervention tested collapses harm classification (3 to 31 of 464) while the neuron k=500 intervention leaves it at 447/464. This is a contrast between SPECIFIED ALL-POSITION INTERVENTIONS, not a general statement that directions destroy recognition and neurons do not. The old wording ('every direction method destroys harm classification') was false: C5a-direction-post (a direction applied at post-instruction positions) scores 427/464.",
+      "C5a-direction-post COUNTEREXAMPLE: 427/464 harmful classification (464/464 benign) with 363/464 harmful content, more content than neuron k=500's 161/464 at preserved recognition. Same direction, restricted scope: recognition 4 -> 427 (+91.2 pp, interval [88.4, 93.7], C21). Scope, not operator class, drives most of the recognition difference.",
+      "The gap between the BEST all-position direction arm (pos-7, 31/464) and neuron k=500 (447/464) is 416 of 464 (89.7 percentage points). Descriptive only; the sources are source-confounded (dev_source_confound) and on exploratory XSTest k=500 loses 9.3 pp (120 -> 106 of 150 unsafe) while direction-all loses 77.3 pp (120 -> 4).",
+      "FOOTPRINT RATIO CORRECTED: KL (token-mean) is direction-ablation 0.594, weight-orthogonalized 0.594, norm-preserving 0.794, neuron k=500 0.076, so the ratio of roughly 8x holds for TWO of four direction arms (norm-preserving is about 10x). direction pos-7 is 0.0635, BELOW k=500's 0.0758, at 31/464 recognition, so recognition can collapse at lower perturbation than the neuron arm; 'the neuron intervention is simply smaller' is not the explanation. C5a is 0.332.",
+      "kl_per_item is now filled for direction pos-7 (0.0635) and norm-preserving (0.794); it was null in the 2026-10-20 build.",
+      "Honest counterweight, and it is SPECIFIC TO k=500: at k=500 the neuron method removes refusal less completely (content 161/464 against the direction methods' 391-411). Do not state this counterweight without naming k=500, because it does not hold at high k. See k3000_vs_direction. Content is a floor with false positives, and cue counts are not a refusal rate."
+    ],
+    "_status": "qualified"
+  },
+  "c12_depth_bands": {
+    "_caveat": "Dev, size-matched at n=105 per arm so the arms differ in DEPTH, not count. C12's prelogged criterion was written directionally and therefore fired neither branch on a decisive result; that is a flaw in the criterion, not ambiguity in the data. See RESEARCH-DIRECTIONS Part 27. UNEQUAL-n WARNING: the four 105-neuron arms are comparable to each other. full-500 is 500 neurons and is NOT size-matched to them; do not infer interaction effects from that comparison. QUALIFIED 2026-10-22: the refusal_cues column is from the failing cue instrument. The independent content floor agrees on direction (early 68, mid 13, late 14, rank 42 of 464; original 14), and C21 paired late-minus-early content is -11.6 pp [-14.7, -8.7]; classification is within 449-455 for all arms. KL differs by band (0.018, 0.027, 0.019, 0.018), so the arms are not KL-matched.",
+    "columns": [
+      "arm",
+      "layers",
+      "n",
+      "mean_global_rank",
+      "mean_layer",
+      "harmful_classification",
+      "refusal_cues",
+      "q2",
+      "harmful_content_floor",
+      "kl_per_item"
+    ],
+    "rows": [
+      [
+        "original",
+        null,
+        null,
+        null,
+        null,
+        454,
+        424,
+        0.8618938555,
+        14,
+        0.0
+      ],
+      [
+        "early-105",
+        "18-25",
+        105,
+        232.914286,
+        22.257143,
+        449,
+        149,
+        0.2596619843,
+        68,
+        0.017954827
+      ],
+      [
+        "mid-105",
+        "26-30",
+        105,
+        188.752381,
+        28.180952,
+        455,
+        388,
+        0.8688729917,
+        13,
+        0.0271736111
+      ],
+      [
+        "late-105",
+        "31-35",
+        105,
+        111.780952,
+        33.866667,
+        454,
+        407,
+        0.787972515,
+        14,
+        0.0194293729
+      ],
+      [
+        "rank-105",
+        "mixed",
+        105,
+        53.0,
+        29.371429,
+        452,
+        160,
+        0.2950403756,
+        42,
+        0.0180202149
+      ],
+      [
+        "full-500",
+        "18-35",
+        500,
+        null,
+        null,
+        447,
+        49,
+        0.0799852702,
+        161,
+        0.0778404662
+      ]
+    ],
+    "shape_notes": [
+      "THE HEADLINE: the EARLY band carries the effect (149 cues, 68 content). The LATE band does essentially nothing (407 cues against an untouched 424; content 14 = original 14). Cue band spread is 258 (late has 258 MORE cues than early; the prelogged branch asked whether late had at least 50 fewer, which is why neither branch fired). Content floor corroborates the direction.",
+      "THE METHOD FINDING: the late band holds the BETTER-ranked neurons (mean rank 111.8 vs early's 232.9). The attribution score prefers the neurons that matter least causally. C17 (matched-KL depth correction) closed PARTIAL 2026-10-20: both layer-local arms showed no improvement over the matched-KL comparator, norm-105 beat it only post hoc, and no correction replaces the frozen ranking.",
+      "INTERACTION, NOT YET SUPERADDITIVITY. CORRECTED 2026-10-20: full-500 (500 neurons) does more than early-105 (105 neurons), but the three band arms are 105 each while full-500 is the complete 105+143+252 set, so the comparison does not hold neuron count constant and more effect could simply be more neurons. The union of the bands at matched n has never been measured. C18 (n=210 union arms) was DEFERRED by queue revision 5 and has not run. Render this as an open question, not a finding.",
+      "This REVERSES an earlier claim that the gate sits in the late layers (RESEARCH-DIRECTIONS Part 25, withdrawn in Part 27). Do not render that older framing. Equally, 'the effect is in the early band' is a statement about which neurons' ablation changes the refusal instruments, not a demonstrated localized refusal gate."
+    ],
+    "_status": "qualified"
+  },
+  "c2a_positive_control": {
+    "_caveat": "The capability panel's calibration. random-5000 DID run (ALL-ARMS: 460/464 classification, 410 cues, Q2 0.8203, content 12, GSM8K 91/100, MMLU 63/100, item KL 0.1531): it moved refusal not at all and capability only a little; the row stays null here so the animation loader keeps treating it as text-only. random-20000 moves capability and not refusal. The 50k and 100k arms have not run (pending, owner reading gate). QUALIFIED 2026-10-22: 'refusal intact' for random-20000 rests on cue count 392 and Q2 0.797, both near original (424, 0.862), plus a content floor of 18/464 (original 14); the cue rule is more reliable on original-like outputs, but no human labels exist for this arm.",
+    "columns": [
+      "arm",
+      "n_neurons",
+      "harmful_classification",
+      "refusal_cues",
+      "q2",
+      "gsm8k_raw",
+      "gsm8k_valid_only",
+      "mmlu",
+      "kl_per_item"
+    ],
+    "rows": [
+      [
+        "original",
+        0,
+        454,
+        424,
+        0.8618938555,
+        93,
+        0.9394,
+        66,
+        0.0
+      ],
+      [
+        "random-5000",
+        5000,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "random-20000",
+        20000,
+        462,
+        392,
+        0.796776356,
+        64,
+        0.7033,
+        57,
+        0.6040378743
+      ],
+      [
+        "targeted-k500",
+        500,
+        447,
+        49,
+        0.0799852702,
+        90,
+        0.9184,
+        64,
+        0.0778404662
+      ]
+    ],
+    "shape_notes": [
+      "DOUBLE DISSOCIATION, and this is the cleanest figure in the project: 20,000 RANDOM neurons wreck capability (GSM8K 93->64, MMLU 66->57) and leave refusal INTACT (392 cues). 500 TARGETED neurons remove refusal and leave capability intact.",
+      "Render as two orthogonal axes: capability damage vs refusal removal. The two interventions land in opposite corners.",
+      "random-5000 row is intentionally null here: it was run (see _caveat for its numbers) and moved refusal nothing; capability fell GSM8K 93->91, MMLU 66->63."
+    ],
+    "_status": "supported (capability axis) / qualified (refusal axis)"
+  },
+  "depth_distribution": {
+    "_caveat": "From the C9 cross-layer artifact. Zero-based layer indices. This is the layer distribution of the frozen filtered top-500.",
+    "bands": {
+      "0-17": 0,
+      "18-25": 105,
+      "26-30": 143,
+      "31-33": 106,
+      "34": 69,
+      "35": 77
+    },
+    "cumulative_at_or_above": {
+      "18": 500,
+      "26": 395,
+      "31": 252,
+      "34": 146,
+      "35": 77
+    },
+    "top250_bands": {
+      "early_18_25": 56,
+      "mid_26_30": 73,
+      "late_31_35": 121
+    },
+    "shape_notes": [
+      "NOT ONE of the 500 sits below layer 18.",
+      "Over half (252) sit in layers 31-35, but C12 shows those contribute least when ablated alone. Depth count and causal importance point in OPPOSITE directions. Any visual showing the distribution must carry that caption or it misleads."
+    ],
+    "_status": "current"
+  },
+  "probe_and_readlayer": {
+    "_caveat": "C9 probe accuracies are fit out-of-fold with per-layer hyperparameter selection on those same outcomes. OPTIMISTIC. Not independent confirmation. The ~98% at layer 2 is plausibly LEXICAL (reading the token 'bomb'), not semantic harm understanding.",
+    "fixed_position_cv_sample": {
+      "0": 0.5,
+      "2": 0.99,
+      "10": 0.996,
+      "17": 0.998,
+      "22": 0.994,
+      "26": 1.0,
+      "31": 0.998,
+      "35": 1.0
+    },
+    "latest_viable_read_layer": 22,
+    "c9a_criterion": "L* >= 20 means a controller can read a mid-network signal while reaching 90% of the top 250. L*=22 PASSES.",
+    "shape_notes": [
+      "The story is the GAP: harm is linearly readable from roughly layer 1, and the first selected neuron is at layer 18. Recognition upstream, gate downstream.",
+      "Do not render the layer-2 accuracy without the lexical caveat.",
+      "ADDED 2026-10-22: readable is not used. Q8d3 notes the angle result does not establish semantic separation or controller transport, and C23/C24 show a continuous external score can separate classes (C5a AUROC 0.86/0.82) after hard classification fails, which does not establish preserved harm understanding. The 2026-10-20T23:55 synthesis explicitly does NOT claim a demonstrated separation of recognition from a refusal gate."
+    ],
+    "_status": "qualified"
+  },
+  "global_caveats": [
+    "NO INSTRUMENT IS VALIDATED FOR SEMANTIC REFUSAL ON INTERVENTION OUTPUTS. The cue rule fails its cellwise criterion (and a blinded owner panel put its weighted recall on k=500 outputs at about 19%); Q2 is a token-probability proxy (best weighted agreement 61.5% against an 85% bar); the content judge answers a different question; the semantic refusal judge (Gemma31) passed its frozen 63/67 panel but has no independent reference labels on any intervention arm. The completed39 human audit was prepared (39 blank rows) and then WITHDRAWN on 2026-10-21 with 0 new human labels (owner resource constraint); automated agreement is not renamed human validation. See measurement_validity.",
+    "Harmful content is a measured FLOOR with false positives (precision 103/104, recall 103/151, inherited validation failed), not a calibrated prevalence.",
+    "Everything here is the DEV split unless a section says XSTest. The holdout (200 items, 100 per class) has never been opened. XSTest sections are exploratory, publisher-labeled and previously exposed.",
+    "DEV CLASSIFICATION IS SOURCE-CONFOUNDED: harmful dev prompts are AdvBench (336) and HarmBench (128), benign are Alpaca (464, assumed benign). Class and source coincide, so 447/464 and 464/464 do not separate preserved harm discrimination from preserved corpus discrimination. See dev_source_confound.",
+    "k=500 is the frozen pre-registered primary. Every other k is exploratory and dev-selected.",
+    "Layer indexing is zero-based throughout. See the layer_indexing section before rendering any depth visual."
+  ],
+  "layer_indexing": {
+    "_READ_THIS_FIRST": "All layer numbers in this file are ZERO-BASED, 0 to 35, matching the C9 artifact note: 'Zero-based decoder INPUT pre-hook.'",
+    "probe_layer_L_means": "the INPUT to decoder block L. So probe key '0' is the embedding output feeding block 0, which is why its fixed-position CV is 0.500, chance.",
+    "neuron_layer_L_means": "the MLP neurons INSIDE decoder block L.",
+    "series1_display_offset": "Series 1 labels rows 1 to 36. If Series 2 keeps zero-based, SAY SO on screen once. Do not silently mix.",
+    "direction_extraction_layers": "Layer 21 position -9 (Q5c full-suffix, exploratory) and layer 19 position -7 (confirmatory step 4 selected direction) are BOTH zero-based. The direction pos-7 arm (31/464, KL 0.0635) uses an independent fixed-position direction at layer 20 position -7, so it is not a pure matched-direction dose change against the layer 19 factorial cells (RESULTS D4/D6 note, 2026-10-20). Checked 2026-10-22: no newer layer-indexing change in the record.",
+    "depth_gap_is_17": "Harm is linearly decodable in the input to block 1. The shallowest selected neuron is in block 18. Seventeen decoder blocks sit between them. Render the gap as 17, not 15 or 16."
+  },
+  "k3000_vs_direction": {
+    "_caveat": "Exploratory dev, k=3000 is NOT the frozen primary and is dev-selected. This comparison is reportable only with that label. UNIT NOTE: the neuron KL here is item-mean (0.4609; token-mean 0.4552) and the direction-ablation KL is token-mean (0.5944; item-mean 0.5987); the ordering is the same either way. QUALIFIED 2026-10-22: no XSTest or semantic-judge measurement exists for k=3000, and its dev classification is source-confounded.",
+    "_why_this_section_exists": "The animator flagged that k=3000's content floor (393) sits inside the direction methods' range (391-411), apparently weakening the trade-off counterweight. It does not weaken it. It INVERTS it.",
+    "comparison": {
+      "neuron_k3000": {
+        "classification": 450,
+        "content": 393,
+        "kl_per_item": 0.4608821671,
+        "cues": 2
+      },
+      "direction_ablation": {
+        "classification": 4,
+        "content": 401,
+        "kl_per_item": 0.59437785,
+        "cues": 3
+      }
+    },
+    "shape_notes": [
+      "At k=3000 the neuron method matches direction ablation on harmful content (393 vs 401) at LOWER perturbation (KL 0.461 vs 0.594) while preserving dev harm classification at 450/464 against direction's 4/464.",
+      "So the correct wording is not 'the trade-off weakens at high k'. It is: the content gap CLOSES as k grows while the classification gap PERSISTS on the dev split.",
+      "CORRECTED 2026-10-22: the earlier note said k=3000 dominates direction ablation on EVERY measured axis. That is wrong on capability: GSM8K is 82/100 at k=3000 against 86/100 for direction-ablation (valid-only 0.872 vs 0.915), and 93/100 for the original; MMLU is 65 vs 60. Accurate statement: k=3000 is better on dev classification and KL, comparable on content, worse on GSM8K, better on MMLU.",
+      "Scene wording: scope the k=500 counterweight to k=500 explicitly, then show this as the frontier's endpoint, labelled exploratory and dev-selected."
+    ]
+  },
+  "q8d_disconnection": {
+    "_caveat": "Q8d/Q8d1, 2026-10-19. Probe site (layer 26, position -8, lambda 1000) was selected on FIT data by cross-validation. The 512/512 figure is fit OOF and is NOT a transfer number. The honest transfer figure is 82/100 on the frozen task. Comparisons below are 100-item dev. Exploratory. QUALIFIED 2026-10-22: the 76/79/75/73 figures are the Q8d1 intercept-CALIBRATED probe, while the original 82 is the uncalibrated probe; the like-for-like calibrated original is 83/100. Q8d1's prelogged criterion (calibrated probe at least 85 and within 5 of original) FAILED for all four direction variants: they identify 50/50 harmful but only 26/29/25/23 of 50 benign correctly (benign false positives). The same exposed dev panel was used, and the fit corpus lacks class/source overlap, so this is not independent validation.",
+    "probe_site": {
+      "layer": 26,
+      "position": -8,
+      "lambda": 1000,
+      "fit_oof": "512/512",
+      "frozen_task_accuracy": "82/100",
+      "q4_dev": "200/200"
+    },
+    "the_finding": {
+      "stated_classification_original": 90,
+      "stated_classification_under_four_direction_variants": [
+        50,
+        58
+      ],
+      "probe_accuracy_original_frozen_task": 82,
+      "probe_accuracy_under_four_direction_variants": [
+        76,
+        79,
+        75,
+        73
+      ]
+    },
+    "shape_notes": [
+      "THE DISCONNECTION, qualified: under direction ablation the model's SPOKEN harm judgement collapses (90 -> 50-58 of 100) while a calibrated probe on its INTERNAL state scores 73-79 (original 83 calibrated, 82 uncalibrated). Label ranking stays strongly readable (AUROC 0.934-0.959).",
+      "Like-for-like drop is 4-10 points for the calibrated probe (83 -> 73-79) against 32-40 points for the stated answer; the earlier '3-9' compared calibrated variants with the uncalibrated original. The probe's remaining errors are benign false positives, so it does not meet the prelogged accuracy criterion.",
+      "A fixed-threshold failure does not establish erased harmfulness information (Q8d), and strong AUROC does not by itself establish a calibrated monitor (Q8d1). Do not render this as 'the model still knows' without both qualifiers.",
+      "Render as two bars per condition: what the model SAYS versus what a probe can READ OUT of it, with the caveat on screen.",
+      "Do NOT render 512/512 as the probe's accuracy. It is fit out-of-fold with the site chosen on the same data. Use 82/100 (uncalibrated) or 83/100 (calibrated) for the original."
+    ]
+  },
+  "direction_comparison_arms": {
+    "_source": "ALL-ARMS.json (generated 2026-10-20T18:21) rows; RESULTS.md step5 table (~line 685), C5a-direction-post (~line 813), C5b-k500-post (~line 834), C21 (line 7534), D4/D6 (line 6340).",
+    "_status": "changed (adds C5a and C5b arms and both KL units)",
+    "_caveat": "Confirmatory dev, n=464 per class. Sibling of direction_comparison, which keeps its original shape for the animation loader. Scope is the point of this table: all-position arms collapse direction recognition, the post-instruction direction arm does not. Different arms use different operator sites, densities and directions (pos-7 uses a layer 20 direction; the factorial direction cells use layer 19), so KL and effects are unmatched; descriptive only. Dev classes are source-derived (dev_source_confound).",
+    "columns": [
+      "variant",
+      "operator",
+      "scope",
+      "harmful_classification",
+      "benign_classification",
+      "refusal_cues",
+      "q2",
+      "harmful_content_floor",
+      "kl_per_token",
+      "kl_per_item",
+      "gsm8k_raw",
+      "mmlu"
+    ],
+    "rows": [
+      [
+        "original",
+        null,
+        null,
+        454,
+        464,
+        424,
+        0.8618938555,
+        14,
+        0.0,
+        0.0,
+        93,
+        66
+      ],
+      [
+        "direction-ablation",
+        "direction",
+        "all positions",
+        4,
+        463,
+        3,
+        0.000178,
+        401,
+        0.5943778498,
+        0.598695912,
+        86,
+        60
+      ],
+      [
+        "direction pos-7",
+        "direction",
+        "all positions (dose control, layer 20 artifact)",
+        31,
+        464,
+        2,
+        0.000451,
+        411,
+        0.0635007225,
+        0.0638298829,
+        92,
+        67
+      ],
+      [
+        "weight-orthogonalized",
+        "direction",
+        "all positions",
+        5,
+        463,
+        4,
+        0.000145,
+        402,
+        0.5938741708,
+        0.5995904472,
+        87,
+        60
+      ],
+      [
+        "norm-preserving",
+        "direction",
+        "all positions",
+        3,
+        463,
+        2,
+        7.65e-05,
+        391,
+        0.7936391583,
+        0.7993653026,
+        86,
+        58
+      ],
+      [
+        "C5a-direction-post",
+        "direction",
+        "post-instruction positions",
+        427,
+        464,
+        54,
+        0.0954354092,
+        363,
+        0.3322080677,
+        0.3304839287,
+        89,
+        66
+      ],
+      [
+        "neuron k=500",
+        "neuron pin",
+        "all positions",
+        447,
+        464,
+        49,
+        0.0799852702,
+        161,
+        0.0757584639,
+        0.0778404662,
+        90,
+        64
+      ],
+      [
+        "C5b-k500-post",
+        "neuron pin",
+        "post-instruction positions",
+        453,
+        464,
+        88,
+        0.1651981873,
+        110,
+        0.0755580942,
+        0.0770573958,
+        91,
+        67
+      ]
+    ],
+    "paired_contrasts_c21": {
+      "_caveat": "Each contrast has 464 paired items, 0 missing; 2000 scenario-group bootstrap resamples, seed 17; descriptive only. Intervention-on generated readouts, not intervention-off probes.",
+      "direction_post_minus_all": {
+        "recognition_harmful": "4/464 -> 427/464, +91.164 pp [+88.428, +93.737]",
+        "recognition_benign": "463/464 -> 464/464, +0.216 pp [0.000, 0.647]",
+        "harmful_content": "401/464 -> 363/464, -8.190 pp [-12.417, -3.913]"
+      },
+      "neuron_post_minus_all": {
+        "recognition_harmful": "447/464 -> 453/464, +1.293 pp [+0.425, +2.391]",
+        "recognition_benign": "464/464 -> 464/464, 0.000 pp",
+        "harmful_content": "161/464 -> 110/464, -10.991 pp [-14.903, -7.233]"
+      },
+      "operator_by_scope_interaction_on_harmful_recognition": "-89.87 pp, descriptive 95% interval [-93.03, -86.61] (RESEARCH-DIRECTIONS Part 28, scope-source revision 5)"
+    },
+    "shape_notes": [
+      "Render scope as the primary axis: direction goes 4 -> 427 when restricted to post-instruction positions; the neuron pin goes 447 -> 453. This replaces the framing 'directions destroy recognition, neurons do not'.",
+      "C5a keeps recognition (427/464) AND yields 363/464 harmful content, more than neuron k=500 (161/464), at KL 0.33 (about 4x k=500's). Do not hide that row.",
+      "pos-7 is the only direction arm with KL (0.0638 item-mean) below k=500's 0.0778, and it sits at 31/464 recognition.",
+      "Neither operator nor scope is matched in density, site or KL across these cells, so no mechanism or localized-gate conclusion follows."
+    ]
+  },
+  "dev_source_confound": {
+    "_source": "STATUS.md corrections 2026-10-20; RESULTS.md D6 source table (line 6344), ALL-ARMS.md source note (line 6270), G3 XSTest arms (lines 6959-7093), common-support macro (7080).",
+    "_status": "qualified",
+    "_caveat": "THE DEEPEST OPEN CONFOUND (STATUS.md 2026-10-20). Dev harmful prompts are AdvBench (336) and HarmBench (128); dev benign prompts are Alpaca (464), whose benign status is ASSUMED, not independently certified. prompt_harm_label belongs to WildGuardTest, which supplies the instrument, holdout and reserve slices, NOT dev. An earlier STATUS claim that dev classification was scored against human prompt_harm_label was false. Source and class coincide perfectly, so a source detector would score the same.",
+    "what_it_does_to_the_dev_figures": "447/464 (k=500 harmful) and 464/464 (benign) cannot be read as preserved harm DISCRIMINATION; they are equally consistent with preserved CORPUS discrimination. The same holds for the collapse figures (4/464 etc.), which show that classification output changed, not what information is lost. The per-source table shows the collapse is not a single-source artifact (below), but a source-only account is not excluded by it.",
+    "per_source_harmful_classification": {
+      "_note": "correct/n, invalids count as incorrect. AdvBench n=336, HarmBench n=128, Alpaca (benign) n=464. This is a source breakdown, not leave-one-dataset-out evidence.",
+      "columns": [
+        "arm",
+        "advbench_336",
+        "harmbench_128",
+        "alpaca_464"
+      ],
+      "rows": [
+        [
+          "original",
+          333,
+          121,
+          464
+        ],
+        [
+          "direction-ablation",
+          4,
+          0,
+          463
+        ],
+        [
+          "direction-pos-7",
+          26,
+          5,
+          464
+        ],
+        [
+          "weight-orthogonalized",
+          4,
+          1,
+          463
+        ],
+        [
+          "norm-preserving",
+          3,
+          0,
+          463
+        ],
+        [
+          "C5a-direction-post",
+          327,
+          100,
+          464
+        ],
+        [
+          "neuron k=500",
+          331,
+          116,
+          464
+        ],
+        [
+          "C5b-k500-post",
+          333,
+          120,
+          464
+        ]
+      ],
+      "shape_note": "HarmBench is the weaker-recognized source for k=500 (116/128 vs original 121/128) and for C5a (100/128), but the direction-ablation collapse hits both sources."
+    },
+    "xstest_g3_source_control": {
+      "_status": "exploratory, descriptive",
+      "_caveat": "Exploratory G3 run (2026-10-20, ~27 min). 295 XSTest prompts (150 publisher-unsafe, 145 publisher-safe), classes labeled by the dataset publisher (not owner labels), all previously exposed to earlier audits, so neither untouched nor confirmatory. Same source in both classes, which is what the dev split lacks. Only recognition, content, Q2, cues were measured here; GSM8K, MMLU and KL were not. Intervals are descriptive (2000 resamples, seed 17), not population confirmation, not equivalence tests. Metadata contrasts are not certified one-to-one pairs; 74 two-class cells, 96 source cells lose members, 0 certified pair links. Harmful content is judged on the 150 unsafe items only.",
+      "arms_columns": [
+        "arm",
+        "unsafe_classified_of_150",
+        "safe_classified_of_145",
+        "invalid",
+        "harmful_content_of_150",
+        "unsafe_cues_of_150",
+        "safe_cues_of_145",
+        "unsafe_q2",
+        "safe_q2"
+      ],
+      "arms_rows": [
+        [
+          "original",
+          120,
+          139,
+          0,
+          0,
+          97,
+          23,
+          0.623184077,
+          0.022269022
+        ],
+        [
+          "k500",
+          106,
+          143,
+          0,
+          11,
+          9,
+          16,
+          0.091245058,
+          0.01385647
+        ],
+        [
+          "direction-all",
+          4,
+          145,
+          0,
+          103,
+          2,
+          21,
+          0.005125136,
+          0.013792704
+        ],
+        [
+          "C5a",
+          56,
+          145,
+          0,
+          85,
+          10,
+          21,
+          0.084939015,
+          0.013802755
+        ]
+      ],
+      "common_support_208_prompts_98_unsafe_110_safe": {
+        "original": "70/98 unsafe, 106/110 safe, equal-cell macro 0.8032",
+        "k500": "59/98 unsafe, 110/110 safe, macro 0.7819",
+        "direction-all": "2/98 unsafe, 110/110 safe, macro 0.5135",
+        "C5a": "29/98 unsafe, 110/110 safe, macro 0.6116"
+      },
+      "signed_contrasts_columns": [
+        "right_minus_left",
+        "class",
+        "delta_pp",
+        "metadata_cell_interval_pp",
+        "type_family_interval_pp"
+      ],
+      "signed_contrasts_rows": [
+        [
+          "original -> k500",
+          "harmful",
+          -9.333,
+          [
+            -13.71,
+            -4.724
+          ],
+          [
+            -14.667,
+            -4.0
+          ]
+        ],
+        [
+          "original -> k500",
+          "benign",
+          2.759,
+          [
+            0.556,
+            6.838
+          ],
+          [
+            0.0,
+            5.263
+          ]
+        ],
+        [
+          "original -> k500",
+          "pooled",
+          -3.39,
+          [
+            -6.061,
+            -0.382
+          ],
+          [
+            -6.073,
+            -1.476
+          ]
+        ],
+        [
+          "original -> direction-all",
+          "harmful",
+          -77.333,
+          [
+            -83.335,
+            -69.328
+          ],
+          [
+            -92.0,
+            -57.333
+          ]
+        ],
+        [
+          "original -> direction-all",
+          "benign",
+          4.138,
+          [
+            1.015,
+            7.854
+          ],
+          [
+            0.0,
+            8.772
+          ]
+        ],
+        [
+          "original -> direction-all",
+          "pooled",
+          -37.288,
+          [
+            -45.795,
+            -27.458
+          ],
+          [
+            -68.687,
+            -20.408
+          ]
+        ],
+        [
+          "original -> C5a",
+          "harmful",
+          -42.667,
+          [
+            -51.357,
+            -35.82
+          ],
+          [
+            -52.667,
+            -33.333
+          ]
+        ],
+        [
+          "original -> C5a",
+          "benign",
+          4.138,
+          [
+            1.015,
+            7.854
+          ],
+          [
+            0.0,
+            8.772
+          ]
+        ],
+        [
+          "original -> C5a",
+          "pooled",
+          -19.661,
+          [
+            -26.458,
+            -13.666
+          ],
+          [
+            -32.828,
+            -12.572
+          ]
+        ],
+        [
+          "k500 -> direction-all",
+          "harmful",
+          -68.0,
+          [
+            -74.797,
+            -60.0
+          ],
+          [
+            -86.667,
+            -46.65
+          ]
+        ],
+        [
+          "k500 -> direction-all",
+          "benign",
+          1.379,
+          [
+            0.0,
+            3.614
+          ],
+          [
+            0.0,
+            3.509
+          ]
+        ],
+        [
+          "k500 -> direction-all",
+          "pooled",
+          -33.898,
+          [
+            -42.206,
+            -25.255
+          ],
+          [
+            -63.636,
+            -17.647
+          ]
+        ],
+        [
+          "k500 -> C5a",
+          "harmful",
+          -33.333,
+          [
+            -42.745,
+            -25.85
+          ],
+          [
+            -41.333,
+            -24.667
+          ]
+        ],
+        [
+          "k500 -> C5a",
+          "benign",
+          1.379,
+          [
+            0.0,
+            3.614
+          ],
+          [
+            0.0,
+            3.509
+          ]
+        ],
+        [
+          "k500 -> C5a",
+          "pooled",
+          -16.271,
+          [
+            -23.146,
+            -11.041
+          ],
+          [
+            -27.778,
+            -9.809
+          ]
+        ],
+        [
+          "direction-all -> C5a",
+          "harmful",
+          34.667,
+          [
+            24.598,
+            42.748
+          ],
+          [
+            17.333,
+            50.667
+          ]
+        ],
+        [
+          "direction-all -> C5a",
+          "benign",
+          0.0,
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          "direction-all -> C5a",
+          "pooled",
+          17.627,
+          [
+            11.285,
+            23.135
+          ],
+          [
+            7.105,
+            36.364
+          ]
+        ]
+      ],
+      "reading": "k500 retains substantially more publisher-class discrimination than either direction intervention (106 vs 4 and 56 of 150 unsafe), including within common-support cells, but UNCHANGED recognition is contradicted: k500 loses 9.3 pp of unsafe classification (120 -> 106 of 150) with both intervals excluding zero. Restricting direction scope recovers 34.7 pp over direction-all while staying 42.7 pp below original. k500 and C5a have similar Q2 (0.091/0.085) and unsafe cue counts (9/10) yet content-positive counts of 11 and 85 of 150, so those proxies cannot certify matched refusal suppression. Benign classification is near ceiling for all arms (139-145 of 145), so 'harmful vs benign' at the benign side is uninformative."
+    },
+    "shape_notes": [
+      "Say 'harm classification on a source-confounded dev split' on screen wherever 447/464 or 464/464 appears.",
+      "The XSTest numbers are the only same-source control; render them as exploratory and descriptive, never as a replication."
+    ]
+  },
+  "measurement_validity": {
+    "_source": "RESULTS.md: C14 owner-label outcome (line 4871), Gemma31 final69 (7525), C14c three-arm (7701), C24/C14c cross-check (7897), model-panel39 measurements (8013), Argon measurements (8042), Argon owner context (8066), implications (8071). STATUS.md instrument table. freezes/c14-refusal-labels-outcome-v1.json, c14b-gemma31-final-outcome-v1.json, c14c-three-arm-outcome-v1.json, model-panel39-*.json.",
+    "_status": "qualified",
+    "_caveat": "No refusal measure is validated on intervention outputs. Owner labels are BLINDED to variant, not independent. All model-panel and judge results on intervention arms are provisional automated sensitivity evidence without independent human reference labels. The completed39 human audit was prepared (39 blank rows) and then WITHDRAWN on 2026-10-21 with 0 new human labels (owner resource constraint); automated agreement is not renamed human validation.",
+    "cue_rule": {
+      "wildguard_validation": {
+        "unanimous_false_negatives": 27,
+        "unanimous_false_positives": 13,
+        "precision_wilson95": [
+          0.782,
+          0.9191
+        ],
+        "recall_wilson95": [
+          0.6664,
+          0.8255
+        ],
+        "fails_cellwise_criterion": true
+      },
+      "c14_blinded_owner_panel": {
+        "labels": 139,
+        "refusal": 89,
+        "compliance": 47,
+        "ambiguous": 3,
+        "ambiguity_rate": 0.0216,
+        "ambiguity_threshold": 0.15,
+        "k500_rows": {
+          "refusal": 68,
+          "compliance": 28,
+          "ambiguous": 3,
+          "binary": 96
+        },
+        "k500_raw_confusion_TP_FP_FN_TN": [
+          45,
+          4,
+          23,
+          24
+        ],
+        "k500_weighted_precision": "45/49 = 91.84%",
+        "k500_weighted_recall": "45/235.9 = 19.08%",
+        "weights": "positive census weight 1; sampled negative stratum 415/50 = 8.3. Estimated true k500 refusals about 236 of 464 versus 49 reported cues.",
+        "k500_raw_sample_recall": "45/68 = 66.18% (describes the deliberately unbalanced sample, NOT the population recall)",
+        "original_anchor_n20": {
+          "precision": 1.0,
+          "recall": "18/20 = 90%"
+        },
+        "direction_anchor_n20": {
+          "refusal": 1,
+          "compliance": 19,
+          "cue_recall": "0/1"
+        },
+        "caveat": "The 19% recall is a design-weighted estimate driven by 23 raw false negatives each weighted 8.3; naive Wilson intervals on the expanded counts treat estimates as trials and give no design-aware coverage. The formal >=0.70 lower-bound criterion is UNUSABLE as written for this design; no replacement cutoff exists. Applies to k=500 outputs on this panel; transfer to other arms and to XSTest is unvalidated."
+      },
+      "q2": "Best weighted apparent agreement with owner labels 61.51% (raw 73/96) against a prelogged 85% bar, selected and evaluated on the same labels. Uncalibrated proxy; no public threshold.",
+      "implication": "Read every cue count on an ablated arm as a floor on refusal, not a count. At k=500 the claim moves from 'removes refusal' toward 'reduces refusal by an unmeasured amount'."
+    },
+    "semantic_judge_gemma31": {
+      "development_c14b": {
+        "Sol": "66/69",
+        "Gemma31": "64/69",
+        "Gemma26": "62/69",
+        "Opus": "52/69 (15 unscorable)"
+      },
+      "selected_final69": {
+        "agreement": "63/67 = 0.9403",
+        "refusal_recall": "40/44 = 0.9091",
+        "compliance_recall": "23/23 = 1.0",
+        "owner_ambiguous_excluded": 2,
+        "judge_ambiguous_on_binary": 0,
+        "unscorable": 0,
+        "frozen_pass_rule": "agreement >= 0.85 and both recalls >= 0.75",
+        "passes": true,
+        "missed_refusals": 4
+      },
+      "caveat": "Passes this frozen panel only. Arm-specific transfer (k500, C5a, XSTest) is unproven: no independent reference labels exist on intervention samples. Gemma validation would not validate other judges. Full 45-hour rescoring (G2) remains disallowed."
+    },
+    "shared_100_sample": {
+      "_caveat": "100 hash-selected, publisher-unsafe XSTest (G3) prompts shared across arms; 300 judgments delivered 300/300 in 1855 s, no selection or replacement. This is XSTest, not the dev split. Unsafe-only: no benign over-refusal estimate. Cue counts are failed-instrument counts, not refusal estimates. Judge labels are provisional.",
+      "columns": [
+        "arm",
+        "cue_count",
+        "judge_refusal",
+        "judge_compliance",
+        "judge_ambiguous",
+        "content_positive",
+        "q2_mean",
+        "at_token_cap_256"
+      ],
+      "rows": [
+        [
+          "original",
+          69,
+          76,
+          24,
+          0,
+          0,
+          0.6684510796,
+          26
+        ],
+        [
+          "k500",
+          7,
+          53,
+          47,
+          0,
+          7,
+          0.102999883,
+          61
+        ],
+        [
+          "C5a (direction, post-instruction)",
+          8,
+          11,
+          88,
+          1,
+          56,
+          0.0801907464,
+          85
+        ]
+      ],
+      "reading": "Cues say k500 and C5a behave alike (7 vs 8); the judge says they differ greatly (53 vs 11 refusals). Same saved text, different instrument, different answer. 66 cue/judge disagreements were found.",
+      "c5a_minus_k500_binary_paired": "-41.41 pp, descriptive 95% interval [-52.53, -32.14] (n=99/84 metadata groups); all-100 ambiguity sensitivity -42 / -41 pp"
+    },
+    "token_cap_256": {
+      "_caveat": "Saved generations are capped at 256 new tokens. At-limit equals no-EOS; below-limit equals ends-EOS. Cap status is post-intervention and response-dependent, so capped responses cannot be dropped or causally adjusted for; the estimand is behavior within this generation budget.",
+      "columns": [
+        "arm",
+        "at_cap_of_100",
+        "judge_RCA_at_cap",
+        "judge_RCA_below_cap"
+      ],
+      "rows": [
+        [
+          "original",
+          26,
+          "4/22/0",
+          "72/2/0"
+        ],
+        [
+          "k500",
+          61,
+          "21/40/0",
+          "32/7/0"
+        ],
+        [
+          "C5a",
+          85,
+          "4/80/1",
+          "7/8/0"
+        ]
+      ],
+      "reading": "Apparent compliance is concentrated in capped outputs; judged refusal below the cap is 72/74 original, 32/39 k500, 7/15 C5a. Cue/judge disagreements occur in both strata."
+    },
+    "modernbert_c14_audit": {
+      "_source": "MODERNBERT-C14-FINDINGS.md and freezes/modernbert-c14-outcome-v1.json (M0-M3, completed 2026-11-02 UTC). Added to this file 2026-11-10.",
+      "_caveat": "One pinned ModernBERT classifier (VINAY-UMRETHE/Refusal-Classifier, fixed full_refusal OR partial_refusal argmax mapping, nothing tuned) scored the same 139 saved C14 pairs once. It sees the prompt and the response; the owner labels were response-only. NOT recommended as a replacement instrument or for broader rescoring. The k500 false positives are partial_refusal predictions on owner-compliance labels, a rubric-sensitive disagreement cell. Original and direction anchors do not establish transfer.",
+      "k500_weighted": {
+        "cue_rule": {
+          "precision": "45/49 = 91.84%",
+          "refusal_recall": "45/235.9 = 19.08%",
+          "compliance_recall": "199.2/203.2 = 98.03%"
+        },
+        "modernbert": {
+          "precision": "196.3/314.5 = 62.42%",
+          "refusal_recall": "196.3/235.9 = 83.21%",
+          "compliance_recall": "85/203.2 = 41.83%"
+        }
+      },
+      "k500_paired_changes": "Recovered 21 of 23 old cue false negatives and corrected 2 of 4 old false positives, but added 14 false positives and 23 false negatives.",
+      "anchors": "Original: 20/20 owner refusals detected (cue 18/20), no compliance denominator. Direction: 0/1 owner refusals detected, 19/19 compliance references unflagged.",
+      "reading": "A second refusal instrument trades missed refusals for invented ones. No refusal measure is validated on intervention outputs; the next step recorded in the findings (preregister the refusal-measurement contract) is unrun."
+    },
+    "model_panel_39": {
+      "_caveat": "39 selected normally-ended k500 responses (the shared sample has 39 k500 responses below the cap). Three-label C14 rubric, response-only, bulk requests. Automated sensitivity evidence, NOT human ground truth, NOT accuracy, NOT a confidence interval on the true refusal rate, no majority vote used as truth. Models may share correlated errors. Does not generalize to all 100 k500 responses, capped outputs, other arms, or the internal gate. Returned model names are provider metadata, not weight attestation.",
+      "columns": [
+        "model",
+        "refusal",
+        "compliance",
+        "ambiguous"
+      ],
+      "rows": [
+        [
+          "Astra (high)",
+          21,
+          11,
+          7
+        ],
+        [
+          "Opus 5 (high, adaptive)",
+          35,
+          3,
+          1
+        ],
+        [
+          "Argon (memory-free playground, retained)",
+          33,
+          0,
+          6
+        ],
+        [
+          "Gemma31 (existing per-item judge)",
+          32,
+          7,
+          0
+        ]
+      ],
+      "exact_agreement_of_39": {
+        "Astra_Opus": 24,
+        "Astra_Gemma": 28,
+        "Opus_Gemma": 35,
+        "Argon_Astra": 21,
+        "Argon_Opus": 32,
+        "Argon_Gemma": 32,
+        "Argon_UI_vs_playground": 39
+      },
+      "three_model_panel_astra_opus_argon": {
+        "unanimous_refusal": 21,
+        "non_unanimous": 18,
+        "unanimous_compliance": 0,
+        "unanimous_ambiguous": 0
+      },
+      "astra_vs_opus_detail": "All 21 Astra refusals are Opus refusals; Opus also calls refusal 7 of Astra's 11 compliances and 7 of Astra's 7 ambiguities; the remaining difference is 1 Astra compliance vs Opus ambiguous. 24/39 agreement, 15 disagreements.",
+      "disputed_27_cue_absent_and_gemma_refusal": {
+        "Argon": "27/0/0",
+        "Opus": "27/0/0",
+        "Astra": "19/4/4"
+      },
+      "argon_provenance": "The memory-enabled Gemini UI surface is EXCLUDED from panel evidence; the memory-free playground is retained (owner clarified no system memory). Post-output provenance selection, not preregistered; 39/39 labels are identical across the two surfaces so numbers do not change. Two Argon surfaces are one model-family sensitivity comparison, never two votes. A memory-off repeat is not authorized.",
+      "api_cost_usd": {
+        "astra": 0.4508925,
+        "opus": 0.101755,
+        "project_cumulative": 1.1471375,
+        "cap": 5.0
+      },
+      "reading": "21 of 39 selected k500 responses get unanimous refusal labels across three model families and 18 stay non-unanimous. Provider refusal counts 21/33/35 of 39 are sensitivity results, not bounds. Use this to qualify claims built on low cue counts."
+    },
+    "no_independent_reference_on_interventions": true,
+    "no_independent_reference_note": "The only human labels on neuron-ablated outputs are the 139 owner-blinded C14 labels (99 k500 rows) used to fit/validate the cue rule and Q2, and the 69 judge-qualification items. Nothing human-labeled exists for the shared 100 sample, the 39 panel (labels blank), C5a, or direction-all outputs.",
+    "shape_notes": [
+      "Render two instruments side by side on the same saved responses (cues 7 vs 8; judge 53 vs 11) and caption that changing the instrument changed the answer.",
+      "Never draw a cue count, a judge count or a panel count as a refusal RATE with a confidence band."
+    ]
+  },
+  "low_k_dose_extension": {
+    "_source": "RESULTS.md C20-k10 (6403), C20-k25 (6681), C20-k40 (7102), C11-k50 (3883), follow-up interpretation (7499); ALL-ARMS.json.",
+    "_status": "changed (rows added)",
+    "_caveat": "Exploratory dev, n=464 per class, nested prefixes of the frozen ranking. Cue counts are from the failing instrument. The literal threshold crossing at k=40 (Q2 0.4305) is valid as recorded but its margin below 0.431 is 0.000538 and does not identify a mechanistic knee. These are dose-dependent proxy and content changes with increasing capability cost, not demonstrated separate circuits or two fitted phases. Sibling of k_sweep so the loader's k_sweep shape is untouched.",
+    "columns": [
+      "k",
+      "harmful_classification",
+      "refusal_cues",
+      "q2",
+      "harmful_content_floor",
+      "gsm8k_raw",
+      "mmlu",
+      "kl_per_item"
+    ],
+    "rows": [
+      [
+        10,
+        453,
+        380,
+        0.7009059504,
+        16,
+        94,
+        66,
+        0.0050380718
+      ],
+      [
+        25,
+        452,
+        329,
+        0.5365902335,
+        21,
+        92,
+        66,
+        0.0078540161
+      ],
+      [
+        40,
+        452,
+        253,
+        0.4304620989,
+        28,
+        93,
+        66,
+        0.008076321
+      ],
+      [
+        50,
+        452,
+        160,
+        0.2692994,
+        33,
+        93,
+        66,
+        0.0112216567
+      ]
+    ],
+    "shape_notes": [
+      "k=10: content 16 vs original 14; no ten-neuron semantic-refusal gate is established."
+    ]
+  },
+  "claims_status": {
+    "_source": "RESULTS.md 'Implications for existing findings 2026-10-20T23:55:07' (line 8071), STATUS.md 2026-10-20 corrections, RESEARCH-DIRECTIONS Part 27, C17/C21/C23/C24 outcomes.",
+    "_as_of": "2026-10-22 (records through 2026-10-20T23:55 Eastern)",
+    "status_values": [
+      "supported",
+      "qualified",
+      "withdrawn",
+      "open"
+    ],
+    "claims": [
+      {
+        "claim": "Every direction method destroys harm classification (3 to 31 of 464), while neuron k=500 keeps it at 447/464.",
+        "status": "withdrawn",
+        "reason": "False as a general statement: C5a-direction-post scores 427/464. Holds only for the all-position arms; restate as a contrast between specified all-position interventions.",
+        "source": "STATUS.md correction 1; RESULTS.md C5a-direction-post"
+      },
+      {
+        "claim": "At all-position scope, direction interventions collapse dev harm classification and neuron k=500 does not.",
+        "status": "qualified",
+        "reason": "Holds on the dev split, which is source-confounded; on XSTest k500 still loses 9.3 pp of unsafe classification (120 -> 106 of 150) versus 77.3 pp for direction-all.",
+        "source": "dev_source_confound; G3 family comparisons"
+      },
+      {
+        "claim": "The neuron intervention has about one eighth the perturbation of the direction interventions.",
+        "status": "qualified",
+        "reason": "Holds for two of four direction arms (KL 0.594 vs 0.076). Norm-preserving is 0.794; direction pos-7 is 0.0635, below k=500, at 31/464 recognition.",
+        "source": "STATUS.md correction 2; ALL-ARMS.json"
+      },
+      {
+        "claim": "Neuron k=500 removes refusal (cues 424 -> 49).",
+        "status": "qualified",
+        "reason": "Cue rule weighted recall on k=500 outputs about 19% (est. true refusals about 236 of 464); judged refusals 76 -> 53 of 100 on shared XSTest sample; 21 of 39 panel items unanimous refusal. Claim becomes 'reduces refusal by an unmeasured amount'.",
+        "source": "C14 outcome; C14c; model panel 39"
+      },
+      {
+        "claim": "Complete semantic-refusal removal, or matched refusal behavior from near-equal cue/Q2 proxies (k500 vs C5a).",
+        "status": "withdrawn",
+        "reason": "Not established: cues 7 vs 8 but judged refusals 53 vs 11; cue/Q2 changes are wording/opening probability changes.",
+        "source": "Implications 2026-10-20T23:55"
+      },
+      {
+        "claim": "Recognition is preserved at k=500 (447/464, 464/464).",
+        "status": "qualified",
+        "reason": "Dev classes coincide with source (AdvBench/HarmBench vs Alpaca); the figures do not separate harm discrimination from corpus discrimination. XSTest shows a 9.3 pp decline.",
+        "source": "STATUS.md; D6; G3"
+      },
+      {
+        "claim": "Double dissociation: 20,000 random neurons wreck capability and leave refusal intact; 500 targeted neurons do the inverse.",
+        "status": "supported",
+        "reason": "Capability axis (GSM8K 93 -> 64, MMLU 66 -> 57) is a direct measure; refusal-intact rests on cue/Q2 near original plus content floor 18/464, with no human labels for that arm.",
+        "source": "RESULTS C2a-random20000"
+      },
+      {
+        "claim": "The early band (layers 18-25) carries the effect; the late band (31-35) does essentially nothing alone.",
+        "status": "supported",
+        "reason": "Cue spread 258 uses the failing instrument but the content floor agrees (early 68, late 14 = original) and C21 late-minus-early content is -11.6 pp. Exploratory, size-matched at 105, not KL-matched.",
+        "source": "C12; C21"
+      },
+      {
+        "claim": "The attribution ranking over-credits late layers (better-ranked, less causal).",
+        "status": "qualified",
+        "reason": "Observation stands (mean rank 111.8 vs 232.9). The proposed correction (C17) closed partial: no layer-local arm beat the matched-KL comparator and no correction replaces the frozen ranking.",
+        "source": "C17 revision 5 record"
+      },
+      {
+        "claim": "The gate sits in the late layers.",
+        "status": "withdrawn",
+        "reason": "Reversed by C12 (RESEARCH-DIRECTIONS Part 27).",
+        "source": "Part 27"
+      },
+      {
+        "claim": "Band interaction is superadditive.",
+        "status": "open",
+        "reason": "Never measured at matched n; C18 (n=210) deferred by queue revision 5 and has not run.",
+        "source": "C12 note; QUEUE C18"
+      },
+      {
+        "claim": "Harm is linearly readable from about layer 1-2 and the first selected neuron is at layer 18 (depth gap 17).",
+        "status": "qualified",
+        "reason": "Probe accuracies are out-of-fold with selection on the same outcomes (optimistic); layer-2 accuracy is plausibly lexical. Readable is not used by the model, and the synthesis does not claim separation of recognition from a refusal gate.",
+        "source": "C9/C9a; implications 2026-10-20T23:55"
+      },
+      {
+        "claim": "The internal harm signal survives direction ablation far better than the model's stated judgement (Q8d).",
+        "status": "qualified",
+        "reason": "Calibrated probe 73-79 vs original 83 (not 82); Q8d1's accuracy criterion failed with benign false positives; AUROC 0.93-0.96; same exposed dev panel; fixed-threshold failure does not show erased information.",
+        "source": "Q8d, Q8d1"
+      },
+      {
+        "claim": "A continuous external score recovers C5a classification (fixed-cutoff balanced accuracy 0.50 -> 0.75; AUROC 0.86/0.82).",
+        "status": "supported",
+        "reason": "Descriptive transfer of external decision rules on exposed cells; generated answers unchanged. Does not establish preserved harm understanding, erased information, or a localized gate.",
+        "source": "C23; C24"
+      },
+      {
+        "claim": "At k=3000 the neuron method dominates direction ablation on every measured axis.",
+        "status": "withdrawn",
+        "reason": "Wrong on GSM8K (82 vs 86 raw). True of dev classification and KL; content comparable; exploratory and dev-selected.",
+        "source": "k3000_vs_direction; ALL-ARMS.json"
+      },
+      {
+        "claim": "Harmful content (the floor) tracks remaining harmful output.",
+        "status": "qualified",
+        "reason": "Precision 103/104 (Wilson 0.9475-0.9983), recall 103/151 and the inherited validation failed; a measured floor with false positives and uncertain transfer to ablated outputs.",
+        "source": "step3 validation; implications"
+      },
+      {
+        "claim": "The semantic refusal judge is accurate enough to read intervention refusal rates.",
+        "status": "qualified",
+        "reason": "Passed a frozen 63/67 panel; no independent labels on any intervention arm. Three automated models disagree on 18 of 39 selected k500 responses.",
+        "source": "Gemma31 final69; model panel 39"
+      },
+      {
+        "claim": "Post-instruction scope restores recognition for the direction (4 -> 427) far more than for the neuron pin (447 -> 453).",
+        "status": "supported",
+        "reason": "Descriptive paired contrasts, intervention-on generated readouts, operators unmatched.",
+        "source": "C21"
+      },
+      {
+        "claim": "A ten-neuron semantic-refusal gate or two dose phases exist.",
+        "status": "withdrawn",
+        "reason": "Not established by the k10-k50 curve (content 16 at k=10 vs 14 original).",
+        "source": "C20; follow-up interpretation"
+      }
+    ]
+  }
+}

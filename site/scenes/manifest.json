@@ -1,0 +1,284 @@
+{
+  "scenes": [
+    {
+      "id": "s1-01-tokens",
+      "series": 1,
+      "number": 1,
+      "title": "Tokens become numbers",
+      "duration": 36,
+      "path": "s1/01-tokens"
+    },
+    {
+      "id": "s1-02-column",
+      "series": 1,
+      "number": 2,
+      "title": "One token, one column",
+      "duration": 36,
+      "path": "s1/02-column"
+    },
+    {
+      "id": "s1-03-grid",
+      "series": 1,
+      "number": 3,
+      "title": "Many tokens, the grid",
+      "duration": 32,
+      "path": "s1/03-grid"
+    },
+    {
+      "id": "s1-04-mlp",
+      "series": 1,
+      "number": 4,
+      "title": "Vertical flow, the MLP",
+      "duration": 38,
+      "path": "s1/04-mlp"
+    },
+    {
+      "id": "s1-05-attention",
+      "series": 1,
+      "number": 5,
+      "title": "Horizontal flow, attention",
+      "duration": 44,
+      "path": "s1/05-attention"
+    },
+    {
+      "id": "s1-06-cells-vs-weights",
+      "series": 1,
+      "number": 6,
+      "title": "Cells vs weights",
+      "duration": 36,
+      "path": "s1/06-cells-vs-weights"
+    },
+    {
+      "id": "s1-07-inside-a-layer",
+      "series": 1,
+      "number": 7,
+      "title": "Inside one layer",
+      "duration": 48,
+      "path": "s1/07-inside-a-layer"
+    },
+    {
+      "id": "s1-08-reading-output",
+      "series": 1,
+      "number": 8,
+      "title": "Reading the output",
+      "duration": 39,
+      "path": "s1/08-reading-output"
+    },
+    {
+      "id": "s1-09-what-is-stored",
+      "series": 1,
+      "number": 9,
+      "title": "What is stored",
+      "duration": 48,
+      "path": "s1/09-what-is-stored"
+    },
+    {
+      "id": "s1-10-generation",
+      "series": 1,
+      "number": 10,
+      "title": "Generation",
+      "duration": 70,
+      "path": "s1/10-generation"
+    },
+    {
+      "id": "s2-01-direction",
+      "series": 2,
+      "number": 1,
+      "title": "The refusal direction",
+      "duration": 43,
+      "path": "s2/01-direction"
+    },
+    {
+      "id": "s2-02-scoring",
+      "series": 2,
+      "number": 2,
+      "title": "Scoring the neurons",
+      "duration": 40,
+      "path": "s2/02-scoring"
+    },
+    {
+      "id": "s2-03-ablation",
+      "series": 2,
+      "number": 3,
+      "title": "What ablation means",
+      "duration": 36,
+      "path": "s2/03-ablation"
+    },
+    {
+      "id": "s2-04-interventions",
+      "series": 2,
+      "number": 4,
+      "title": "Three kinds of intervention",
+      "duration": 45,
+      "path": "s2/04-interventions"
+    },
+    {
+      "id": "s2-05-position-scope",
+      "series": 2,
+      "number": 5,
+      "title": "Position scope",
+      "duration": 51.2,
+      "path": "s2/05-position-scope"
+    },
+    {
+      "id": "s2-06-read-points",
+      "series": 2,
+      "number": 6,
+      "title": "Read points and limits",
+      "duration": 44,
+      "path": "s2/06-read-points"
+    },
+    {
+      "id": "s2-07-measurement",
+      "series": 2,
+      "number": 7,
+      "title": "Two instruments, two answers",
+      "duration": 55.6,
+      "path": "s2/07-measurement"
+    },
+    {
+      "id": "s2-08-headline",
+      "series": 2,
+      "number": 8,
+      "title": "Directions vs neurons: scope and cost",
+      "duration": 72,
+      "path": "s2/08-headline"
+    },
+    {
+      "id": "s2-09-double-dissociation",
+      "series": 2,
+      "number": 9,
+      "title": "Opposite corners: the capability check",
+      "duration": 52.6,
+      "path": "s2/09-double-dissociation"
+    },
+    {
+      "id": "s2-10-frontier",
+      "series": 2,
+      "number": 10,
+      "title": "Ablating more: 0 to 3,000 neurons",
+      "duration": 56,
+      "path": "s2/10-frontier"
+    },
+    {
+      "id": "s2-11-where-they-sit",
+      "series": 2,
+      "number": 11,
+      "title": "Where the 500 sit",
+      "duration": 40,
+      "path": "s2/11-where-they-sit"
+    },
+    {
+      "id": "s2-12-depth-bands",
+      "series": 2,
+      "number": 12,
+      "title": "Depth bands, rank against effect",
+      "duration": 50,
+      "path": "s2/12-depth-bands"
+    },
+    {
+      "id": "s2-13-depth-gap",
+      "series": 2,
+      "number": 13,
+      "title": "Readable early, selected late: the depth gap",
+      "duration": 46,
+      "path": "s2/13-depth-gap"
+    },
+    {
+      "id": "s2-14-disconnection",
+      "series": 2,
+      "number": 14,
+      "title": "What it says vs what a probe reads",
+      "duration": 50,
+      "path": "s2/14-disconnection"
+    },
+    {
+      "id": "s2-15-unknowns",
+      "series": 2,
+      "number": 15,
+      "title": "What is still unknown",
+      "duration": 74.2,
+      "path": "s2/15-unknowns"
+    },
+    {
+      "id": "s3-01-soup",
+      "series": 3,
+      "number": 1,
+      "title": "The soup",
+      "duration": 71,
+      "path": "s3/01-soup"
+    },
+    {
+      "id": "s3-02-instructions",
+      "series": 3,
+      "number": 2,
+      "title": "Ten instructions, two tape heads",
+      "duration": 45,
+      "path": "s3/02-instructions"
+    },
+    {
+      "id": "s3-03-replicator",
+      "series": 3,
+      "number": 3,
+      "title": "A program that copies itself",
+      "duration": 53,
+      "path": "s3/03-replicator"
+    },
+    {
+      "id": "s3-04-dataset",
+      "series": 3,
+      "number": 4,
+      "title": "One million interactions",
+      "duration": 52,
+      "path": "s3/04-dataset"
+    },
+    {
+      "id": "s3-05-model",
+      "series": 3,
+      "number": 5,
+      "title": "A small transformer",
+      "duration": 51,
+      "path": "s3/05-model"
+    },
+    {
+      "id": "s3-06-training",
+      "series": 3,
+      "number": 6,
+      "title": "Training, and two ways to score",
+      "duration": 52,
+      "path": "s3/06-training"
+    },
+    {
+      "id": "s3-07-result",
+      "series": 3,
+      "number": 7,
+      "title": "Written bytes against the baselines",
+      "duration": 40,
+      "path": "s3/07-result"
+    },
+    {
+      "id": "s3-08-grows",
+      "series": 3,
+      "number": 8,
+      "title": "What more training changes",
+      "duration": 44,
+      "path": "s3/08-grows"
+    },
+    {
+      "id": "s3-09-held-out",
+      "series": 3,
+      "number": 9,
+      "title": "A rule it was never shown",
+      "duration": 48,
+      "path": "s3/09-held-out"
+    },
+    {
+      "id": "s3-10-open",
+      "series": 3,
+      "number": 10,
+      "title": "What is not known yet",
+      "duration": 60,
+      "path": "s3/10-open"
+    }
+  ]
+}
