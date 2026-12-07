@@ -8,6 +8,7 @@
 
 import { createRig, blendState, buildSRT, DEFAULT_STATE } from '../core/rig.js';
 import { parsePlayerParams, chooseTrack, storageOf, writeStoredTrack } from '../core/player.js';
+import { createNarration } from '../core/narration.js';
 import { clamp } from '../core/timeline.js';
 import { lookupTerm } from '../core/glossary.js';
 import { ID_PATTERN } from '../core/contract.js';
@@ -99,6 +100,7 @@ async function start() {
   let curT = params.t !== null ? clamp(params.t, 0, duration) : (metaBeats[0]?.t ?? 0);
   let playing = mode === 'watch' && params.autoplay && !params.frozen;
   let lastBeatIdx = -1;
+  let lastPlayingUi = null;
 
   // Interactive sandbox control values
   const values = {};
@@ -122,6 +124,22 @@ async function start() {
   const initialRowSet = specBeats[0]?.rig?.rowSet || '36';
   const rig = createRig($('rig-host'), { themeName: theme, orbit: mode === 'studio', rowSet: initialRowSet });
 
+  const syncVoiceBtn = ({ enabled, blocked, missing }) => {
+    const vb = $('btn-voice');
+    if (!vb) return;
+    vb.hidden = Boolean(missing);
+    const active = enabled && !blocked;
+    vb.textContent = blocked ? 'Unmute' : (enabled ? 'Voice' : 'Muted');
+    vb.setAttribute('aria-pressed', String(active));
+    vb.setAttribute('aria-label', blocked ? 'Unmute spoken narration' : (enabled ? 'Mute spoken narration' : 'Enable spoken narration'));
+  };
+  const voice = createNarration({
+    sceneId: scene.id,
+    track,
+    storage,
+    onChange: syncVoiceBtn,
+  });
+
   // Build clickable beat outline & scrubber ticks
   const outline = $('outline');
   const scrub = $('scrub');
@@ -144,6 +162,7 @@ async function start() {
     btn.addEventListener('click', () => {
       playing = false;
       curT = b.t + 0.05;
+      voice.seek(curT, false);
       draw(true);
     });
     li.append(btn);
@@ -160,6 +179,7 @@ async function start() {
         ev.stopPropagation();
         playing = false;
         curT = b.t + 0.05;
+        voice.seek(curT, false);
         draw(true);
       });
       scrub.append(tick);
@@ -285,13 +305,20 @@ async function start() {
 
     rig.render(currentRigState(), curT);
 
-    // Transport UI
-    $('btn-play').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-    $('btn-play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    // Transport UI — only mutate play button icon when playing state actually flips,
+    // so 60fps frames never detach the <svg> between mousedown and mouseup.
+    if (playing !== lastPlayingUi) {
+      lastPlayingUi = playing;
+      const playBtn = $('btn-play');
+      playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      playBtn.setAttribute('aria-pressed', String(playing));
+    }
     const pct = `${(curT / duration) * 100}%`;
     $('scrub-fill').style.width = pct;
     $('scrub-knob').style.left = pct;
     $('clock').textContent = `${curT.toFixed(1)} / ${duration.toFixed(1)}`;
+    voice.sync({ playing, t: curT, track });
 
     if (forceUi || idx !== lastBeatIdx) {
       lastBeatIdx = idx;
@@ -319,19 +346,29 @@ async function start() {
 
   // Event wiring
   $('mode-explore').addEventListener('click', () => { mode = 'explore'; syncToolbar(); draw(true); });
-  $('mode-watch').addEventListener('click', () => { mode = 'watch'; playing = true; syncToolbar(); draw(true); });
+  $('mode-watch').addEventListener('click', () => {
+    mode = 'watch';
+    playing = true;
+    voice.unlock(curT, true);
+    syncToolbar();
+    draw(true);
+  });
   $('btn-studio').addEventListener('click', () => {
     mode = mode === 'studio' ? 'explore' : 'studio';
-    if (mode === 'studio') playing = false;
+    if (mode === 'studio') { playing = false; voice.stop(); }
     syncToolbar();
     draw(true);
   });
   for (const b of document.querySelectorAll('#focus-group button')) {
     b.addEventListener('click', () => { focus = b.dataset.focus; syncToolbar(); draw(true); });
   }
+  $('btn-voice').addEventListener('click', () => {
+    voice.toggle(curT, playing);
+  });
   $('btn-track').addEventListener('click', () => {
     track = track === 'plain' ? 'detail' : 'plain';
     writeStoredTrack(storage, track);
+    voice.setTrack(track, curT, playing);
     syncToolbar();
     draw(true);
   });
@@ -346,6 +383,7 @@ async function start() {
   $('btn-play').addEventListener('click', () => {
     if (!playing && curT >= duration - 0.1) curT = 0;
     playing = !playing;
+    voice.unlock(curT, playing);
     draw(false);
   });
   const stepBeat = (delta) => {
@@ -353,6 +391,7 @@ async function start() {
     const idx = beatIndexAt(metaBeats, curT);
     const nextIdx = clamp(idx + delta, 0, metaBeats.length - 1);
     curT = metaBeats[nextIdx].t + 0.05;
+    voice.seek(curT, false);
     draw(true);
   };
   $('btn-prev').addEventListener('click', () => stepBeat(-1));
@@ -369,11 +408,12 @@ async function start() {
   scrub.addEventListener('pointerdown', (ev) => {
     scrubbing = true;
     playing = false;
+    voice.stop();
     scrub.setPointerCapture?.(ev.pointerId);
     scrubAt(ev);
   });
   scrub.addEventListener('pointermove', (ev) => { if (scrubbing) scrubAt(ev); });
-  scrub.addEventListener('pointerup', () => { scrubbing = false; });
+  scrub.addEventListener('pointerup', () => { scrubbing = false; voice.seek(curT, false); });
 
   // Studio downloads
   $('btn-png').addEventListener('click', () => {
@@ -407,6 +447,7 @@ async function start() {
     else if (ev.key === 'Home') { ev.preventDefault(); playing = false; curT = 0; draw(true); }
     else if (ev.key === 'End') { ev.preventDefault(); playing = false; curT = duration; draw(true); }
     else if (ev.key === 'd' || ev.key === 'D') { $('btn-track').click(); }
+    else if (ev.key === 'm' || ev.key === 'M') { $('btn-voice').click(); }
     else if (ev.key === 'w' || ev.key === 'W') {
       mode = mode === 'watch' ? 'explore' : 'watch';
       syncToolbar();
@@ -438,6 +479,7 @@ async function start() {
     playing = false;
     frozenByRenderAt = true;
     curT = clamp(Number(t) || 0, 0, duration);
+    voice.stop();
     draw(true);
   };
 

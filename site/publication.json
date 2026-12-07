@@ -1,9 +1,9 @@
 {
   "schema": "transformer-animations-publication-v1",
-  "at_utc": "2026-12-07T02:49:05.071Z",
+  "at_utc": "2026-12-07T03:36:10.877Z",
   "scene_count": 51,
-  "payload_file_count": 233,
-  "payload_bytes": 4332919,
+  "payload_file_count": 337,
+  "payload_bytes": 24760748,
   "files": [
     {
       "path": ".nojekyll",
@@ -76,6 +76,11 @@
       "sha256": "efa0514b7cb8401428544179111c8e6fed6fb80a80504186bde574d8891e2b3f"
     },
     {
+      "path": "core/narration.js",
+      "bytes": 6322,
+      "sha256": "71b72e43f659bee03c94ef8c2734ea8520052b340fd19efdc285de0805448f71"
+    },
+    {
       "path": "core/neurons.js",
       "bytes": 18214,
       "sha256": "81cd6fc1bc898157c41534e82d89b2d3496e0ddf426b58462620b81015cf042b"
@@ -87,8 +92,8 @@
     },
     {
       "path": "core/player.js",
-      "bytes": 23960,
-      "sha256": "79c06868405d97961864fd22283ec87a42a6a9c1caa824aa7875a82ef13b2814"
+      "bytes": 25548,
+      "sha256": "c3798a7244f5901a7f8c3ece86a97cd8cfed2f85465f79d0541176b2daf7b025"
     },
     {
       "path": "core/rig.js",
@@ -921,6 +926,521 @@
       "sha256": "45372b2e111b6c2df6567d0088ff5962b0607897ae2f694a6aa3f55044bf0893"
     },
     {
+      "path": "site/audio/manifest.json",
+      "bytes": 14609,
+      "sha256": "e23941b64d14d3d9ec8073e5f7724808177d120b360d6f924febdb9b76115fae"
+    },
+    {
+      "path": "site/audio/s1-01-tokens-detail.mp3",
+      "bytes": 144429,
+      "sha256": "52fffff8d6d08d06104cc7feefd79bf118e6ba8de709a8771d96a08607f6fb55"
+    },
+    {
+      "path": "site/audio/s1-01-tokens-plain.mp3",
+      "bytes": 144429,
+      "sha256": "178c0f7a28ab075c4d43a387331b6d3bc3417cd415147a8f52d88c525e868012"
+    },
+    {
+      "path": "site/audio/s1-02-column-detail.mp3",
+      "bytes": 144429,
+      "sha256": "40a0e6002ac6c235bc0111464ffb197d3591ba694badf119632125a76f0773d9"
+    },
+    {
+      "path": "site/audio/s1-02-column-plain.mp3",
+      "bytes": 144429,
+      "sha256": "3c61a2a541e5dd5ac6025243e847874a44507fae59328eb799d29d248464ccbb"
+    },
+    {
+      "path": "site/audio/s1-03-grid-detail.mp3",
+      "bytes": 128493,
+      "sha256": "eda9c19a1fdf74a7b71d2ea40aecdce0a2377f3f59060e026d4b3b52b26b1d4e"
+    },
+    {
+      "path": "site/audio/s1-03-grid-plain.mp3",
+      "bytes": 128493,
+      "sha256": "d9f794bc50f96aa06c0dddc986513ae37c95351915f13e2474e7091c8e2e393c"
+    },
+    {
+      "path": "site/audio/s1-04-mlp-detail.mp3",
+      "bytes": 152493,
+      "sha256": "7e1fa28d55beb1466a7ed2d01842b03bf65749e64549b89c71ce71fe494c1067"
+    },
+    {
+      "path": "site/audio/s1-04-mlp-plain.mp3",
+      "bytes": 152493,
+      "sha256": "2a714788f51b01803ac7fce8570f1551302abfaf31c9ad3dd38ba86fc6c5c8f7"
+    },
+    {
+      "path": "site/audio/s1-05-attention-detail.mp3",
+      "bytes": 176493,
+      "sha256": "0148d695844a0f56270f382a6cbda9d3e0c7076dc8aaead48e96cd963d03210b"
+    },
+    {
+      "path": "site/audio/s1-05-attention-plain.mp3",
+      "bytes": 176493,
+      "sha256": "28a3e50928cebbba042235beafb2555a5587552298a3c064fc795e5adb6553f9"
+    },
+    {
+      "path": "site/audio/s1-06-cells-vs-weights-detail.mp3",
+      "bytes": 144429,
+      "sha256": "72fd0bdd37da922d90a3b0a7409ede1579059f710cd8b990c8d3ade045bf7f58"
+    },
+    {
+      "path": "site/audio/s1-06-cells-vs-weights-plain.mp3",
+      "bytes": 144429,
+      "sha256": "c9eac5b811d8c050678f7c0513b4bef465d4dd517498aef105230f77725b5578"
+    },
+    {
+      "path": "site/audio/s1-07-inside-a-layer-detail.mp3",
+      "bytes": 192429,
+      "sha256": "f063e69fb884d7ec66ea5b43646c13df197bcebf3f53d37654b1a590993da3fb"
+    },
+    {
+      "path": "site/audio/s1-07-inside-a-layer-plain.mp3",
+      "bytes": 192429,
+      "sha256": "bf36a1be835b2b27894100371340a50f84a8d31d0d44e102c4f0775abf604fb8"
+    },
+    {
+      "path": "site/audio/s1-08-reading-output-detail.mp3",
+      "bytes": 156429,
+      "sha256": "6b8cbbb235dae0101022bb56675272f6978f904133fa9579195ab4e11a277ec9"
+    },
+    {
+      "path": "site/audio/s1-08-reading-output-plain.mp3",
+      "bytes": 156429,
+      "sha256": "76bb2cdb39d1f88d784421c5cca91201892f6035ba9fecdb17285b5a500ddfe8"
+    },
+    {
+      "path": "site/audio/s1-09-what-is-stored-detail.mp3",
+      "bytes": 192429,
+      "sha256": "58734726eb63348f75d122d7d6de858317b7c45471675f978f6812eb8a0e0d37"
+    },
+    {
+      "path": "site/audio/s1-09-what-is-stored-plain.mp3",
+      "bytes": 192429,
+      "sha256": "fc420fcf422ce9c294e4be4b67b82ce958e43e51f763290a9b6965dd5de2790d"
+    },
+    {
+      "path": "site/audio/s1-10-generation-detail.mp3",
+      "bytes": 280461,
+      "sha256": "24a48cdb5a90df2ce3fe3e69750c01204f4ef46ff09330f9107bb9f6c8e13629"
+    },
+    {
+      "path": "site/audio/s1-10-generation-plain.mp3",
+      "bytes": 280461,
+      "sha256": "9fffb48c28dde06bb274e3a6cc9e37fb0497c88a47cc474e33b19459b91f7f24"
+    },
+    {
+      "path": "site/audio/s2-01-direction-detail.mp3",
+      "bytes": 172461,
+      "sha256": "7fe6e246adad6c267b4b54f2e7a4c5fc366862af7d897c6f47bf1352b3c395d1"
+    },
+    {
+      "path": "site/audio/s2-01-direction-plain.mp3",
+      "bytes": 172461,
+      "sha256": "00fee94ae28ae1e4e303e7058624efab59710a1af4b8c7eb744c42442e467eea"
+    },
+    {
+      "path": "site/audio/s2-02-scoring-detail.mp3",
+      "bytes": 160461,
+      "sha256": "a9406f3d95bafd294b2fc12eb77494927f54b7c629f22118e083565201b14d6d"
+    },
+    {
+      "path": "site/audio/s2-02-scoring-plain.mp3",
+      "bytes": 160461,
+      "sha256": "352ab262f05a0006e57dc545a2e8f4b155d9c41b26d2b7c3f9080e20f71ff7e0"
+    },
+    {
+      "path": "site/audio/s2-03-ablation-detail.mp3",
+      "bytes": 144429,
+      "sha256": "8d2fe6182bcdcd26cbc6ef60d7ecd9055cbc2bc9bab3932989d96c1acc07a33e"
+    },
+    {
+      "path": "site/audio/s2-03-ablation-plain.mp3",
+      "bytes": 144429,
+      "sha256": "931bc3a8ffddbbb1b9aa0667d0a4e0b15607de0ce3b3c523150da47989a8b57d"
+    },
+    {
+      "path": "site/audio/s2-04-interventions-detail.mp3",
+      "bytes": 180429,
+      "sha256": "9b1889a3fde50f7ef98a0a491d623d32d1c7594ac2936f198a132070327e97f9"
+    },
+    {
+      "path": "site/audio/s2-04-interventions-plain.mp3",
+      "bytes": 180429,
+      "sha256": "ad70b640c21f3f6c780e7c4ab8f917ed89501ce1540acd0a0743737766b05766"
+    },
+    {
+      "path": "site/audio/s2-05-position-scope-detail.mp3",
+      "bytes": 205293,
+      "sha256": "97c748c9078b1049e98b77d5e29860dd9bedd2243bc564256e448e8e0381a8a6"
+    },
+    {
+      "path": "site/audio/s2-05-position-scope-plain.mp3",
+      "bytes": 205293,
+      "sha256": "90fcfe6956ac9a0e3ef991a54feaa1c5c3e569f37b10163e77d5807b858e7a6b"
+    },
+    {
+      "path": "site/audio/s2-06-read-points-detail.mp3",
+      "bytes": 176493,
+      "sha256": "1ed055f326ccae883db55e1e522eedabc33891bd143a378fafe923fe123e9426"
+    },
+    {
+      "path": "site/audio/s2-06-read-points-plain.mp3",
+      "bytes": 176493,
+      "sha256": "0832d7a0e202c10ebf81fde2b7df0bccd00550aac8d00b2d00c1c8cf1c10b132"
+    },
+    {
+      "path": "site/audio/s2-07-measurement-detail.mp3",
+      "bytes": 222861,
+      "sha256": "14937d21711ea4ed778e44acfa81b42de2d676d2ca2ec73e4c7d926c51f194fb"
+    },
+    {
+      "path": "site/audio/s2-07-measurement-plain.mp3",
+      "bytes": 222861,
+      "sha256": "373fda01497628d1ba0a11432ada52f40367fdaf14aec3b83d2fc01c6612cdb0"
+    },
+    {
+      "path": "site/audio/s2-08-headline-detail.mp3",
+      "bytes": 288429,
+      "sha256": "9d1383422597f06506bb9aae028430d9512eb19e4be4271c29686b8483ed1676"
+    },
+    {
+      "path": "site/audio/s2-08-headline-plain.mp3",
+      "bytes": 288429,
+      "sha256": "342933281ea071489054e129f91757c11ad82a57538d07d66df663dcb3adf45d"
+    },
+    {
+      "path": "site/audio/s2-09-double-dissociation-detail.mp3",
+      "bytes": 210861,
+      "sha256": "6d72a2116ea312e5ee8072f03862c51e6ab8f23585b39511453ebf9f0aac1b61"
+    },
+    {
+      "path": "site/audio/s2-09-double-dissociation-plain.mp3",
+      "bytes": 210861,
+      "sha256": "12180bfd56e728ade779eb51b900a0218907874b8febbf67f51ab8a9d6387b09"
+    },
+    {
+      "path": "site/audio/s2-10-frontier-detail.mp3",
+      "bytes": 224493,
+      "sha256": "8f395083fd42766963ebe512b8e02732a676db3c07fac097df7d77f5228bc4e2"
+    },
+    {
+      "path": "site/audio/s2-10-frontier-plain.mp3",
+      "bytes": 224493,
+      "sha256": "07d5f532616097e0db2f370e6d0204a899b71306670228b6a8d5189f243a2ae9"
+    },
+    {
+      "path": "site/audio/s2-11-where-they-sit-detail.mp3",
+      "bytes": 160461,
+      "sha256": "bd2ad7e512385f073b2fd6346290c0d728f8f917e753055033d1f4fefd5e3db7"
+    },
+    {
+      "path": "site/audio/s2-11-where-they-sit-plain.mp3",
+      "bytes": 160461,
+      "sha256": "fb7e7ae960305804b706e2167e4d39dd7de71a363fa63f10680f13b69ded45f6"
+    },
+    {
+      "path": "site/audio/s2-12-depth-bands-detail.mp3",
+      "bytes": 200493,
+      "sha256": "03da5190ccf9f7d68cc2ad3129926c4cb0359a310e4ae0f519348d98f0fbebf3"
+    },
+    {
+      "path": "site/audio/s2-12-depth-bands-plain.mp3",
+      "bytes": 200493,
+      "sha256": "7ccb179bcd4b4648272b618aea317503fd89cf9f19f5bd5e584148ff09cb3e52"
+    },
+    {
+      "path": "site/audio/s2-13-depth-gap-detail.mp3",
+      "bytes": 184461,
+      "sha256": "dbe8bebdfce2d8ed00e14912aabd31db44cd3932755353e3929407bb01491f7a"
+    },
+    {
+      "path": "site/audio/s2-13-depth-gap-plain.mp3",
+      "bytes": 184461,
+      "sha256": "87994beeabadaa5030ca4684534b78545ddc350b179efdda56ea504d36038b05"
+    },
+    {
+      "path": "site/audio/s2-14-disconnection-detail.mp3",
+      "bytes": 200493,
+      "sha256": "9681918cec3307b5a35ca9e39748846f8dfe2f09a5329d9fbbf06437989f1458"
+    },
+    {
+      "path": "site/audio/s2-14-disconnection-plain.mp3",
+      "bytes": 200493,
+      "sha256": "5790a257b9ad816c307040a57486ba0631086b42da44dd085fb5c3206ac30ff4"
+    },
+    {
+      "path": "site/audio/s2-15-unknowns-detail.mp3",
+      "bytes": 297261,
+      "sha256": "1597e26cbe92eb6fa0a29f5879415743cb7ddae221407d8e4f6f3d9166740f8d"
+    },
+    {
+      "path": "site/audio/s2-15-unknowns-plain.mp3",
+      "bytes": 297261,
+      "sha256": "88e7ca370045bed344a4d779d9f8489a25ccfbcdede50af972fca1e57a04b0ab"
+    },
+    {
+      "path": "site/audio/s3-01-soup-detail.mp3",
+      "bytes": 284493,
+      "sha256": "e3a373c6ce4177ad08581c727869f530d9aa0b4245a09a0e9a808c3854aa7fd7"
+    },
+    {
+      "path": "site/audio/s3-01-soup-plain.mp3",
+      "bytes": 284493,
+      "sha256": "c0798f7a5d9bd624f6fc612f54d2217099dbca5211d7a3e663e7d187de9e425a"
+    },
+    {
+      "path": "site/audio/s3-02-instructions-detail.mp3",
+      "bytes": 180429,
+      "sha256": "bdf10cf1f360bfb1fa683cbf693184d702c47783adf9d7e0294ad62580fe3814"
+    },
+    {
+      "path": "site/audio/s3-02-instructions-plain.mp3",
+      "bytes": 180429,
+      "sha256": "8486991aa99f18bd7975781d5bc8ffd361e9a33d8f2299fefb8882dc96e195d1"
+    },
+    {
+      "path": "site/audio/s3-03-replicator-detail.mp3",
+      "bytes": 212493,
+      "sha256": "781967f78c69285b66e2024392d106619bf6c258d1bc10c74cdd7c48a549a490"
+    },
+    {
+      "path": "site/audio/s3-03-replicator-plain.mp3",
+      "bytes": 212493,
+      "sha256": "86786268af7458dc788b7e69fa5a6a88a1feee6f61a835c4b6e0ff28ede66292"
+    },
+    {
+      "path": "site/audio/s3-04-dataset-detail.mp3",
+      "bytes": 208461,
+      "sha256": "1ccc0b09d76fa9f4863ea24d7a82f286cc424c2d3e352bc49a3ddb056d6d6267"
+    },
+    {
+      "path": "site/audio/s3-04-dataset-plain.mp3",
+      "bytes": 208461,
+      "sha256": "b28a8c33e8dcea417b036e98b518e466ac85d18d5968498dd8ea2d2e5db660dd"
+    },
+    {
+      "path": "site/audio/s3-05-model-detail.mp3",
+      "bytes": 204429,
+      "sha256": "2c6732cd8ae36464a5c105d1425637b702c8db61e4f72b837886863bfe54fb09"
+    },
+    {
+      "path": "site/audio/s3-05-model-plain.mp3",
+      "bytes": 204429,
+      "sha256": "8d95a2d48c21c1eac6cbf8ab580c1bbfcfb924606a9c3aa22e3d9c12650d7442"
+    },
+    {
+      "path": "site/audio/s3-06-training-detail.mp3",
+      "bytes": 208461,
+      "sha256": "68b71a8db94c1d6e819128a2e94ca77316057e968a02632107ce4b18545848ad"
+    },
+    {
+      "path": "site/audio/s3-06-training-plain.mp3",
+      "bytes": 208461,
+      "sha256": "932d671d61bcd01a46eded6c94ccd9d42244902fd21a3571ac3467ecb5311f62"
+    },
+    {
+      "path": "site/audio/s3-07-result-detail.mp3",
+      "bytes": 160461,
+      "sha256": "9cecbc2a8fc268e0ff3959a64f93163d85fec6694dfb2c7a702e263656d7603b"
+    },
+    {
+      "path": "site/audio/s3-07-result-plain.mp3",
+      "bytes": 160461,
+      "sha256": "19633088fb75f1087991d044250b6c62f4b4b62f8347e54cec6cc36127e714a5"
+    },
+    {
+      "path": "site/audio/s3-08-grows-detail.mp3",
+      "bytes": 176493,
+      "sha256": "f9de0e064ac939267c6d869f502eb48a61d44b758a2750fc63eb2ae0269c35c9"
+    },
+    {
+      "path": "site/audio/s3-08-grows-plain.mp3",
+      "bytes": 176493,
+      "sha256": "2c5726efb47bd07fd6b9a68e3f1c2a89715a2ee297fe19500186189759728dc8"
+    },
+    {
+      "path": "site/audio/s3-09-held-out-detail.mp3",
+      "bytes": 192429,
+      "sha256": "c96908b980508abfdd94ce2efe961983218dbf7a984287ccc58b5d8fb8cad524"
+    },
+    {
+      "path": "site/audio/s3-09-held-out-plain.mp3",
+      "bytes": 192429,
+      "sha256": "d18d1d0363c67589eb0cc1ceb867d159d641c6660fad1ea29bf04ed7d86c0bd8"
+    },
+    {
+      "path": "site/audio/s3-10-open-detail.mp3",
+      "bytes": 240429,
+      "sha256": "df912747b64b699f150f3ef4d8d5c7632eaa9ccd0ed98dbc513843084c4eb023"
+    },
+    {
+      "path": "site/audio/s3-10-open-plain.mp3",
+      "bytes": 240429,
+      "sha256": "9f1d2d09db513b3338730b7b35ca37e6c085274f0c4a8a7db2ad1d9620e3a83b"
+    },
+    {
+      "path": "site/audio/s4-01-two-costs-across-detail.mp3",
+      "bytes": 176493,
+      "sha256": "0c10c2051b33fbbd8f630f3ab25cb8fe59d9e18a93c3df118a2ae931967d57cc"
+    },
+    {
+      "path": "site/audio/s4-01-two-costs-across-plain.mp3",
+      "bytes": 176493,
+      "sha256": "eb75424d5d8ab054b3326136ed4bd211edda897884a9b7d0d8077e715709bd8a"
+    },
+    {
+      "path": "site/audio/s4-02-thinner-strip-detail.mp3",
+      "bytes": 232461,
+      "sha256": "4159074fba7e65740b437a7bc5ef8a23b8e900559782d17dec6908ca23d754ee"
+    },
+    {
+      "path": "site/audio/s4-02-thinner-strip-plain.mp3",
+      "bytes": 232461,
+      "sha256": "f971e83a3de47b98db9938d0b57e936d03004c244907862cc614e6539a0a6ff4"
+    },
+    {
+      "path": "site/audio/s4-03-fewer-copies-detail.mp3",
+      "bytes": 192429,
+      "sha256": "068730b2f14326c542671eb424a17772d159d4aec223f50f44104df7c0a5f480"
+    },
+    {
+      "path": "site/audio/s4-03-fewer-copies-plain.mp3",
+      "bytes": 192429,
+      "sha256": "fdcb977f11f4ae329b47d04a2f2c942c9ee933fb2ee01ea3b99efb3c34e236ee"
+    },
+    {
+      "path": "site/audio/s4-04-shorter-arcs-detail.mp3",
+      "bytes": 200493,
+      "sha256": "fe9fa197d3b5f275bf804290998616c9446ae16afdbc14cac1821be26db5ff6b"
+    },
+    {
+      "path": "site/audio/s4-04-shorter-arcs-plain.mp3",
+      "bytes": 200493,
+      "sha256": "b64f7d1e81632da63b14fbb0755b0b2ab1b1fcf0de7ba5802eb8d6e1eb386619"
+    },
+    {
+      "path": "site/audio/s4-05-chosen-arcs-detail.mp3",
+      "bytes": 216429,
+      "sha256": "d2bbef1dac7b53cd5016e66919355ae6311bf32a085f73ab9210ab653a1de004"
+    },
+    {
+      "path": "site/audio/s4-05-chosen-arcs-plain.mp3",
+      "bytes": 216429,
+      "sha256": "a2ce6fedaf935c11979df6aa439342a815e9450c642290a5f7858c0787a40bf1"
+    },
+    {
+      "path": "site/audio/s4-06-rows-without-arcs-detail.mp3",
+      "bytes": 264429,
+      "sha256": "b5fee2963741636df914a4495e204d5610628c5f632ea1fdcfd58e540fe029df"
+    },
+    {
+      "path": "site/audio/s4-06-rows-without-arcs-plain.mp3",
+      "bytes": 264429,
+      "sha256": "f620e77f20be31cd35a3e0ac6e685e91a1cb11f463cecd1c210fafa7430f2ee5"
+    },
+    {
+      "path": "site/audio/s4-07-the-stack-detail.mp3",
+      "bytes": 224493,
+      "sha256": "d767b48a4e1cfa4693b7aff43f257df0e2c1edd754303e34d81faf8bb3e703ff"
+    },
+    {
+      "path": "site/audio/s4-07-the-stack-plain.mp3",
+      "bytes": 224493,
+      "sha256": "208930de96ff27095bb7b2d82588fc8e563bfa059711324b4ee2fb84ea5b8ee8"
+    },
+    {
+      "path": "site/audio/s5-01-two-costs-up-detail.mp3",
+      "bytes": 176493,
+      "sha256": "ee067f08e5c8f3c26a38d61ea3f0e34524090a933fd18563561de64a4738e084"
+    },
+    {
+      "path": "site/audio/s5-01-two-costs-up-plain.mp3",
+      "bytes": 176493,
+      "sha256": "d2c917d81392483dcdf5eca2e588faf2245e309048c63a592b6535fe88b20266"
+    },
+    {
+      "path": "site/audio/s5-02-cells-with-rooms-detail.mp3",
+      "bytes": 232461,
+      "sha256": "8f84f92520fa190890f730c655051909fd46f1f48b965da5dbecc81ed35becd2"
+    },
+    {
+      "path": "site/audio/s5-02-cells-with-rooms-plain.mp3",
+      "bytes": 232461,
+      "sha256": "d41b363ff528ecffd99c995b8233a078452ebb884eb0ebf5a441a560be2df715"
+    },
+    {
+      "path": "site/audio/s5-03-narrower-rooms-detail.mp3",
+      "bytes": 200493,
+      "sha256": "811e21ca63eb27e68e50b7e9164cf50378698fa4d7d4c34fd3c53f2be4373e3e"
+    },
+    {
+      "path": "site/audio/s5-03-narrower-rooms-plain.mp3",
+      "bytes": 200493,
+      "sha256": "dc011206731a786e9024627054af7f4b7e8f8115f4360971a4d3c54762fc580c"
+    },
+    {
+      "path": "site/audio/s5-04-memory-outside-detail.mp3",
+      "bytes": 208461,
+      "sha256": "bb40be277493f3e9680cdae14970cd3011d4ddea138e8a6160515d7adb801fa1"
+    },
+    {
+      "path": "site/audio/s5-04-memory-outside-plain.mp3",
+      "bytes": 208461,
+      "sha256": "1d6e04a8b32ff778f66b563576c8a26378dedacf35a851d9132fe354c4907b19"
+    },
+    {
+      "path": "site/audio/s5-05-columns-with-lanes-detail.mp3",
+      "bytes": 216429,
+      "sha256": "c0221172832ab1dfad642968af9f6296974f58b49f63db0c26f515d6bf05f606"
+    },
+    {
+      "path": "site/audio/s5-05-columns-with-lanes-plain.mp3",
+      "bytes": 216429,
+      "sha256": "18a9b78b3880c74ec898aa2a72ef4db90f00c4305db8c30c0fb95101d87d8e5a"
+    },
+    {
+      "path": "site/audio/s5-06-looking-down-detail.mp3",
+      "bytes": 216429,
+      "sha256": "4f53690d656a062f1d29a9ff608974b8dbdff66f444ef47f206e3bb3fd4d7a1b"
+    },
+    {
+      "path": "site/audio/s5-06-looking-down-plain.mp3",
+      "bytes": 216429,
+      "sha256": "9ee66304dab1e0f16e791f75494929054014c229ff9576f60c7f6c109ff55604"
+    },
+    {
+      "path": "site/audio/s5-07-rows-that-repeat-detail.mp3",
+      "bytes": 216429,
+      "sha256": "03bbe3e07dd771eb1fcd40ad52256226553e0725e80530e334e210f89a6b6ee8"
+    },
+    {
+      "path": "site/audio/s5-07-rows-that-repeat-plain.mp3",
+      "bytes": 216429,
+      "sha256": "59a1960b256284fdd77e21e59ac7a8a277788295b24034c1408bcc7bc5f280d7"
+    },
+    {
+      "path": "site/audio/s5-08-two-tokens-out-detail.mp3",
+      "bytes": 160461,
+      "sha256": "ba1ecd26b7f156a539f866ab27bc30b4e6a2c1f1d3733aae9eb0a52fe0ee4cc3"
+    },
+    {
+      "path": "site/audio/s5-08-two-tokens-out-plain.mp3",
+      "bytes": 160461,
+      "sha256": "5e37ee1b7eae82a8985c902b660f22799e6fc2801bd2fc95b199e466e16d3f16"
+    },
+    {
+      "path": "site/audio/s5-09-back-to-the-search-detail.mp3",
+      "bytes": 256461,
+      "sha256": "ea2acadd594bc2579f5b7dbe8076682dc4b63657492f5a9e12054fa984f8392c"
+    },
+    {
+      "path": "site/audio/s5-09-back-to-the-search-plain.mp3",
+      "bytes": 256461,
+      "sha256": "e8fc263a0fd0766c4685807dd3a820c9ce9eb59d7c87b3177b3b78b329efb4ed"
+    },
+    {
       "path": "site/base.css",
       "bytes": 1292,
       "sha256": "ecb2f47a80ff5b467cd97f7b9b12c8ee55b24c3d61514652a81aec21239f6865"
@@ -1007,13 +1527,13 @@
     },
     {
       "path": "site/interactive-player.js",
-      "bytes": 17582,
-      "sha256": "1a7c2fb37000724e13b657d6b71994f0f44b82b95978da1570cba03dedcea13a"
+      "bytes": 19051,
+      "sha256": "261c960e80b4c3cee05ebf653c3966f798fc4fd781d37d10d0cc6252fee4eb01"
     },
     {
       "path": "site/interactive.html",
-      "bytes": 18799,
-      "sha256": "3366eae32a227e970837527e94c16002dd17f68c264451996b731253c4da1965"
+      "bytes": 19010,
+      "sha256": "1a086b90172a2fd010a92048d62a1c22043be6265ce59332277f912e459415f0"
     },
     {
       "path": "site/nav.css",

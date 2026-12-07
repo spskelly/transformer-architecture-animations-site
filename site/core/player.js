@@ -17,6 +17,7 @@ import { THEMES } from './theme.js';
 import { clamp } from './timeline.js';
 import { loadSeries2 } from './data.js';
 import { TRACKS, DEFAULT_TRACK, isTrack } from './track.js';
+import { createNarration } from './narration.js';
 
 const SITE_ROOT = new URL('../', import.meta.url);
 const NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
@@ -220,7 +221,9 @@ const CSS = `
 .pl-controls { position:fixed; left:50%; bottom:30px; width:min(880px,86vw); transform:translateX(-50%); display:flex; align-items:center; gap:18px; z-index:2; }
 .pl-btn { height:34px; border-radius:17px; border:1px solid var(--pl-line); background:var(--pl-btn-bg); color:var(--pl-ink); cursor:pointer; display:grid; place-items:center; padding:0; font-family:var(--pl-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
 .pl-play { width:34px; }
-.pl-theme, .pl-track { padding:0 12px; }
+.pl-play svg { pointer-events:none; }
+.pl-theme, .pl-track, .pl-voice { padding:0 12px; }
+.pl-voice[aria-pressed="true"] { border-color:var(--pl-flow); color:var(--pl-flow); }
 .pl-btn:hover, .pl-btn:focus-visible { border-color:var(--pl-flow); outline:none; }
 .pl-btn:disabled { opacity:.5; cursor:default; }
 .pl-scrub { position:relative; flex:1; height:22px; cursor:pointer; touch-action:none; }
@@ -236,7 +239,7 @@ const CSS = `
   .pl-controls { bottom:10px; gap:10px; }
   .pl-btn { height:28px; border-radius:14px; font-size:10px; }
   .pl-play { width:28px; }
-  .pl-theme, .pl-track { height:26px; padding:0 9px; font-size:10px; }
+  .pl-theme, .pl-track, .pl-voice { height:26px; padding:0 9px; font-size:10px; }
 }
 @media (max-width: 540px) {
   .pl-hud { top:7px; font-size:8px; letter-spacing:.08em; max-width:45vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -245,7 +248,7 @@ const CSS = `
   .pl-controls { bottom:6px; width:calc(100vw - 18px); gap:6px; }
   .pl-btn { height:24px; border-radius:12px; font-size:8.5px; letter-spacing:.08em; }
   .pl-play { width:24px; }
-  .pl-theme, .pl-track { height:22px; padding:0 7px; font-size:8.5px; }
+  .pl-theme, .pl-track, .pl-voice { height:22px; padding:0 7px; font-size:8.5px; }
   .pl-time { font-size:9px; letter-spacing:.03em; min-width:54px; }
 }
 `;
@@ -334,6 +337,8 @@ export function mountPlayer(runner, scene, opts = {}) {
     tick.addEventListener('click', (ev) => { ev.stopPropagation(); seek(s); draw(); });
   }
   const timeEl = el('div', 'pl-time', controls);
+  const voiceBtn = el('button', 'pl-btn pl-voice', controls);
+  voiceBtn.type = 'button';
   const trackBtn = el('button', 'pl-btn pl-track', controls);
   trackBtn.type = 'button';
   const themeBtn = el('button', 'pl-btn pl-theme', controls);
@@ -348,19 +353,38 @@ export function mountPlayer(runner, scene, opts = {}) {
     themeBtn.setAttribute('aria-label', `Switch to the ${other} theme`);
   };
   const storage = storageOf(typeof window === 'undefined' ? null : window);
+  const syncVoiceBtn = ({ enabled, blocked, missing }) => {
+    voiceBtn.hidden = Boolean(missing);
+    const active = enabled && !blocked;
+    voiceBtn.textContent = blocked ? 'Unmute' : (enabled ? 'Voice' : 'Muted');
+    voiceBtn.setAttribute('aria-pressed', String(active));
+    voiceBtn.setAttribute('aria-label', blocked ? 'Unmute spoken narration' : (enabled ? 'Mute spoken narration' : 'Enable spoken narration'));
+  };
+  const voice = createNarration({
+    sceneId: scene.id,
+    track: canTrack ? runner.track : DEFAULT_TRACK,
+    audioBase: new URL('site/audio/', SITE_ROOT),
+    storage,
+    onChange: syncVoiceBtn,
+  });
   const syncTrack = () => {
     const other = runner.track === 'detail' ? 'plain' : 'detail';
     trackBtn.textContent = other === 'plain' ? 'Plain' : 'Detail';
     trackBtn.setAttribute('aria-label', `Switch to the ${other} captions`);
   };
+  let lastPlayingUi = null;
   const syncUI = () => {
-    playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    if (playing !== lastPlayingUi) {
+      lastPlayingUi = playing;
+      playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    }
     const f = (t / duration) * 100;
     fill.style.width = `${f}%`;
     knob.style.left = `${f}%`;
     scrub.setAttribute('aria-valuenow', String(Math.round(t * 1000) / 1000));
     scrub.setAttribute('aria-valuetext', `${t.toFixed(1)} of ${duration.toFixed(1)} seconds`);
     timeEl.textContent = `${t.toFixed(1)} / ${duration.toFixed(1)}`;
+    voice.sync({ playing: playing && !dragging && !switching, t, track: canTrack ? runner.track : DEFAULT_TRACK });
   };
   const halt = (e) => {
     stopped = true;
@@ -374,8 +398,18 @@ export function mountPlayer(runner, scene, opts = {}) {
     syncUI();
   };
 
-  const setPlaying = (on) => { playing = on; last = null; dirty = true; syncUI(); };
-  const seek = (x) => { t = fit(x); dirty = true; };
+  const setPlaying = (on) => {
+    playing = on;
+    last = null;
+    dirty = true;
+    voice.unlock(t, on);
+    syncUI();
+  };
+  const seek = (x) => {
+    t = fit(x);
+    dirty = true;
+    voice.seek(t, playing && !dragging);
+  };
   const toggle = () => setPlaying(!playing);
 
   const toggleTheme = () => {
@@ -396,12 +430,14 @@ export function mountPlayer(runner, scene, opts = {}) {
     if (!canTrack) return;
     try { runner.setTrack(name); } catch (e) { halt(e); return; }
     writeStoredTrack(storage, name);
+    voice.setTrack(name, t, playing);
     syncTrack();
   };
   const toggleTrack = () => setTrack(runner.track === 'detail' ? 'plain' : 'detail');
 
   // Blur only on pointer click (ev.detail > 0) so keyboard users keep focus on the button they activated.
   playBtn.addEventListener('click', (ev) => { toggle(); if (ev.detail > 0) playBtn.blur(); });
+  voiceBtn.addEventListener('click', (ev) => { voice.toggle(t, playing); if (ev.detail > 0) voiceBtn.blur(); });
   trackBtn.addEventListener('click', (ev) => { toggleTrack(); if (ev.detail > 0) trackBtn.blur(); });
   themeBtn.addEventListener('click', (ev) => { toggleTheme().catch(() => {}); if (ev.detail > 0) themeBtn.blur(); });
   const scrubTo = (ev) => {
@@ -436,6 +472,8 @@ export function mountPlayer(runner, scene, opts = {}) {
       root.classList.toggle('pl-noui');
     } else if (ev.key === 'd' || ev.key === 'D') {
       toggleTrack();
+    } else if (ev.key === 'm' || ev.key === 'M') {
+      voice.toggle(t, playing);
     } else if (ev.target === scrub && ev.code === 'Home') {
       ev.preventDefault();
       seek(0);
@@ -457,7 +495,7 @@ export function mountPlayer(runner, scene, opts = {}) {
       const dt = last === null ? 0 : Math.min(MAX_DT, Math.max(0, (now - last) / 1000));
       if (dt > 0) {
         t += dt;
-        if (t >= duration) t = 0;   // spike: loop
+        if (t >= duration) { t = 0; voice.seek(0, playing); }   // spike: loop
         dirty = true;
       }
     }
@@ -475,6 +513,7 @@ export function mountPlayer(runner, scene, opts = {}) {
     }
     const first = chooseTrack({ urlTrack, storage });
     try { if (runner.track !== first) runner.setTrack(first); } catch (e) { onError(e); }
+    voice.setTrack(first, t, playing);
     syncTrack();
   } else {
     trackBtn.hidden = true;
@@ -491,6 +530,7 @@ export function mountPlayer(runner, scene, opts = {}) {
     renderAt(x) {
       playing = false;
       t = fit(x);
+      voice.stop();
       draw();
     },
     toggleTheme,
@@ -500,6 +540,7 @@ export function mountPlayer(runner, scene, opts = {}) {
     dispose() {
       stopped = true;
       cancelAnimationFrame(rafId);
+      voice.dispose();
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKeyUp);
       hudL.remove(); hudR.remove(); controls.remove();

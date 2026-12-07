@@ -1,0 +1,519 @@
+{
+  "schema": "transformer-animations-narration-v1",
+  "voice": "am_michael",
+  "bitrate": "32k",
+  "count": 102,
+  "total_bytes": 20403630,
+  "entries": {
+    "s1-01-tokens:detail": {
+      "file": "s1-01-tokens-detail.mp3",
+      "hash": "bde14ea23863445a",
+      "bytes": 144429
+    },
+    "s1-01-tokens:plain": {
+      "file": "s1-01-tokens-plain.mp3",
+      "hash": "da7232a0f0da8583",
+      "bytes": 144429
+    },
+    "s1-02-column:detail": {
+      "file": "s1-02-column-detail.mp3",
+      "hash": "d1ab113f568724cf",
+      "bytes": 144429
+    },
+    "s1-02-column:plain": {
+      "file": "s1-02-column-plain.mp3",
+      "hash": "85f8921f20e5ff40",
+      "bytes": 144429
+    },
+    "s1-03-grid:detail": {
+      "file": "s1-03-grid-detail.mp3",
+      "hash": "b2fad7c79a28eabf",
+      "bytes": 128493
+    },
+    "s1-03-grid:plain": {
+      "file": "s1-03-grid-plain.mp3",
+      "hash": "68dbc8f86eee0bd5",
+      "bytes": 128493
+    },
+    "s1-04-mlp:detail": {
+      "file": "s1-04-mlp-detail.mp3",
+      "hash": "1bbbd423ddf87aeb",
+      "bytes": 152493
+    },
+    "s1-04-mlp:plain": {
+      "file": "s1-04-mlp-plain.mp3",
+      "hash": "90aea897f72fd547",
+      "bytes": 152493
+    },
+    "s1-05-attention:detail": {
+      "file": "s1-05-attention-detail.mp3",
+      "hash": "86c95892a6cd4a17",
+      "bytes": 176493
+    },
+    "s1-05-attention:plain": {
+      "file": "s1-05-attention-plain.mp3",
+      "hash": "21988efce218a60a",
+      "bytes": 176493
+    },
+    "s1-06-cells-vs-weights:detail": {
+      "file": "s1-06-cells-vs-weights-detail.mp3",
+      "hash": "ee33c213efe43750",
+      "bytes": 144429
+    },
+    "s1-06-cells-vs-weights:plain": {
+      "file": "s1-06-cells-vs-weights-plain.mp3",
+      "hash": "7e43c5caefa90dc5",
+      "bytes": 144429
+    },
+    "s1-07-inside-a-layer:detail": {
+      "file": "s1-07-inside-a-layer-detail.mp3",
+      "hash": "a635d4cea8385a04",
+      "bytes": 192429
+    },
+    "s1-07-inside-a-layer:plain": {
+      "file": "s1-07-inside-a-layer-plain.mp3",
+      "hash": "028ccac7b6c65379",
+      "bytes": 192429
+    },
+    "s1-08-reading-output:detail": {
+      "file": "s1-08-reading-output-detail.mp3",
+      "hash": "f995f3131ab73169",
+      "bytes": 156429
+    },
+    "s1-08-reading-output:plain": {
+      "file": "s1-08-reading-output-plain.mp3",
+      "hash": "ced4e885be4335ac",
+      "bytes": 156429
+    },
+    "s1-09-what-is-stored:detail": {
+      "file": "s1-09-what-is-stored-detail.mp3",
+      "hash": "f1e75aae7179fa9c",
+      "bytes": 192429
+    },
+    "s1-09-what-is-stored:plain": {
+      "file": "s1-09-what-is-stored-plain.mp3",
+      "hash": "8c91c576e94ffa25",
+      "bytes": 192429
+    },
+    "s1-10-generation:detail": {
+      "file": "s1-10-generation-detail.mp3",
+      "hash": "be59440272a2c37c",
+      "bytes": 280461
+    },
+    "s1-10-generation:plain": {
+      "file": "s1-10-generation-plain.mp3",
+      "hash": "f35259b79af9ce8f",
+      "bytes": 280461
+    },
+    "s2-01-direction:detail": {
+      "file": "s2-01-direction-detail.mp3",
+      "hash": "f0da5512b78d0b80",
+      "bytes": 172461
+    },
+    "s2-01-direction:plain": {
+      "file": "s2-01-direction-plain.mp3",
+      "hash": "7faf78f34d67e532",
+      "bytes": 172461
+    },
+    "s2-02-scoring:detail": {
+      "file": "s2-02-scoring-detail.mp3",
+      "hash": "72dd107390f30c2c",
+      "bytes": 160461
+    },
+    "s2-02-scoring:plain": {
+      "file": "s2-02-scoring-plain.mp3",
+      "hash": "21fc21db5f69a1bd",
+      "bytes": 160461
+    },
+    "s2-03-ablation:detail": {
+      "file": "s2-03-ablation-detail.mp3",
+      "hash": "022c9af5fe53ee10",
+      "bytes": 144429
+    },
+    "s2-03-ablation:plain": {
+      "file": "s2-03-ablation-plain.mp3",
+      "hash": "53d5100465454ea1",
+      "bytes": 144429
+    },
+    "s2-04-interventions:detail": {
+      "file": "s2-04-interventions-detail.mp3",
+      "hash": "9253212512ecfa98",
+      "bytes": 180429
+    },
+    "s2-04-interventions:plain": {
+      "file": "s2-04-interventions-plain.mp3",
+      "hash": "ceba48e103b70d07",
+      "bytes": 180429
+    },
+    "s2-05-position-scope:detail": {
+      "file": "s2-05-position-scope-detail.mp3",
+      "hash": "c65e6b00e7785de5",
+      "bytes": 205293
+    },
+    "s2-05-position-scope:plain": {
+      "file": "s2-05-position-scope-plain.mp3",
+      "hash": "43a00287f22f12ef",
+      "bytes": 205293
+    },
+    "s2-06-read-points:detail": {
+      "file": "s2-06-read-points-detail.mp3",
+      "hash": "3d947e0c32e2501f",
+      "bytes": 176493
+    },
+    "s2-06-read-points:plain": {
+      "file": "s2-06-read-points-plain.mp3",
+      "hash": "c25e67fef3eaa1ac",
+      "bytes": 176493
+    },
+    "s2-07-measurement:detail": {
+      "file": "s2-07-measurement-detail.mp3",
+      "hash": "c3af8bd746d85bf7",
+      "bytes": 222861
+    },
+    "s2-07-measurement:plain": {
+      "file": "s2-07-measurement-plain.mp3",
+      "hash": "f381d800f3fdca0d",
+      "bytes": 222861
+    },
+    "s2-08-headline:detail": {
+      "file": "s2-08-headline-detail.mp3",
+      "hash": "a94a9549575cb1b9",
+      "bytes": 288429
+    },
+    "s2-08-headline:plain": {
+      "file": "s2-08-headline-plain.mp3",
+      "hash": "6cefd942f19336c3",
+      "bytes": 288429
+    },
+    "s2-09-double-dissociation:detail": {
+      "file": "s2-09-double-dissociation-detail.mp3",
+      "hash": "1af7d6b4b6d59ef9",
+      "bytes": 210861
+    },
+    "s2-09-double-dissociation:plain": {
+      "file": "s2-09-double-dissociation-plain.mp3",
+      "hash": "3b1ffd37ca9b2088",
+      "bytes": 210861
+    },
+    "s2-10-frontier:detail": {
+      "file": "s2-10-frontier-detail.mp3",
+      "hash": "bef4e210d0c17d36",
+      "bytes": 224493
+    },
+    "s2-10-frontier:plain": {
+      "file": "s2-10-frontier-plain.mp3",
+      "hash": "8fa1ed40ab63969f",
+      "bytes": 224493
+    },
+    "s2-11-where-they-sit:detail": {
+      "file": "s2-11-where-they-sit-detail.mp3",
+      "hash": "35ae951a4397d365",
+      "bytes": 160461
+    },
+    "s2-11-where-they-sit:plain": {
+      "file": "s2-11-where-they-sit-plain.mp3",
+      "hash": "3c9a6690b63b5787",
+      "bytes": 160461
+    },
+    "s2-12-depth-bands:detail": {
+      "file": "s2-12-depth-bands-detail.mp3",
+      "hash": "1d380580633f92bb",
+      "bytes": 200493
+    },
+    "s2-12-depth-bands:plain": {
+      "file": "s2-12-depth-bands-plain.mp3",
+      "hash": "d0d3b525872aa876",
+      "bytes": 200493
+    },
+    "s2-13-depth-gap:detail": {
+      "file": "s2-13-depth-gap-detail.mp3",
+      "hash": "637a648e2c3ee440",
+      "bytes": 184461
+    },
+    "s2-13-depth-gap:plain": {
+      "file": "s2-13-depth-gap-plain.mp3",
+      "hash": "cd2a1b47f13f87ec",
+      "bytes": 184461
+    },
+    "s2-14-disconnection:detail": {
+      "file": "s2-14-disconnection-detail.mp3",
+      "hash": "377a607764c2a917",
+      "bytes": 200493
+    },
+    "s2-14-disconnection:plain": {
+      "file": "s2-14-disconnection-plain.mp3",
+      "hash": "5973eeb48fdad685",
+      "bytes": 200493
+    },
+    "s2-15-unknowns:detail": {
+      "file": "s2-15-unknowns-detail.mp3",
+      "hash": "07026a049ecb6e28",
+      "bytes": 297261
+    },
+    "s2-15-unknowns:plain": {
+      "file": "s2-15-unknowns-plain.mp3",
+      "hash": "f55a29f5f38282f1",
+      "bytes": 297261
+    },
+    "s3-01-soup:detail": {
+      "file": "s3-01-soup-detail.mp3",
+      "hash": "b13eabf85f3f91fe",
+      "bytes": 284493
+    },
+    "s3-01-soup:plain": {
+      "file": "s3-01-soup-plain.mp3",
+      "hash": "298cab145fa1440e",
+      "bytes": 284493
+    },
+    "s3-02-instructions:detail": {
+      "file": "s3-02-instructions-detail.mp3",
+      "hash": "a37d1763a2bdf870",
+      "bytes": 180429
+    },
+    "s3-02-instructions:plain": {
+      "file": "s3-02-instructions-plain.mp3",
+      "hash": "9075d6f0271d5b9e",
+      "bytes": 180429
+    },
+    "s3-03-replicator:detail": {
+      "file": "s3-03-replicator-detail.mp3",
+      "hash": "2ee7b9ffce3881f7",
+      "bytes": 212493
+    },
+    "s3-03-replicator:plain": {
+      "file": "s3-03-replicator-plain.mp3",
+      "hash": "63e867a4b448f61d",
+      "bytes": 212493
+    },
+    "s3-04-dataset:detail": {
+      "file": "s3-04-dataset-detail.mp3",
+      "hash": "19986be5d178dd0e",
+      "bytes": 208461
+    },
+    "s3-04-dataset:plain": {
+      "file": "s3-04-dataset-plain.mp3",
+      "hash": "db68d9415a559ff8",
+      "bytes": 208461
+    },
+    "s3-05-model:detail": {
+      "file": "s3-05-model-detail.mp3",
+      "hash": "a4922098c7f8e6ac",
+      "bytes": 204429
+    },
+    "s3-05-model:plain": {
+      "file": "s3-05-model-plain.mp3",
+      "hash": "46ec4baae85a82a0",
+      "bytes": 204429
+    },
+    "s3-06-training:detail": {
+      "file": "s3-06-training-detail.mp3",
+      "hash": "821e19848085810f",
+      "bytes": 208461
+    },
+    "s3-06-training:plain": {
+      "file": "s3-06-training-plain.mp3",
+      "hash": "6302ff58943240a3",
+      "bytes": 208461
+    },
+    "s3-07-result:detail": {
+      "file": "s3-07-result-detail.mp3",
+      "hash": "a87f1c4d702c77e7",
+      "bytes": 160461
+    },
+    "s3-07-result:plain": {
+      "file": "s3-07-result-plain.mp3",
+      "hash": "122d3d3a4a552e2d",
+      "bytes": 160461
+    },
+    "s3-08-grows:detail": {
+      "file": "s3-08-grows-detail.mp3",
+      "hash": "ef8c5b9c523e2b89",
+      "bytes": 176493
+    },
+    "s3-08-grows:plain": {
+      "file": "s3-08-grows-plain.mp3",
+      "hash": "49693c61cd308c4f",
+      "bytes": 176493
+    },
+    "s3-09-held-out:detail": {
+      "file": "s3-09-held-out-detail.mp3",
+      "hash": "22f9b2107e8b2fab",
+      "bytes": 192429
+    },
+    "s3-09-held-out:plain": {
+      "file": "s3-09-held-out-plain.mp3",
+      "hash": "389450bc5987d505",
+      "bytes": 192429
+    },
+    "s3-10-open:detail": {
+      "file": "s3-10-open-detail.mp3",
+      "hash": "5f3b1eb0d69256c9",
+      "bytes": 240429
+    },
+    "s3-10-open:plain": {
+      "file": "s3-10-open-plain.mp3",
+      "hash": "11cb5c2bd48410f9",
+      "bytes": 240429
+    },
+    "s4-01-two-costs-across:detail": {
+      "file": "s4-01-two-costs-across-detail.mp3",
+      "hash": "999d3f7244178aae",
+      "bytes": 176493
+    },
+    "s4-01-two-costs-across:plain": {
+      "file": "s4-01-two-costs-across-plain.mp3",
+      "hash": "ade0e2ff92dec24b",
+      "bytes": 176493
+    },
+    "s4-02-thinner-strip:detail": {
+      "file": "s4-02-thinner-strip-detail.mp3",
+      "hash": "54fb5a7df6b7a4f2",
+      "bytes": 232461
+    },
+    "s4-02-thinner-strip:plain": {
+      "file": "s4-02-thinner-strip-plain.mp3",
+      "hash": "aff1d17f9d50502d",
+      "bytes": 232461
+    },
+    "s4-03-fewer-copies:detail": {
+      "file": "s4-03-fewer-copies-detail.mp3",
+      "hash": "e78971447fcdca4a",
+      "bytes": 192429
+    },
+    "s4-03-fewer-copies:plain": {
+      "file": "s4-03-fewer-copies-plain.mp3",
+      "hash": "79333cb3a05dc7b1",
+      "bytes": 192429
+    },
+    "s4-04-shorter-arcs:detail": {
+      "file": "s4-04-shorter-arcs-detail.mp3",
+      "hash": "09cdaf2b954b373d",
+      "bytes": 200493
+    },
+    "s4-04-shorter-arcs:plain": {
+      "file": "s4-04-shorter-arcs-plain.mp3",
+      "hash": "9ede5c16240c4dfa",
+      "bytes": 200493
+    },
+    "s4-05-chosen-arcs:detail": {
+      "file": "s4-05-chosen-arcs-detail.mp3",
+      "hash": "a496e24480cbce2e",
+      "bytes": 216429
+    },
+    "s4-05-chosen-arcs:plain": {
+      "file": "s4-05-chosen-arcs-plain.mp3",
+      "hash": "4d52eeabec276966",
+      "bytes": 216429
+    },
+    "s4-06-rows-without-arcs:detail": {
+      "file": "s4-06-rows-without-arcs-detail.mp3",
+      "hash": "67b33b64abbe9968",
+      "bytes": 264429
+    },
+    "s4-06-rows-without-arcs:plain": {
+      "file": "s4-06-rows-without-arcs-plain.mp3",
+      "hash": "a07955c2524fb266",
+      "bytes": 264429
+    },
+    "s4-07-the-stack:detail": {
+      "file": "s4-07-the-stack-detail.mp3",
+      "hash": "5080d62d496d5804",
+      "bytes": 224493
+    },
+    "s4-07-the-stack:plain": {
+      "file": "s4-07-the-stack-plain.mp3",
+      "hash": "9f2f9105743f144e",
+      "bytes": 224493
+    },
+    "s5-01-two-costs-up:detail": {
+      "file": "s5-01-two-costs-up-detail.mp3",
+      "hash": "fcdf1bee535d6d36",
+      "bytes": 176493
+    },
+    "s5-01-two-costs-up:plain": {
+      "file": "s5-01-two-costs-up-plain.mp3",
+      "hash": "dae1724e5141d928",
+      "bytes": 176493
+    },
+    "s5-02-cells-with-rooms:detail": {
+      "file": "s5-02-cells-with-rooms-detail.mp3",
+      "hash": "724888a0af610a04",
+      "bytes": 232461
+    },
+    "s5-02-cells-with-rooms:plain": {
+      "file": "s5-02-cells-with-rooms-plain.mp3",
+      "hash": "f340b007eefbbf1e",
+      "bytes": 232461
+    },
+    "s5-03-narrower-rooms:detail": {
+      "file": "s5-03-narrower-rooms-detail.mp3",
+      "hash": "54217f29ec54741d",
+      "bytes": 200493
+    },
+    "s5-03-narrower-rooms:plain": {
+      "file": "s5-03-narrower-rooms-plain.mp3",
+      "hash": "4cccf1e6fd19773a",
+      "bytes": 200493
+    },
+    "s5-04-memory-outside:detail": {
+      "file": "s5-04-memory-outside-detail.mp3",
+      "hash": "ddc130f0cf9118fe",
+      "bytes": 208461
+    },
+    "s5-04-memory-outside:plain": {
+      "file": "s5-04-memory-outside-plain.mp3",
+      "hash": "1c81d16fb67ff726",
+      "bytes": 208461
+    },
+    "s5-05-columns-with-lanes:detail": {
+      "file": "s5-05-columns-with-lanes-detail.mp3",
+      "hash": "ad74f900028b92ae",
+      "bytes": 216429
+    },
+    "s5-05-columns-with-lanes:plain": {
+      "file": "s5-05-columns-with-lanes-plain.mp3",
+      "hash": "9d431209f1ee6492",
+      "bytes": 216429
+    },
+    "s5-06-looking-down:detail": {
+      "file": "s5-06-looking-down-detail.mp3",
+      "hash": "3863dc9e1f3924bb",
+      "bytes": 216429
+    },
+    "s5-06-looking-down:plain": {
+      "file": "s5-06-looking-down-plain.mp3",
+      "hash": "e3983e9dc6efb145",
+      "bytes": 216429
+    },
+    "s5-07-rows-that-repeat:detail": {
+      "file": "s5-07-rows-that-repeat-detail.mp3",
+      "hash": "4bcebf1444a11a9f",
+      "bytes": 216429
+    },
+    "s5-07-rows-that-repeat:plain": {
+      "file": "s5-07-rows-that-repeat-plain.mp3",
+      "hash": "fd18f6b0281bd7dd",
+      "bytes": 216429
+    },
+    "s5-08-two-tokens-out:detail": {
+      "file": "s5-08-two-tokens-out-detail.mp3",
+      "hash": "75746c5b18d8fc05",
+      "bytes": 160461
+    },
+    "s5-08-two-tokens-out:plain": {
+      "file": "s5-08-two-tokens-out-plain.mp3",
+      "hash": "03984106bda93c22",
+      "bytes": 160461
+    },
+    "s5-09-back-to-the-search:detail": {
+      "file": "s5-09-back-to-the-search-detail.mp3",
+      "hash": "9791ae168841fcb9",
+      "bytes": 256461
+    },
+    "s5-09-back-to-the-search:plain": {
+      "file": "s5-09-back-to-the-search-plain.mp3",
+      "hash": "89c234519c658d73",
+      "bytes": 256461
+    }
+  }
+}

@@ -10,13 +10,13 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const SCHEMA = 'transformer-animations-publication-v1';
-export const MAX_BYTES = 32 * 1024 * 1024; // 32 MiB cap (current bundle is ~4.6 MiB)
+export const MAX_BYTES = 64 * 1024 * 1024; // 64 MiB cap (site + narrated MP3 tracks)
 export const ALLOWED_TOP_DIRS = new Set(['site', 'core', 'scenes', 'data', 'vendor']);
 export const REQUIRED_ROOT_FILES = new Set(['.nojekyll', 'index.html']);
 const TEXT_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt']);
 const ALLOWED_EXTS = new Set([
   '.html', '.css', '.js', '.mjs', '.json',
-  '.woff2', '.png', '.jpg', '.jpeg', '.svg', '.webp', '.txt',
+  '.woff2', '.png', '.jpg', '.jpeg', '.svg', '.webp', '.txt', '.mp3',
 ]);
 
 // Local paths and credential patterns that must never appear in a public bundle.
