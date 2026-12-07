@@ -1,0 +1,67 @@
+// S5-05: Columns with lanes (Series 5, scene 5).
+// Beats and camera keyframes match docs/storyboards/s5-05-columns-with-lanes.md verbatim.
+export default {
+  id: 's5-05-columns-with-lanes',
+  series: 5,
+  number: 5,
+  title: 'Columns with lanes',
+  kind: 'teaching',
+  player: 'interactive',
+  duration: 54,
+  beats: [
+    {
+      t: 0.8,
+      end: 7.2,
+      tag: '01 · ONE COLUMN, ONE STREAM',
+      plain: "In Series 1, each word's column was one stream.",
+      caption: 'Qwen3-4B: one 2,560-number residual stream per position, which every layer adds to.',
+    },
+    {
+      t: 7.6,
+      end: 15.6,
+      tag: '02 · FOUR LANES, BLENDED',
+      plain: 'One design splits the column into four lanes. Each layer reads a blend of them.',
+      caption: 'DeepSeek-V4 (2026), <em>mHC</em>: 4 residual streams. Each block reads a weighted blend of the 4.',
+      terms: ['lane'],
+    },
+    {
+      t: 16.0,
+      end: 24.0,
+      tag: '03 · WRITTEN BACK, MIXED',
+      plain: 'The layer writes its result into each lane. The old lanes also mix together.',
+      caption: 'Streams get the output at their own weights. A 4 by 4 matrix mixes old ones.',
+    },
+    {
+      t: 24.4,
+      end: 32.4,
+      tag: '04 · KEPT CLOSE TO BALANCED',
+      plain: 'The mixing is kept close to balanced. The aim is steady behavior in very deep stacks.',
+      caption: '<em>Doubly stochastic</em>, approximately: rows and columns sum to about 1 after 20 Sinkhorn iterations.',
+      terms: ['doubly-stochastic', 'sinkhorn-iteration'],
+    },
+    {
+      t: 32.8,
+      end: 40.8,
+      tag: '05 · NO MIXING MATRIX',
+      plain: 'A second design keeps four lanes but has no mixing step between them.',
+      caption: 'Qwen3.8-Flash-Next (2026), <em>Gated Residual</em>: 4 branches, no matrix. Each block averages them through a per-element gate.',
+      terms: ['gate'],
+    },
+    {
+      t: 41.2,
+      end: 50.0,
+      tag: '06 · WRITTEN WITH ONE DIAL',
+      plain: 'Each block writes back with a single dial per lane, set between nothing and double.',
+      caption: 'Write: one scalar per branch between 0 and 2; the old branches are added back unchanged.',
+    },
+  ],
+  camera: [
+    { t: 0, pos: [-3, 0, 20], target: [0, 0, 0] },
+    { t: 7.6, pos: [1, 0.5, 14], target: [0, 0, 0] },
+    { t: 16.0, pos: [3, 1.5, 12], target: [0, -0.5, 0] },
+    { t: 24.4, pos: [3, 1.5, 12], target: [0, -0.5, 0] },
+    { t: 32.8, pos: [-1, 1, 13], target: [0, -0.5, 0] },
+    { t: 41.2, pos: [-1, 1, 13], target: [0, -0.5, 0] },
+    { t: 54, pos: [-9, -3, 31], target: [0, -1, 0] },
+  ],
+};

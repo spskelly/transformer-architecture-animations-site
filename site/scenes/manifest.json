@@ -342,6 +342,87 @@
       "duration": 56,
       "path": "s4/07-the-stack",
       "player": "interactive"
+    },
+    {
+      "id": "s5-01-two-costs-up",
+      "series": 5,
+      "number": 1,
+      "title": "Every neuron, once",
+      "duration": 44,
+      "path": "s5/01-two-costs-up",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-02-cells-with-rooms",
+      "series": 5,
+      "number": 2,
+      "title": "Cells with rooms",
+      "duration": 58,
+      "path": "s5/02-cells-with-rooms",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-03-narrower-rooms",
+      "series": 5,
+      "number": 3,
+      "title": "Narrower rooms, more of them",
+      "duration": 50,
+      "path": "s5/03-narrower-rooms",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-04-memory-outside",
+      "series": 5,
+      "number": 4,
+      "title": "Memory outside the grid",
+      "duration": 52,
+      "path": "s5/04-memory-outside",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-05-columns-with-lanes",
+      "series": 5,
+      "number": 5,
+      "title": "Columns with lanes",
+      "duration": 54,
+      "path": "s5/05-columns-with-lanes",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-06-looking-down",
+      "series": 5,
+      "number": 6,
+      "title": "Looking back down the column",
+      "duration": 54,
+      "path": "s5/06-looking-down",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-07-rows-that-repeat",
+      "series": 5,
+      "number": 7,
+      "title": "Rows that repeat",
+      "duration": 54,
+      "path": "s5/07-rows-that-repeat",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-08-two-tokens-out",
+      "series": 5,
+      "number": 8,
+      "title": "Two tokens out",
+      "duration": 40,
+      "path": "s5/08-two-tokens-out",
+      "player": "interactive"
+    },
+    {
+      "id": "s5-09-back-to-the-search",
+      "series": 5,
+      "number": 9,
+      "title": "Back to the search",
+      "duration": 64,
+      "path": "s5/09-back-to-the-search",
+      "player": "interactive"
     }
   ]
 }

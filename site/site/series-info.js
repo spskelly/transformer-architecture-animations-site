@@ -26,4 +26,9 @@ export const SERIES_INFO = Object.freeze({
     still: './img/series-4.png',
     alt: 'The 3D transformer grid in a 3-to-1 hybrid layout with cyan running-memory bars on linear rows and amber sparse attention arcs and compressed cache slabs on attention rows.',
   }),
+  5: Object.freeze({
+    summary: 'How newer models change cells and columns: routed experts and LatentMoE, external n-gram tables, multi-lane streams, attention over depth, looped rows, and multi-token prediction.',
+    still: './img/series-5.png',
+    alt: 'The 3D transformer grid with cells split into routed expert slots and a bright shared expert strip along the bottom, highlighting sparse routing across columns.',
+  }),
 });

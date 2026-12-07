@@ -1,0 +1,66 @@
+// S5-04: Memory outside the grid (Series 5, scene 4).
+// Beats and camera keyframes match docs/storyboards/s5-04-memory-outside.md verbatim.
+export default {
+  id: 's5-04-memory-outside',
+  series: 5,
+  number: 4,
+  title: 'Memory outside the grid',
+  kind: 'teaching',
+  player: 'interactive',
+  duration: 52,
+  beats: [
+    {
+      t: 0.8,
+      end: 7.6,
+      tag: '01 · OUTSIDE THE NEURONS',
+      plain: 'Capacity can also live outside the neurons, in a lookup table.',
+      caption: 'Table rows are fetched, not computed: no attention arcs, no MLP neurons.',
+    },
+    {
+      t: 8.0,
+      end: 15.6,
+      tag: '02 · LAST TWO, LAST THREE',
+      plain: 'For each word, the model looks up notes on the last two and three words.',
+      caption: 'Qwen3.8-Flash-Next (2026): bigrams and trigrams ending at each token are hashed into one table.',
+      terms: ['n-gram', 'hash'],
+    },
+    {
+      t: 16.0,
+      end: 23.6,
+      tag: '03 · ONE HUGE TABLE',
+      plain: 'All those notes live in one huge table, kept outside the grid.',
+      caption: 'About 51 billion numbers, kept in host memory off the accelerator, rows prefetched.',
+      terms: ['host-memory'],
+    },
+    {
+      t: 24.0,
+      end: 31.6,
+      tag: '04 · ADDED AT LAYER 2',
+      plain: "The note is mixed into the word's running numbers at the second layer.",
+      caption: 'The 2,560-number result is gated per branch and added at layer 2, counting from 1.',
+    },
+    {
+      t: 32.0,
+      end: 39.6,
+      tag: '05 · A LOOKUP, NOT A CALCULATION',
+      plain: 'Fetching a note is a lookup, not a calculation. The table adds to model size.',
+      caption: 'Paper: 125 billion parameters in the main model, plus the 51 billion table.',
+    },
+    {
+      t: 40.0,
+      end: 50.8,
+      tag: '06 · ANOTHER TABLE',
+      plain: 'Another model, Gemma 4 E4B, also carries lookup tables. They are why its effective size is smaller than its total.',
+      caption: 'Gemma 4 E4B (2026): per-layer embedding tables of about 2.8 billion parameters; 4.5 billion effective, 8 billion total.',
+    },
+  ],
+  camera: [
+    { t: 0, pos: [-9, -3, 31], target: [0, -1, 0] },
+    { t: 8.0, pos: [-6, 0, 24], target: [-2, 0, 0] },
+    { t: 16.0, pos: [-10, 0, 26], target: [-4, 0, 0] },
+    { t: 24.0, pos: [-6, -3, 22], target: [-2, -4, 0] },
+    { t: 32.0, pos: [-8, -1, 28], target: [-3, -1, 0] },
+    { t: 40.0, pos: [-6, 0, 24], target: [-2, 0, 0] },
+    { t: 52, pos: [-9, -3, 31], target: [0, -1, 0] },
+  ],
+};

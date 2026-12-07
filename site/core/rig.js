@@ -16,6 +16,7 @@ import { clamp, lerp, easeIO, seededRng } from './timeline.js';
 export const TOKENS = Object.freeze(['The', 'cat', 'sat', 'on', 'the', 'mat', '.']);
 
 const ROW_SETS = Object.freeze({
+  '32': ['emb', '1', '2', '3', '4', '5', '6', '7', '8', '9', '...', '32'],
   '36': ['emb', '1', '2', '3', '4', '5', '6', '7', '8', '9', '...', '36'],
   '42': ['emb', '1', '2', '3', '4', '5', '6', '7', '8', '9', '...', '42'],
   '48': ['emb', '1', '2', '3', '4', '5', '6', '7', '8', '9', '...', '48'],
@@ -64,13 +65,26 @@ export const DEFAULT_STATE = Object.freeze({
   stateMatrix: 0,          // 0..1: floating 6x6 illustrative state matrix (delta-rule overwrite)
   kdaLanes: 0,             // 0..1: 6 channel lanes fading at distinct per-channel decay rates
 
-  // Series 5 (MoE + Residual Stream)
+  // Series 5 (MoE, LatentMoE, Lookup Memory, Residual Lanes, Depth Arcs, Looped Depth, MTP)
   moeSplit: 0,             // 0..1: splits cells into 16 vertical expert slots + 1 shared slot
   moeActive: 0,            // 0..1: lights seeded routed slots + shared slot
   moeMemoryGhost: 0,       // 0..1: shows all idle expert slots faintly loaded in memory
   moeRouter: 0,            // 0..1: router funnel & score ticks above focus cell
   moeActiveCount: 2,       // 1..4 illustrative lit routed slots (plus shared)
   streamPulse: 0,          // 0..1: vertical residual stream spine + single-pass climb pulse
+  latentPinch: 0,          // 0..1: pinches routed expert slots into narrower waist (shared/router stay full)
+  latentRatio: 0.5,        // 0.5 for Kimi K3 (2x), 0.25 for Nemotron (4x)
+  lookupTable: 0,          // 0..1: external n-gram lookup block left of grid + side arrow into row 2
+  lookupSecondary: 0,      // 0..1: smaller secondary lookup table block (Gemma 4 E4B)
+  laneSplit: 0,            // 0..1: splits focus column into 4 parallel equal-width residual lanes
+  laneMix: 0,              // 0..1: mHC 4x4 mixing ribbons between adjacent rows
+  laneGated: 0,            // 0..1: Gated Residual parallel lanes with gate collar & 4 write dials
+  depthArcs: 0,            // 0..1: Attention Residuals downward arcs inside one column
+  depthBlocks: 0,          // 0..1: 12-layer block brackets and block-sum landing nodes
+  loopBand: 0,             // 0..1: looped depth bracket (rows 3..8) + return arrow + 2-pass climb pulse
+  mtpLayer: 0,             // 0..1: extra MTP cell above newest column + dimmer draft token
+  mtpTraining: 0,          // 0..1: ghost MTP cells above every column (training picture)
+  mtpDrafter: 0,           // 0..1: separate 4-layer drafter block right of grid reading cache
 });
 
 const lerpArr = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
@@ -118,6 +132,19 @@ export function blendState(a, b, rawU) {
     moeRouter: lerp(A.moeRouter, B.moeRouter, u),
     moeActiveCount: Math.round(lerp(A.moeActiveCount, B.moeActiveCount, u)),
     streamPulse: lerp(A.streamPulse, B.streamPulse, u),
+    latentPinch: lerp(A.latentPinch, B.latentPinch, u),
+    latentRatio: lerp(A.latentRatio, B.latentRatio, u),
+    lookupTable: lerp(A.lookupTable, B.lookupTable, u),
+    lookupSecondary: lerp(A.lookupSecondary, B.lookupSecondary, u),
+    laneSplit: lerp(A.laneSplit, B.laneSplit, u),
+    laneMix: lerp(A.laneMix, B.laneMix, u),
+    laneGated: lerp(A.laneGated, B.laneGated, u),
+    depthArcs: lerp(A.depthArcs, B.depthArcs, u),
+    depthBlocks: lerp(A.depthBlocks, B.depthBlocks, u),
+    loopBand: lerp(A.loopBand, B.loopBand, u),
+    mtpLayer: lerp(A.mtpLayer, B.mtpLayer, u),
+    mtpTraining: lerp(A.mtpTraining, B.mtpTraining, u),
+    mtpDrafter: lerp(A.mtpDrafter, B.mtpDrafter, u),
   };
 }
 
@@ -242,6 +269,33 @@ export function createRig(container, { themeName = 'dark', orbit = false, rowSet
   let streamPulseMat = null;
   let streamTicks = [];
 
+  // Series 5 extended sub-rigs
+  let latentCollarGroup = null;
+  let latentCollars = [];
+  let lookupGroup = null;
+  let lookupMain = null;
+  let lookupSec = null;
+  let lookupArrows = [];
+  let lookupPulse = null;
+  let laneGroup = null;
+  let laneLines = [];
+  let laneMixRibbons = [];
+  let laneGatedDials = [];
+  let depthGroup = null;
+  let depthArcItems = [];
+  let depthBlockNodes = [];
+  let loopGroup = null;
+  let loopBracketMat = null;
+  let loopReturnMat = null;
+  let loopReturnPts = [];
+  let loopPulse = null;
+  let mtpGroup = null;
+  let mtpMainCell = null;
+  let mtpDraftBlock = null;
+  let mtpGhostCells = [];
+  let mtpDrafterCells = [];
+  let mtpDrafterLines = [];
+
   const COLS = 7;
   const ROWS = 12;
   const SLOTS = 16;
@@ -312,6 +366,8 @@ export function createRig(container, { themeName = 'dark', orbit = false, rowSet
     nopeMarkers = []; cacheSlabs = []; sharePointers = []; kvSplitItems = [];
     headRays = []; headGlyphs = []; headKvPairs = []; stateBars = []; stateMatrixCells = [];
     kdaLanes = []; moeRouterTicks = []; streamTicks = [];
+    latentCollars = []; lookupArrows = []; laneLines = []; laneMixRibbons = []; laneGatedDials = [];
+    depthArcItems = []; depthBlockNodes = []; mtpGhostCells = []; mtpDrafterCells = []; mtpDrafterLines = [];
   }
 
   function buildScene(nextThemeName, nextRowSet = activeRowSet) {
@@ -671,6 +727,207 @@ export function createRig(container, { themeName = 'dark', orbit = false, rowSet
       streamTicks.push({ row: r, mesh: tkMesh, mat: tkMat });
     }
 
+    // ---- 9. LatentMoE Projection Collars (s5-03) ----
+    latentCollarGroup = new THREE.Group();
+    gridRoot.add(latentCollarGroup);
+    for (const dy of [-CELL.h * 0.25, CELL.h * 0.42]) {
+      const cMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0, depthWrite: false });
+      const cMesh = new THREE.Mesh(new THREE.BoxGeometry(CELL.w * 0.92, 0.08, 0.16), cMat);
+      cMesh.position.set(0, dy, 0.18);
+      latentCollarGroup.add(cMesh);
+      latentCollars.push({ mesh: cMesh, mat: cMat });
+    }
+
+    // ---- 10. External N-Gram Lookup Memory Table (s5-04) ----
+    lookupGroup = new THREE.Group();
+    gridRoot.add(lookupGroup);
+    const tblX = grid.layout.colX(0) - 4.4;
+    const tblY = grid.layout.rowY(4);
+    const tblMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.dim), transparent: true, opacity: 0, depthWrite: false });
+    const tblEdge = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0 });
+    lookupMain = new THREE.Mesh(new THREE.BoxGeometry(2.8, 6.2, 0.6), tblMat);
+    lookupMain.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.8, 6.2, 0.6)), tblEdge));
+    lookupMain.position.set(tblX, tblY, 0);
+    lookupMain.userData = { mat: tblMat, edgeMat: tblEdge };
+    lookupGroup.add(lookupMain);
+
+    // Lit row inside main lookup table + side entry arrows into row 2
+    const row2Y = grid.layout.rowY(2);
+    for (let c = 0; c < COLS; c += 1) {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(tblX + 1.4, tblY - 1.6 + c * 0.45, 0.22),
+        new THREE.Vector3(tblX + 2.8, row2Y, 0.28),
+        new THREE.Vector3(grid.layout.colX(c) - CELL.w * 0.45, row2Y, 0.28),
+      ]);
+      const aMat = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0 });
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(24)), aMat);
+      lookupGroup.add(line);
+      lookupArrows.push({ col: c, line, mat: aMat, pts: curve.getPoints(24) });
+    }
+    lookupPulse = new THREE.Sprite(materials.packet(glowTex));
+    lookupPulse.scale.set(0.55, 0.55, 1);
+    lookupGroup.add(lookupPulse);
+
+    const secMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0, depthWrite: false });
+    const secEdge = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0 });
+    lookupSec = new THREE.Mesh(new THREE.BoxGeometry(1.7, 3.0, 0.45), secMat);
+    lookupSec.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.7, 3.0, 0.45)), secEdge));
+    lookupSec.position.set(tblX, grid.layout.rowY(2), 0.7);
+    lookupSec.userData = { mat: secMat, edgeMat: secEdge };
+    lookupGroup.add(lookupSec);
+
+    // ---- 11. Multi-Lane Residual Column: mHC & Gated Residual (s5-05) ----
+    laneGroup = new THREE.Group();
+    gridRoot.add(laneGroup);
+    const laneOffsets = [-0.63, -0.21, 0.21, 0.63];
+    const laneY0 = grid.layout.rowY(0);
+    const laneY1 = grid.layout.rowY(ROWS - 1);
+    for (let l = 0; l < 4; l += 1) {
+      const lMat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(l % 2 === 0 ? theme.flow : theme.attention),
+        transparent: true, opacity: 0, blending: addBlend, depthWrite: false,
+      });
+      const lMesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, laneY1 - laneY0 + 0.6, 0.14), lMat);
+      lMesh.position.set(laneOffsets[l], (laneY0 + laneY1) * 0.5, 0.26);
+      laneGroup.add(lMesh);
+      laneLines.push({ idx: l, mesh: lMesh, mat: lMat });
+
+      // Gated residual write dial per lane at row 5
+      const dMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0, depthWrite: false });
+      const dMesh = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.18), dMat);
+      dMesh.position.set(laneOffsets[l], grid.layout.rowY(5), 0.42);
+      laneGroup.add(dMesh);
+      laneGatedDials.push({ idx: l, mesh: dMesh, mat: dMat });
+    }
+    // 4x4 mHC mixing ribbons between rows 3->4, 4->5, 5->6
+    for (const r of [3, 4, 5]) {
+      const yA = grid.layout.rowY(r);
+      const yB = grid.layout.rowY(r + 1);
+      for (let i = 0; i < 4; i += 1) {
+        for (let j = 0; j < 4; j += 1) {
+          const rGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(laneOffsets[i], yA, 0.34),
+            new THREE.Vector3((laneOffsets[i] + laneOffsets[j]) * 0.5, (yA + yB) * 0.5, 0.44),
+            new THREE.Vector3(laneOffsets[j], yB, 0.34),
+          ]);
+          const w = i === j ? 0.55 : (0.14 + ((i * 7 + j * 13 + r * 3) % 5) * 0.06);
+          const rMat = new THREE.LineBasicMaterial({ color: new THREE.Color(i === j ? theme.flow : theme.attention), transparent: true, opacity: 0 });
+          const line = new THREE.Line(rGeo, rMat);
+          laneGroup.add(line);
+          laneMixRibbons.push({ line, mat: rMat, w });
+        }
+      }
+    }
+
+    // ---- 12. Attention Residuals: Vertical Depth Arcs & Block Nodes (s5-06) ----
+    depthGroup = new THREE.Group();
+    gridRoot.add(depthGroup);
+    const depthSrcRow = 10;
+    const depthTargets = [0, 2, 4, 6, 8, 9];
+    const depthWeights = [0.55, 0.32, 0.95, 0.48, 0.85, 0.65];
+    for (let i = 0; i < depthTargets.length; i += 1) {
+      const tr = depthTargets[i];
+      const ySrc = grid.layout.rowY(depthSrcRow);
+      const yDst = grid.layout.rowY(tr);
+      const span = depthSrcRow - tr;
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.2, ySrc, 0.35),
+        new THREE.Vector3(-0.9 - span * 0.24, (ySrc + yDst) * 0.5, 0.55),
+        new THREE.Vector3(-0.2, yDst, 0.35),
+      ]);
+      const pts = curve.getPoints(28);
+      const aMat = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0 });
+      depthGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), aMat));
+      const pkt = new THREE.Sprite(materials.packet(glowTex));
+      pkt.scale.set(0.32 + depthWeights[i] * 0.26, 0.32 + depthWeights[i] * 0.26, 1);
+      depthGroup.add(pkt);
+      depthArcItems.push({ target: tr, w: depthWeights[i], mat: aMat, pkt, pts });
+
+      const nMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0, depthWrite: false });
+      const nMesh = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.24, 0.22), nMat);
+      nMesh.position.set(-0.95, yDst, 0.35);
+      depthGroup.add(nMesh);
+      depthBlockNodes.push({ row: tr, mesh: nMesh, mat: nMat });
+    }
+
+    // ---- 13. Looped Depth Band & Return Arrow (s5-07) ----
+    loopGroup = new THREE.Group();
+    gridRoot.add(loopGroup);
+    const lY0 = grid.layout.rowY(3) - 0.35;
+    const lY1 = grid.layout.rowY(8) + 0.35;
+    const bGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-1.15, lY0, 0.35),
+      new THREE.Vector3(-1.55, lY0, 0.35),
+      new THREE.Vector3(-1.55, lY1, 0.35),
+      new THREE.Vector3(-1.15, lY1, 0.35),
+    ]);
+    loopBracketMat = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0 });
+    loopGroup.add(new THREE.Line(bGeo, loopBracketMat));
+
+    const retCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.15, lY1, 0.38),
+      new THREE.Vector3(-2.65, (lY0 + lY1) * 0.5 + 0.8, 0.52),
+      new THREE.Vector3(-2.65, (lY0 + lY1) * 0.5 - 0.8, 0.52),
+      new THREE.Vector3(-1.15, lY0, 0.38),
+    ]);
+    loopReturnPts = retCurve.getPoints(32);
+    loopReturnMat = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0 });
+    loopGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(loopReturnPts), loopReturnMat));
+    loopPulse = new THREE.Sprite(materials.packet(glowTex));
+    loopPulse.scale.set(0.85, 0.85, 1);
+    loopGroup.add(loopPulse);
+
+    // ---- 14. Multi-Token Prediction (MTP) & Separate Drafter (s5-08) ----
+    mtpGroup = new THREE.Group();
+    gridRoot.add(mtpGroup);
+    const topY = grid.layout.rowY(ROWS - 1) + 1.05;
+    const newestX = grid.layout.colX(4);
+    const mMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0, blending: addBlend, depthWrite: false });
+    const mEdge = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0 });
+    mtpMainCell = new THREE.Mesh(new THREE.BoxGeometry(CELL.w * 0.95, 0.52, 0.24), mMat);
+    mtpMainCell.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(CELL.w * 0.95, 0.52, 0.24)), mEdge));
+    mtpMainCell.position.set(newestX, topY, 0.2);
+    mtpMainCell.userData = { mat: mMat, edgeMat: mEdge };
+    mtpGroup.add(mtpMainCell);
+
+    const drMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0, depthWrite: false });
+    const drEdge = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0 });
+    mtpDraftBlock = new THREE.Mesh(new THREE.BoxGeometry(CELL.w * 0.82, 0.44, 0.2), drMat);
+    mtpDraftBlock.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(CELL.w * 0.82, 0.44, 0.2)), drEdge));
+    mtpDraftBlock.position.set(grid.layout.colX(5), topY + 0.12, 0.2);
+    mtpDraftBlock.userData = { mat: drMat, edgeMat: drEdge };
+    mtpGroup.add(mtpDraftBlock);
+
+    for (let c = 0; c < COLS; c += 1) {
+      const gm = new THREE.MeshBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0, depthWrite: false });
+      const ge = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.flow), transparent: true, opacity: 0 });
+      const gBox = new THREE.Mesh(new THREE.BoxGeometry(CELL.w * 0.85, 0.42, 0.18), gm);
+      gBox.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(CELL.w * 0.85, 0.42, 0.18)), ge));
+      gBox.position.set(grid.layout.colX(c), topY, 0.18);
+      mtpGroup.add(gBox);
+      mtpGhostCells.push({ mesh: gBox, mat: gm, edgeMat: ge });
+    }
+
+    const drafterX = grid.layout.colX(COLS - 1) + 3.4;
+    for (let d = 0; d < 4; d += 1) {
+      const dy = grid.layout.rowY(4 + d * 1.5);
+      const dm = new THREE.MeshBasicMaterial({ color: new THREE.Color(d === 3 ? theme.flow : theme.attention), transparent: true, opacity: 0, depthWrite: false });
+      const de = new THREE.LineBasicMaterial({ color: new THREE.Color(d === 3 ? theme.flow : theme.attention), transparent: true, opacity: 0 });
+      const dBox = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.56, 0.34), dm);
+      dBox.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.7, 0.56, 0.34)), de));
+      dBox.position.set(drafterX, dy, 0.2);
+      mtpGroup.add(dBox);
+      mtpDrafterCells.push({ mesh: dBox, mat: dm, edgeMat: de });
+
+      const dlGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(2.0, dy, -3.0),
+        new THREE.Vector3(drafterX - 0.9, dy, 0.2),
+      ]);
+      const dlMat = new THREE.LineBasicMaterial({ color: new THREE.Color(theme.attention), transparent: true, opacity: 0 });
+      mtpGroup.add(new THREE.Line(dlGeo, dlMat));
+      mtpDrafterLines.push({ mat: dlMat });
+    }
+
     // Bloom composer (dark theme only, matching core/runner.js)
     if (bloomEnabled(theme)) {
       composer = new EffectComposer(renderer);
@@ -1028,7 +1285,7 @@ export function createRig(container, { themeName = 'dark', orbit = false, rowSet
           moeSharedMesh.setColorAt(sIdx, colorTmp);
           sIdx += 1;
 
-          const spanW = CELL.w * 0.88;
+          const spanW = CELL.w * 0.88 * lerp(1, clamp(s.latentRatio, 0.2, 1), clamp(s.latentPinch));
           for (let k = 0; k < SLOTS; k += 1) {
             const sx = cx - spanW * 0.5 + ((k + 0.5) / SLOTS) * spanW;
             const isPicked = activePicks.includes(k);
@@ -1036,7 +1293,7 @@ export function createRig(container, { themeName = 'dark', orbit = false, rowSet
             const ghostAmt = clamp(s.moeMemoryGhost) * 0.42 + 0.14;
             const hScale = mSplit * (isPicked ? (0.85 + 0.25 * litAmt) : (0.55 + 0.35 * clamp(s.moeMemoryGhost)));
             dummy.position.set(sx, cy + CELL.h * 0.08, isPicked ? 0.12 * litAmt : 0);
-            dummy.scale.set(1, hScale, 1);
+            dummy.scale.set(lerp(1, clamp(s.latentRatio, 0.25, 1), clamp(s.latentPinch)), hScale, 1);
             dummy.updateMatrix();
             moeSlotMesh.setMatrixAt(idx, dummy.matrix);
 
@@ -1076,6 +1333,143 @@ export function createRig(container, { themeName = 'dark', orbit = false, rowSet
           tk.mat.color.set(isWin ? theme.attention : theme.dim);
           tk.mat.opacity = rt * (isWin ? 1.0 : 0.48);
         }
+      }
+    }
+
+    // LatentMoE projection collars (s5-03)
+    const lp = clamp(s.latentPinch);
+    latentCollarGroup.visible = lp > 0.01;
+    if (latentCollarGroup.visible) {
+      const fc = s.focusCol >= 0 ? s.focusCol : 4;
+      const fr = s.focusRow >= 1 ? s.focusRow : 6;
+      latentCollarGroup.position.set(grid.layout.colX(fc), grid.layout.rowY(fr), 0);
+      for (const col of latentCollars) {
+        col.mat.opacity = lp * 0.85;
+      }
+    }
+
+    // External N-Gram Lookup Table (s5-04)
+    const lt = clamp(s.lookupTable);
+    const lSec = clamp(s.lookupSecondary);
+    lookupGroup.visible = lt > 0.005 || lSec > 0.005;
+    if (lookupGroup.visible) {
+      lookupMain.visible = lt > 0.005;
+      lookupMain.userData.mat.opacity = lt * 0.24 * (1 - lSec * 0.65);
+      lookupMain.userData.edgeMat.opacity = lt * 0.88 * (1 - lSec * 0.65);
+      for (const a of lookupArrows) {
+        a.line.visible = lt > 0.01 && lSec < 0.5;
+        a.mat.opacity = lt * (1 - lSec) * 0.72;
+      }
+      lookupPulse.visible = lt > 0.1 && lSec < 0.5;
+      if (lookupPulse.visible) {
+        const a = lookupArrows[3];
+        const pu = (animT * 0.5) % 1;
+        const pt = a.pts[Math.min(a.pts.length - 1, Math.floor(pu * (a.pts.length - 1)))];
+        lookupPulse.position.set(pt.x, pt.y, pt.z + 0.06);
+        lookupPulse.material.opacity = lt * (1 - lSec) * 0.95;
+      }
+      lookupSec.visible = lSec > 0.005;
+      lookupSec.userData.mat.opacity = lSec * 0.3;
+      lookupSec.userData.edgeMat.opacity = lSec * 0.92;
+    }
+
+    // Multi-Lane Residual Column (s5-05)
+    const ls = clamp(s.laneSplit);
+    laneGroup.visible = ls > 0.005;
+    if (laneGroup.visible) {
+      const fc = s.focusCol >= 0 ? s.focusCol : 3;
+      laneGroup.position.x = grid.layout.colX(fc);
+      for (const ln of laneLines) {
+        ln.mat.opacity = ls * 0.52;
+      }
+      const lm = clamp(s.laneMix);
+      for (const rb of laneMixRibbons) {
+        rb.line.visible = lm > 0.01;
+        rb.mat.opacity = lm * rb.w * 1.25;
+      }
+      const lg = clamp(s.laneGated);
+      for (const dl of laneGatedDials) {
+        dl.mesh.visible = lg > 0.01;
+        const wave = 0.55 + 0.45 * Math.sin(animT * 2.0 + dl.idx * 1.4);
+        dl.mesh.scale.set(1, 0.5 + wave * 1.1, 1);
+        dl.mat.opacity = lg * 0.9;
+      }
+    }
+
+    // Attention Residuals vertical depth arcs (s5-06)
+    const da = clamp(s.depthArcs);
+    const db = clamp(s.depthBlocks);
+    depthGroup.visible = da > 0.005 || db > 0.005;
+    if (depthGroup.visible) {
+      const fc = s.focusCol >= 0 ? s.focusCol : 3;
+      depthGroup.position.x = grid.layout.colX(fc);
+      for (let i = 0; i < depthArcItems.length; i += 1) {
+        const it = depthArcItems[i];
+        it.mat.opacity = da * (0.28 + 0.7 * it.w);
+        const u = (animT * 0.42 + i * 0.17) % 1;
+        const pt = it.pts[Math.min(it.pts.length - 1, Math.floor(u * (it.pts.length - 1)))];
+        it.pkt.position.set(pt.x, pt.y, pt.z + 0.06);
+        it.pkt.material.opacity = da * (0.4 + 0.6 * it.w);
+      }
+      for (const nd of depthBlockNodes) {
+        nd.mesh.visible = db > 0.01;
+        nd.mat.opacity = db * 0.85;
+      }
+    }
+
+    // Looped Depth Band (s5-07)
+    const lb = clamp(s.loopBand);
+    loopGroup.visible = lb > 0.005;
+    if (loopGroup.visible) {
+      const fc = s.focusCol >= 0 ? s.focusCol : 3;
+      loopGroup.position.x = grid.layout.colX(fc);
+      loopBracketMat.opacity = lb * 0.9;
+      loopReturnMat.opacity = lb * 0.92;
+      // 4-phase cycle: climb 1..8 -> return loop 8..3 -> climb 3..8 again -> exit 8..11
+      const phase = (animT * 0.22) % 1;
+      let px = 0;
+      let py = grid.layout.rowY(1);
+      if (phase < 0.35) {
+        py = lerp(grid.layout.rowY(1), grid.layout.rowY(8), phase / 0.35);
+      } else if (phase < 0.55) {
+        const u = (phase - 0.35) / 0.2;
+        const pt = loopReturnPts[Math.min(loopReturnPts.length - 1, Math.floor(u * (loopReturnPts.length - 1)))];
+        px = pt.x;
+        py = pt.y;
+      } else if (phase < 0.82) {
+        py = lerp(grid.layout.rowY(3), grid.layout.rowY(8), (phase - 0.55) / 0.27);
+      } else {
+        py = lerp(grid.layout.rowY(8), grid.layout.rowY(11), (phase - 0.82) / 0.18);
+      }
+      loopPulse.position.set(px, py, 0.48);
+      loopPulse.material.opacity = lb * 0.95;
+    }
+
+    // Multi-Token Prediction & Separate Drafter (s5-08)
+    const ml = clamp(s.mtpLayer);
+    const mt = clamp(s.mtpTraining);
+    const md = clamp(s.mtpDrafter);
+    mtpGroup.visible = ml > 0.005 || mt > 0.005 || md > 0.005;
+    if (mtpGroup.visible) {
+      mtpMainCell.visible = ml > 0.005 && mt < 0.5;
+      mtpMainCell.userData.mat.opacity = ml * 0.35;
+      mtpMainCell.userData.edgeMat.opacity = ml * 0.95;
+      mtpDraftBlock.visible = ml > 0.005 && mt < 0.5;
+      const draftPulse = 0.5 + 0.4 * Math.sin(animT * 2.2);
+      mtpDraftBlock.userData.mat.opacity = ml * 0.26 * draftPulse;
+      mtpDraftBlock.userData.edgeMat.opacity = ml * 0.78;
+      for (const gc of mtpGhostCells) {
+        gc.mesh.visible = mt > 0.01;
+        gc.mat.opacity = mt * 0.25;
+        gc.edgeMat.opacity = mt * 0.85;
+      }
+      for (const dc of mtpDrafterCells) {
+        dc.mesh.visible = md > 0.01;
+        dc.mat.opacity = md * 0.32;
+        dc.edgeMat.opacity = md * 0.92;
+      }
+      for (const dl of mtpDrafterLines) {
+        dl.mat.opacity = md * 0.82;
       }
     }
 

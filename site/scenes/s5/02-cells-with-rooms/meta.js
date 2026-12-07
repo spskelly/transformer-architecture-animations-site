@@ -1,0 +1,66 @@
+// S5-02: Cells with rooms (Series 5, scene 2).
+// Beats and camera keyframes match docs/storyboards/s5-02-cells-with-rooms.md verbatim.
+export default {
+  id: 's5-02-cells-with-rooms',
+  series: 5,
+  number: 2,
+  title: 'Cells with rooms',
+  kind: 'teaching',
+  player: 'interactive',
+  duration: 58,
+  beats: [
+    {
+      t: 0.8,
+      end: 9.6,
+      tag: '01 · BACK TO THE NEURONS',
+      plain: "In Series 1, every word went through every neuron of every layer's MLP.",
+      caption: 'Dense Qwen3-4B runs all 9,728 MLP neurons per layer for every token.',
+    },
+    {
+      t: 10.0,
+      end: 18.8,
+      tag: '02 · SPLIT INTO EXPERTS',
+      plain: "A mixture of experts splits each layer's neurons into many small groups, called experts.",
+      caption: 'Qwen3.8-Flash-Next (2026): 512 <em>experts</em> per layer, 640 neurons each, plus one shared expert.',
+      terms: ['expert', 'shared-expert'],
+    },
+    {
+      t: 19.2,
+      end: 28.4,
+      tag: '03 · A ROUTER PICKS',
+      plain: 'For each word, a small router picks a few experts. Only those run.',
+      caption: 'A <em>router</em> picks 10 of 512 experts per token per layer. The shared expert always runs.',
+      terms: ['router'],
+    },
+    {
+      t: 28.8,
+      end: 38.0,
+      tag: '04 · DIFFERENT WORDS, DIFFERENT ROOMS',
+      plain: 'Different words light different experts, so each word uses its own slice of the layer.',
+      caption: 'Illustrative: 16 slots stand in for 512 experts. Which slots light is invented here.',
+    },
+    {
+      t: 38.4,
+      end: 47.6,
+      tag: '05 · FEWER NEURONS PER WORD',
+      plain: 'Each word uses about 2 percent of a layer\'s neurons. The dense model used all of them.',
+      caption: '7,040 of 328,320 neurons per layer, about 2.1%. Qwen3-4B runs all 9,728 per layer.',
+    },
+    {
+      t: 48.0,
+      end: 57.0,
+      tag: '06 · ALL OF IT STAYS LOADED',
+      plain: 'The catch: every expert still sits in memory. This saves work per word, not storage.',
+      caption: 'Qwen3.8-Flash-Next: 125 billion parameters stored, about 6 billion active per token, as the paper states.',
+    },
+  ],
+  camera: [
+    { t: 0, pos: [6, 0, 22], target: [3, 0, 0] },
+    { t: 10.0, pos: [2, 0.5, 15], target: [2.2, 0.5, 0] },
+    { t: 19.2, pos: [1, 1.5, 17], target: [2.2, 0.5, 0] },
+    { t: 28.8, pos: [-3, 1, 25], target: [0, 0.5, 0] },
+    { t: 38.8, pos: [-1, 0.6, 20], target: [1, 1.8, 0] },
+    { t: 48.0, pos: [0, 1, 26], target: [0, 0.5, 0] },
+    { t: 58, pos: [-9, -3, 31], target: [0, -1, 0] },
+  ],
+};

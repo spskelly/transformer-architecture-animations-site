@@ -134,16 +134,22 @@ const S4 = table({
 });
 
 const S5 = table({
-  expert: t('expert', 'One smaller MLP inside a layer that runs only for the tokens routed to it.'),
-  router: t('router', 'A small gate that scores every expert for a token and picks the top few.'),
-  'shared-expert': t('shared expert', 'An always-on expert that runs for every token alongside the routed ones.'),
-  'latent-moe': t('LatentMoE', 'A mixture-of-experts layer whose routed experts run inside a narrower compressed width.'),
-  'n-gram-table': t('n-gram table', 'An off-accelerator lookup table indexed by short word sequences.'),
-  'residual-lane': t('residual lane', 'One of several parallel streams carrying a token\'s numbers up the column.'),
-  mhc: t('mHC', 'Manifold-constrained hyper-connections: multi-lane residual streams mixed with a balanced matrix.'),
-  'attn-res': t('Attention Residuals', 'Replacing fixed residual sums with learned attention over earlier layer blocks.'),
-  'looped-depth': t('looped depth', 'Running a band of layers more than once with shared weights.'),
-  mtp: t('MTP', 'Multi-token prediction: an extra head trained to predict one more token ahead.'),
+  expert: t('expert', 'A small block of neurons that only some words use.'),
+  router: t('router', 'A small scorer that picks which experts a word uses.'),
+  'shared-expert': t('shared expert', 'An expert that every word uses, whatever the router picks.'),
+  projection: t('projection', 'A learned step that turns a list of numbers into a shorter or longer one.'),
+  'n-gram': t('n-gram', 'A run of the last few words, treated as one unit.'),
+  hash: t('hash', 'A fixed rule that turns any input into a table row number.'),
+  'host-memory': t('host memory', 'The computer\'s ordinary memory, outside the graphics chip that runs the model.'),
+  lane: t('lane', 'One of several parallel copies of a word\'s running numbers.'),
+  'doubly-stochastic': t('doubly stochastic', 'A grid of weights whose rows and columns each add up to one.'),
+  'sinkhorn-iteration': t('Sinkhorn iteration', 'A repeated rescaling that pushes rows and columns toward summing to one.'),
+  gate: t('gate', 'A learned dial that scales how much of something passes through.'),
+  block: t('block', 'A group of layers whose outputs are added up together.'),
+  sublayer: t('sublayer', 'One half of a layer: the attention step or the neuron step.'),
+  'layer-execution': t('layer execution', 'One run of one layer on a word.'),
+  'multi-token-prediction': t('multi-token prediction', 'Training a model to guess more than one word ahead.'),
+  'speculative-decoding': t('speculative decoding', 'Drafting guesses cheaply, then having the main model check them.'),
 });
 
 /** Frozen glossary, keyed by series number (1 to 5), then by kebab-case term key. */

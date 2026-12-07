@@ -1,0 +1,66 @@
+// S5-06: Looking back down the column (Series 5, scene 6).
+// Beats and camera keyframes match docs/storyboards/s5-06-looking-down.md verbatim.
+export default {
+  id: 's5-06-looking-down',
+  series: 5,
+  number: 6,
+  title: 'Looking back down the column',
+  kind: 'teaching',
+  player: 'interactive',
+  duration: 54,
+  beats: [
+    {
+      t: 0.8,
+      end: 9.6,
+      tag: '01 · THE PLAIN SUM',
+      plain: 'Each layer adds its result to a running total. Every earlier layer counts exactly the same.',
+      caption: "<em>Residual stream</em>: a layer's input is the plain sum of earlier outputs, each at weight 1.",
+    },
+    {
+      t: 10.0,
+      end: 18.4,
+      tag: '02 · A MIX, NOT A SUM',
+      plain: 'Instead of a plain sum, a layer takes a learned mix of earlier results.',
+      caption: 'Kimi K3 (2026), <em class="a">Attention Residuals</em>: a learned softmax-weighted mix of earlier outputs replaces the plain sum.',
+    },
+    {
+      t: 18.8,
+      end: 27.6,
+      tag: '03 · ATTENTION, TURNED DOWN',
+      plain: 'It works like attention, but pointed down the column instead of across to earlier words.',
+      caption: 'The paper frames the sum as linear <em class="a">attention over depth</em>, the mix as softmax.',
+    },
+    {
+      t: 28.0,
+      end: 36.8,
+      tag: '04 · NOT EVERY LAYER',
+      plain: 'It does not look at every layer. It mixes at most nine sources, grouped into blocks.',
+      caption: "Up to 9 sources: the embedding, earlier <em>12-layer blocks</em> summed, and the current block's running sum.",
+      terms: ['block'],
+    },
+    {
+      t: 37.2,
+      end: 46.0,
+      tag: '05 · A QUESTION PER STEP',
+      plain: "Each of a layer's two steps has its own learned question that sets its mix.",
+      caption: 'One <em class="a">query</em> per sublayer plus one at the output: 187. The paper starts them at zero.',
+      terms: ['sublayer'],
+    },
+    {
+      t: 46.4,
+      end: 52.8,
+      tag: '06 · THE REPORTED COST',
+      plain: 'The paper reports the extra cost: under four percent in training.',
+      caption: 'Paper reports: under 4 percent training overhead, under 2 percent inference latency.',
+    },
+  ],
+  camera: [
+    { t: 0, pos: [-5, 0, 22], target: [-2.2, 0, 0] },
+    { t: 10.0, pos: [-4, 0, 17], target: [-2.2, 0, 0] },
+    { t: 18.8, pos: [-4, 0, 17], target: [-2.2, 0, 0] },
+    { t: 28.0, pos: [-3, 0.5, 19], target: [-2.2, 0, 0] },
+    { t: 37.2, pos: [-4, 2.5, 15], target: [-2.2, 2.5, 0] },
+    { t: 46.4, pos: [-3, 0, 20], target: [-2.2, 0, 0] },
+    { t: 54, pos: [-3, 0, 20], target: [-2.2, 0, 0] },
+  ],
+};

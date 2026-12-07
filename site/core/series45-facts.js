@@ -70,6 +70,16 @@ export const SERIES45_FACTS = deepFreeze({
     fullProducerLayer: 24,                 // F15.2 (1-based)
     fullConsumerLayers: [30, 36, 42],      // F15.2 (1-based)
     pleParamsM: 2820,                      // F15.4
+    effectiveParamsB: 4.5,                 // F15.4
+    totalParamsB: 8,                       // F15.4
+  },
+
+  gemma4_drafter: {
+    name: 'Gemma 4',
+    year: 2026,
+    layers: 4,                             // F15.7 (3 local, 1 global)
+    minParamsM: 76,                        // F15.7 (E2B)
+    maxParamsM: 500,                       // F15.7 (31B)
   },
 
   gemma4_31b: {
@@ -150,10 +160,15 @@ export const SERIES45_FACTS = deepFreeze({
     routedExpertsPerTok: 10,               // F10.7
     sharedExperts: 1,                      // F10.7
     expertIntermediate: 640,               // F10.7
+    expertNeuronsPerLayer: 328320,         // F10.16: 512 * 640 + 640
+    activeNeuronsPerLayer: 7040,           // F10.16: 10 * 640 + 640
+    activeNeuronPct: (7040 / 328320) * 100,// F10.16: ~2.14%
     paramsB: 125,                          // F10.8
     activeParamsB: 6,                      // F10.8
     ngramParamsB: 51,                      // F10.8
+    ngramLayer1Based: 2,                   // F10.20
     hcStreams: 4,                          // F10.9
+    hcLowrank: 320,                        // F10.9
   },
 
   // F11: Kimi K3 (2026) & Kimi K3.1 Pro (2026)
@@ -177,11 +192,26 @@ export const SERIES45_FACTS = deepFreeze({
     activeParamsB: 104,                    // F11.1
     hiddenSize: 7168,                      // F11.1
     latentMoeDim: 3584,                    // F11.5
+    expertIntermediate: 3072,              // F11.5
     numExperts: 896,                       // F11.5
     routedExpertsPerTok: 16,               // F11.5
+    routedShareInv: 56,                    // F11.10: 896 / 16 = 56
     sharedExperts: 2,                      // F11.5
     attnResBlockSize: 12,                  // F11.16
     attnResMaxSources: 9,                  // F11.16
+    attnResQueries: 187,                   // F11.17: 93 * 2 + 1
+    attnResTrainOverheadMaxPct: 4,         // F12.4
+    attnResInferLatencyMaxPct: 2,          // F12.4
+  },
+
+  // F13: Nemotron 3 Super (LatentMoE 4x compression)
+  nemotron3_super: {
+    name: 'Nemotron 3 Super',
+    hiddenSize: 4096,                      // F13.3, F13.5
+    latentDim: 1024,                       // F13.3, F13.5
+    compression: 4,                        // F13.3
+    numExperts: 512,                       // F13.5
+    activeExperts: 22,                     // F13.5
   },
 
   // F14: SenseNova-Loop-9B (2026)
@@ -189,12 +219,16 @@ export const SERIES45_FACTS = deepFreeze({
     name: 'SenseNova-Loop-9B',
     year: 2026,
     physicalLayers: 32,                    // F14.1
-    loopStart: 4,                          // F14.1
-    loopEnd: 28,                           // F14.1
+    loopStart: 4,                          // F14.1 (0-based)
+    loopEnd: 28,                           // F14.1 (0-based exclusive -> 1-based 5..28)
+    loopCount: 24,                         // F14.1
     executedLayers: 56,                    // F14.1: 4 + 24*2 + 4
     storedParamsB: 9,                      // F14.2
     equivParamsB: 14.6,                    // F14.2 (model card)
     kvExecLayers: 14,                      // F14.7, F14.9
+    kvSharedLayers: 8,                     // F14.7, F14.9
+    kvKbPerTokExec: 56,                    // F14.9: 14 * 4 KB
+    kvKbPerTokShared: 32,                  // F14.9: 8 * 4 KB
     mhcStreams: 2,                         // F14.5
   },
 });
