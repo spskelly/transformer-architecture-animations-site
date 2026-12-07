@@ -1,0 +1,66 @@
+// S4-03: Fewer copies (Series 4, scene 3).
+// Beats and camera keyframes match docs/storyboards/s4-03-fewer-copies.md verbatim.
+export default {
+  id: 's4-03-fewer-copies',
+  series: 4,
+  number: 3,
+  title: 'Fewer copies',
+  kind: 'teaching',
+  player: 'interactive',
+  duration: 48,
+  beats: [
+    {
+      t: 0.8,
+      end: 7.8,
+      tag: '01 · ONE CACHE PER LAYER',
+      plain: 'Usually every layer makes and keeps its own keys and values.',
+      caption: 'Gemma 4 E4B (2026): 42 layers, five <em class="a">sliding</em> layers then one full layer, repeating.',
+      terms: ['sliding-layer'],
+    },
+    {
+      t: 8.2,
+      end: 16.2,
+      tag: '02 · LAYERS THAT MAKE NONE',
+      plain: 'In Gemma 4\'s smaller models, the last layers make no keys or values of their own.',
+      caption: 'E4B: 24 of 42 layers produce cache. The last 18 have no key or value projections.',
+      terms: ['projection'],
+    },
+    {
+      t: 16.6,
+      end: 25.2,
+      tag: '03 · READING AN EARLIER STRIP',
+      plain: 'Each of those layers reads the cache of an earlier layer of the same kind.',
+      caption: 'Sliding layer 23 feeds 15 later sliding layers; full layer 24 feeds full layers 30, 36, 42.',
+    },
+    {
+      t: 25.6,
+      end: 33.6,
+      tag: '04 · THE COST',
+      plain: 'The cost: a borrowing layer cannot make its own keys, but asks its own questions.',
+      caption: 'Borrowing layers keep their own queries, mask and window but have no key or value weights.',
+    },
+    {
+      t: 34.0,
+      end: 41.6,
+      tag: '05 · ONE LIST FOR BOTH',
+      plain: 'One recent model goes further: one stored list serves as both keys and values.',
+      caption: 'DeepSeek-V4 (2026): one shared key-value head of 512 numbers, read as both key and value.',
+    },
+    {
+      t: 42.0,
+      end: 47.0,
+      tag: '06 · OR LOOK AT FEWER WORDS',
+      plain: 'Or the model could simply look at fewer words.',
+      caption: 'Next: restricting how far back each token looks.',
+    },
+  ],
+  camera: [
+    { t: 0, pos: [7, 2.5, 26], target: [0, 0, -2] },
+    { t: 8.2, pos: [5, 1.5, 24], target: [0, 0.5, -1] },
+    { t: 16.6, pos: [-4, 1.5, 24], target: [0, 0.5, -1] },
+    { t: 25.6, pos: [0, 1.0, 22], target: [0, 0.5, 0] },
+    { t: 34.0, pos: [0, 0.8, 18], target: [0, 0.4, 0] },
+    { t: 42.0, pos: [0, 0.5, 26], target: [0, 0.5, 0] },
+    { t: 48, pos: [0, 0.5, 26], target: [0, 0.5, 0] },
+  ],
+};

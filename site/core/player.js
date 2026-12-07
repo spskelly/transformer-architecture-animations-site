@@ -199,7 +199,7 @@ function dataError(message, cause) {
  */
 export async function loadSceneData(scene, { root = SITE_ROOT, fetchImpl = fetch } = {}) {
   const series = scene && typeof scene === 'object' ? scene.series : undefined;
-  if (series === 1 || series === 3) return null;
+  if (series === 1 || series === 3 || series === 4 || series === 5 || series === 6) return null;
   if (series !== 2) throw dataError(`Scene data: unknown series ${JSON.stringify(series)}`);
   const rel = SERIES_DATA[2];
   const url = new URL(rel, root).href;

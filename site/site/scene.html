@@ -24,6 +24,7 @@
 <style>
   .num, .where, kbd { font-family:'JetBrains Mono', ui-monospace, Consolas, monospace; }
   .wrap { max-width:1180px; margin:0 auto; padding:14px 32px 24px; display:flex; flex-direction:column; gap:10px; }
+  body[data-player="interactive"] .wrap { max-width:1460px; padding:14px 22px 24px; }
   .col { display:flex; flex-direction:column; gap:10px; min-width:0; }
   header.scene { display:flex; flex-direction:column; gap:6px; }
   .back { font-size:13px; display:inline-flex; align-items:center; min-height:28px; width:fit-content; }
@@ -33,7 +34,9 @@
   /* the stage keeps the page inside one screen; the frame is the largest centered 16:9 box in it (fitBox) */
   #stage { position:relative; width:100%; aspect-ratio:16 / 9; max-height:calc(100vh - 290px); max-height:calc(100dvh - 290px); min-height:180px;
     background:#05080c; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #stage[data-player="interactive"] { aspect-ratio:auto; max-height:none; height:clamp(640px, calc(100dvh - 200px), 860px); border-radius:12px; }
   #stage iframe { position:absolute; left:0; top:0; width:0; height:0; border:0; display:block; background:#05080c; }
+  #stage[data-player="interactive"] iframe { width:100%; height:100%; left:0; top:0; }
   #stage[data-theme="light"], #stage[data-theme="light"] iframe { background:#f6f1e7; }
   nav.steps { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .step { display:flex; flex-direction:column; gap:2px; min-height:52px; padding:8px 14px; border:1px solid var(--line); border-radius:8px;

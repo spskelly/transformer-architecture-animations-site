@@ -23,6 +23,7 @@ const stage = $('stage');
 
 let frame = null;
 let links = { prev: null, next: null };
+let isInteractive = false;
 
 function readTheme() {
   try { return normalizeTheme(localStorage.getItem(THEME_KEY)); } catch { return 'dark'; }
@@ -40,9 +41,13 @@ function showMessage(title, text, state) {
   document.body.dataset.state = state;
 }
 
-// Letterbox the frame to 16:9 inside the stage (scenes are designed and exported at 16:9).
+// Letterbox the frame to 16:9 inside the stage for classic scenes; interactive scenes fill the stage.
 function layoutFrame() {
   if (!frame) return;
+  if (isInteractive) {
+    Object.assign(frame.style, { left: '0px', top: '0px', width: '100%', height: '100%' });
+    return;
+  }
   const b = fitBox(stage.clientWidth, stage.clientHeight);
   Object.assign(frame.style, { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
 }
@@ -135,6 +140,11 @@ async function start() {
   };
   document.title = `${numberLabel(scene)} ${scene.title} | Scenes`;
   document.body.dataset.scene = id;
+  isInteractive = scene.player === 'interactive';
+  if (isInteractive) {
+    document.body.dataset.player = 'interactive';
+    stage.dataset.player = 'interactive';
+  }
   $('scene').hidden = false;
 
   const light = $('light');

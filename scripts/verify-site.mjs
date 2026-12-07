@@ -126,6 +126,7 @@ export function inspectSite(siteDir) {
     'site/field-guide.html',
     'site/scene.html',
     'site/player.html',
+    'site/interactive.html',
     'scenes/manifest.json',
     'data/series2.json',
     'vendor/three/three.module.js',

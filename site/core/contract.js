@@ -29,10 +29,11 @@ import { lookupTerm } from './glossary.js';
 
 /** @typedef {{ rule: string, message: string }} Issue */
 
-export const ID_PATTERN = /^s[123]-\d{2}-[a-z0-9-]+$/;
+export const ID_PATTERN = /^s[1-6]-\d{2}-[a-z0-9-]+$/;
 export const KINDS = Object.freeze(['teaching', 'results']);
 export const AXES = Object.freeze(['log', 'linear']);
 export const MAX_DURATION = 180;
+const PLAYERS = Object.freeze(['classic', 'interactive']);
 
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -44,7 +45,7 @@ function isVec3(v) {
   return true;
 }
 
-const META_KEYS = Object.freeze(['id', 'series', 'number', 'title', 'kind', 'duration', 'beats', 'camera', 'claims', 'axis', 'pending', 'cameraSway']);
+const META_KEYS = Object.freeze(['id', 'series', 'number', 'title', 'kind', 'duration', 'beats', 'camera', 'claims', 'axis', 'pending', 'cameraSway', 'player']);
 const BEAT_KEYS = Object.freeze(['t', 'end', 'tag', 'caption', 'plain', 'terms']);
 export const MAX_BEAT_TERMS = 2;
 const CAMERA_KEYS = Object.freeze(['t', 'pos', 'target']);
@@ -90,8 +91,8 @@ function collectIssues(meta) {
   if (typeof meta.id !== 'string' || !ID_PATTERN.test(meta.id)) {
     add('id', `id must match ${ID_PATTERN} (for example "s1-03-grid"), got ${show(meta.id)}`);
   }
-  const seriesOk = meta.series === 1 || meta.series === 2 || meta.series === 3;
-  if (!seriesOk) add('series', `series must be 1, 2 or 3, got ${show(meta.series)}`);
+  const seriesOk = Number.isInteger(meta.series) && meta.series >= 1 && meta.series <= 6;
+  if (!seriesOk) add('series', `series must be an integer from 1 to 6, got ${show(meta.series)}`);
   const numberOk = Number.isInteger(meta.number) && meta.number >= 0;
   if (!numberOk) add('number', `number must be an integer >= 0, got ${show(meta.number)}`);
   // The id embeds series and number ("s1-03-grid"); they must agree. Skipped when any of the
@@ -127,6 +128,9 @@ function collectIssues(meta) {
   }
   if (meta.pending !== undefined && typeof meta.pending !== 'boolean') {
     add('pending', `pending must be a boolean when present, got ${show(meta.pending)}`);
+  }
+  if (meta.player !== undefined && !PLAYERS.includes(meta.player)) {
+    add('player', `player must be one of ${PLAYERS.join(', ')} when present, got ${show(meta.player)}`);
   }
 
   let claims = meta.claims;

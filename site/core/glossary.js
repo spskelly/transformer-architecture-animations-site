@@ -115,8 +115,39 @@ const S3 = table({
   'not-converged': t('not converged', 'Training stopped while the score was still climbing.'),
 });
 
-/** Frozen glossary, keyed by series number (1, 2 or 3), then by kebab-case term key. */
-export const GLOSSARY = Object.freeze({ 1: S1, 2: S2, 3: S3 });
+const S4 = table({
+  latent: t('latent', 'A short compressed list of numbers that the full keys and values are rebuilt from.'),
+  mla: t('MLA', 'Multi-head latent attention: cache one short latent per token and rebuild keys and values from it.'),
+  'position-key': t('position key', 'A small extra key that carries where the word sits in the sequence.'),
+  'up-projection': t('up-projection', 'Learned weights that expand a short compressed list into a longer one.'),
+  'as-served': t('as served', 'The size when the model runs in serving software such as vLLM.'),
+  'sliding-layer': t('sliding layer', 'A layer where each word looks back only a short distance.'),
+  projection: t('projection', 'Learned weights that turn a cell\'s numbers into a key, value or query.'),
+  window: t('window', 'How far back a word may look in a sliding layer.'),
+  indexer: t('indexer', 'A small, cheap scorer that decides which earlier words get full attention.'),
+  'gated-deltanet': t('Gated DeltaNet', 'A layer type that carries a fixed-size running memory instead of looking back at every earlier word.'),
+  state: t('state', 'A fixed-size memory a layer carries forward from word to word.'),
+  recall: t('recall', 'How reliably a model finds an exact earlier detail from the prompt.'),
+  kda: t('KDA', 'Kimi Delta Attention: a running-memory layer with a separate forgetting rate for each channel.'),
+  nope: t('NoPE', 'No positional encoding: the attention layer adds no word-order signal to keys.'),
+  bf16: t('bf16', 'A way of storing each number in two bytes.'),
+});
+
+const S5 = table({
+  expert: t('expert', 'One smaller MLP inside a layer that runs only for the tokens routed to it.'),
+  router: t('router', 'A small gate that scores every expert for a token and picks the top few.'),
+  'shared-expert': t('shared expert', 'An always-on expert that runs for every token alongside the routed ones.'),
+  'latent-moe': t('LatentMoE', 'A mixture-of-experts layer whose routed experts run inside a narrower compressed width.'),
+  'n-gram-table': t('n-gram table', 'An off-accelerator lookup table indexed by short word sequences.'),
+  'residual-lane': t('residual lane', 'One of several parallel streams carrying a token\'s numbers up the column.'),
+  mhc: t('mHC', 'Manifold-constrained hyper-connections: multi-lane residual streams mixed with a balanced matrix.'),
+  'attn-res': t('Attention Residuals', 'Replacing fixed residual sums with learned attention over earlier layer blocks.'),
+  'looped-depth': t('looped depth', 'Running a band of layers more than once with shared weights.'),
+  mtp: t('MTP', 'Multi-token prediction: an extra head trained to predict one more token ahead.'),
+});
+
+/** Frozen glossary, keyed by series number (1 to 5), then by kebab-case term key. */
+export const GLOSSARY = Object.freeze({ 1: S1, 2: S2, 3: S3, 4: S4, 5: S5 });
 
 /**
  * Look up a term for a series. Never throws: anything that is not a known term returns null
@@ -126,8 +157,8 @@ export const GLOSSARY = Object.freeze({ 1: S1, 2: S2, 3: S3 });
  * @returns {{ label: string, def: string } | null}
  */
 export function lookupTerm(series, key) {
-  if (typeof key !== 'string') return null;
-  if (series !== 1 && series !== 2 && series !== 3) return null;
+  if (typeof key !== 'string' || typeof series !== 'number' || !Number.isInteger(series)) return null;
+  if (!Object.hasOwn(GLOSSARY, series)) return null;
   const table_ = GLOSSARY[series];
   return Object.hasOwn(table_, key) ? table_[key] : null;
 }

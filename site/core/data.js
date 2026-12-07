@@ -1083,9 +1083,8 @@ export function depthGap(view) {
  */
 export function sceneData(meta, raw) {
   const series = meta && meta.series;
-  // series 1 (architecture) and series 3 (littlepond; its numbers are the frozen module core/series3-data.js,
-  // imported by the scenes that need them) get no ctx.data.
-  if (series === 1 || series === 3) {
+  // series 1, 3, 4, 5 and 6 get no ctx.data (series 3 imports core/series3-data.js; series 4 and 5 import core/series45-facts.js).
+  if (series === 1 || series === 3 || series === 4 || series === 5 || series === 6) {
     if (raw !== undefined && raw !== null) throw new Error(`sceneData: series ${series} scenes get no data; the caller passed some for a series ${series} scene`);
     return null;
   }

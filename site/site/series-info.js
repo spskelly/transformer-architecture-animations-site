@@ -21,4 +21,9 @@ export const SERIES_INFO = Object.freeze({
     still: './img/series-3.png',
     alt: 'Bar charts of written bytes right on the test set: the model against copying the input and the nearest training example.',
   }),
+  4: Object.freeze({
+    summary: 'How newer models make looking back cheaper: compressed MLA caches, shared strips across layers, sliding windows, sparse indexers, and fixed-size running-memory rows.',
+    still: './img/series-4.png',
+    alt: 'The 3D transformer grid in a 3-to-1 hybrid layout with cyan running-memory bars on linear rows and amber sparse attention arcs and compressed cache slabs on attention rows.',
+  }),
 });

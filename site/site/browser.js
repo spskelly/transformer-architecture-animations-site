@@ -21,7 +21,14 @@
 import { ID_PATTERN } from '../core/contract.js';
 import { ID_ALIASES } from './aliases.js';
 
-export const SERIES_TITLES = Object.freeze({ 1: 'Series 1: transformer anatomy', 2: 'Series 2: refusal anatomy', 3: 'Series 3: a small transformer learns the soup' });
+export const SERIES_TITLES = Object.freeze({
+  1: 'Series 1: transformer anatomy',
+  2: 'Series 2: refusal anatomy',
+  3: 'Series 3: a small transformer learns the soup',
+  4: 'Series 4: across (attention and memory)',
+  5: 'Series 5: up (experts, lanes and depth)',
+  6: 'Series 6: precision',
+});
 export const THEME_NAMES = Object.freeze(['dark', 'light']);
 const ID_MAX = 120; // longer than any real id; a longer one is refused before any lookup
 
@@ -35,16 +42,18 @@ function failed(error, warnings = []) {
   return { ok: false, error, scenes: [], groups: [], durations: new Map(), warnings };
 }
 
-// Returns a clean { id, series, number, title } or a reason string.
+// Returns a clean { id, series, number, title, player? } or a reason string.
 function checkEntry(e) {
   if (e === null || typeof e !== 'object' || Array.isArray(e)) return 'is not an object';
-  const { id, series, number, title } = e;
+  const { id, series, number, title, player } = e;
   if (typeof id !== 'string' || !ID_PATTERN.test(id)) return `has an id that is not a scene id (${JSON.stringify(id)?.slice(0, 60)})`;
   const m = /^s(\d+)-(\d+)-/.exec(id);
   if (!Number.isInteger(series) || series !== Number(m[1])) return `${id}: series ${JSON.stringify(series)} does not match the id`;
   if (!Number.isInteger(number) || number !== Number(m[2])) return `${id}: number ${JSON.stringify(number)} does not match the id`;
   if (typeof title !== 'string' || title.trim() === '') return `${id}: title must be a non-empty string`;
-  return { id, series, number, title };
+  const out = { id, series, number, title };
+  if (player === 'interactive') out.player = 'interactive';
+  return out;
 }
 
 export function groupBySeries(scenes) {
@@ -201,10 +210,12 @@ export function normalizeTheme(v) {
 
 /** Relative player URL (resolve against site/). Throws unless id is a listed scene id and theme is known. */
 export function playerSrc(id, theme, scenes) {
-  if (typeof id !== 'string' || !scenes.some((s) => s.id === id)) throw new Error(`playerSrc: scene ${JSON.stringify(id)} is not in the manifest`);
+  const entry = typeof id === 'string' ? scenes.find((s) => s.id === id) : null;
+  if (!entry) throw new Error(`playerSrc: scene ${JSON.stringify(id)} is not in the manifest`);
   if (!ID_PATTERN.test(id)) throw new Error(`playerSrc: ${JSON.stringify(id)} is not a scene id`);
   if (!THEME_NAMES.includes(theme)) throw new Error(`playerSrc: theme ${JSON.stringify(theme)} must be dark or light`);
-  return `player.html?${new URLSearchParams({ scene: id, theme })}`;
+  const page = entry.player === 'interactive' ? 'interactive.html' : 'player.html';
+  return `${page}?${new URLSearchParams({ scene: id, theme })}`;
 }
 
 /**

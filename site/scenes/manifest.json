@@ -279,6 +279,69 @@
       "title": "What is not known yet",
       "duration": 60,
       "path": "s3/10-open"
+    },
+    {
+      "id": "s4-01-two-costs-across",
+      "series": 4,
+      "number": 1,
+      "title": "The cost of looking back",
+      "duration": 44,
+      "path": "s4/01-two-costs-across",
+      "player": "interactive"
+    },
+    {
+      "id": "s4-02-thinner-strip",
+      "series": 4,
+      "number": 2,
+      "title": "A thinner cache",
+      "duration": 58,
+      "path": "s4/02-thinner-strip",
+      "player": "interactive"
+    },
+    {
+      "id": "s4-03-fewer-copies",
+      "series": 4,
+      "number": 3,
+      "title": "Fewer copies",
+      "duration": 48,
+      "path": "s4/03-fewer-copies",
+      "player": "interactive"
+    },
+    {
+      "id": "s4-04-shorter-arcs",
+      "series": 4,
+      "number": 4,
+      "title": "Shorter arcs",
+      "duration": 50,
+      "path": "s4/04-shorter-arcs",
+      "player": "interactive"
+    },
+    {
+      "id": "s4-05-chosen-arcs",
+      "series": 4,
+      "number": 5,
+      "title": "Chosen arcs",
+      "duration": 54,
+      "path": "s4/05-chosen-arcs",
+      "player": "interactive"
+    },
+    {
+      "id": "s4-06-rows-without-arcs",
+      "series": 4,
+      "number": 6,
+      "title": "Rows without arcs",
+      "duration": 66,
+      "path": "s4/06-rows-without-arcs",
+      "player": "interactive"
+    },
+    {
+      "id": "s4-07-the-stack",
+      "series": 4,
+      "number": 7,
+      "title": "All of it at once",
+      "duration": 56,
+      "path": "s4/07-the-stack",
+      "player": "interactive"
     }
   ]
 }
