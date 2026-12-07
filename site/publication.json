@@ -1,9 +1,9 @@
 {
   "schema": "transformer-animations-publication-v1",
-  "at_utc": "2026-12-07T01:40:29.510Z",
+  "at_utc": "2026-12-07T01:44:16.230Z",
   "scene_count": 35,
   "payload_file_count": 194,
-  "payload_bytes": 3956519,
+  "payload_bytes": 3956453,
   "files": [
     {
       "path": ".nojekyll",
@@ -242,8 +242,8 @@
     },
     {
       "path": "scenes/s1/06-cells-vs-weights/weights.js",
-      "bytes": 3523,
-      "sha256": "8d8f9b9279b72ed1134cdf705cc96fefeb1878074be20e03416dae5c3aae4a00"
+      "bytes": 3457,
+      "sha256": "28046f536638d3fc5e6319d0aafe90fd6dc3e24395ed1ab65b419e6540e3af14"
     },
     {
       "path": "scenes/s1/07-inside-a-layer/cues.js",
