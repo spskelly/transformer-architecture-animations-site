@@ -6,7 +6,6 @@ export default {
   number: 4,
   title: 'Memory outside the grid',
   kind: 'teaching',
-  player: 'interactive',
   duration: 52,
   beats: [
     {

@@ -6,7 +6,6 @@ export default {
   number: 3,
   title: 'Narrower rooms, more of them',
   kind: 'teaching',
-  player: 'interactive',
   duration: 50,
   beats: [
     {

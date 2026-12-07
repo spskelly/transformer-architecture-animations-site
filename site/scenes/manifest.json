@@ -342,8 +342,7 @@
       "number": 1,
       "title": "Every neuron, once",
       "duration": 44,
-      "path": "s5/01-two-costs-up",
-      "player": "interactive"
+      "path": "s5/01-two-costs-up"
     },
     {
       "id": "s5-02-cells-with-rooms",
@@ -351,8 +350,7 @@
       "number": 2,
       "title": "Cells with rooms",
       "duration": 58,
-      "path": "s5/02-cells-with-rooms",
-      "player": "interactive"
+      "path": "s5/02-cells-with-rooms"
     },
     {
       "id": "s5-03-narrower-rooms",
@@ -360,8 +358,7 @@
       "number": 3,
       "title": "Narrower rooms, more of them",
       "duration": 50,
-      "path": "s5/03-narrower-rooms",
-      "player": "interactive"
+      "path": "s5/03-narrower-rooms"
     },
     {
       "id": "s5-04-memory-outside",
@@ -369,8 +366,7 @@
       "number": 4,
       "title": "Memory outside the grid",
       "duration": 52,
-      "path": "s5/04-memory-outside",
-      "player": "interactive"
+      "path": "s5/04-memory-outside"
     },
     {
       "id": "s5-05-columns-with-lanes",
@@ -378,8 +374,7 @@
       "number": 5,
       "title": "Columns with lanes",
       "duration": 54,
-      "path": "s5/05-columns-with-lanes",
-      "player": "interactive"
+      "path": "s5/05-columns-with-lanes"
     },
     {
       "id": "s5-06-looking-down",
@@ -387,8 +382,7 @@
       "number": 6,
       "title": "Looking back down the column",
       "duration": 54,
-      "path": "s5/06-looking-down",
-      "player": "interactive"
+      "path": "s5/06-looking-down"
     },
     {
       "id": "s5-07-rows-that-repeat",
@@ -396,8 +390,7 @@
       "number": 7,
       "title": "Rows that repeat",
       "duration": 54,
-      "path": "s5/07-rows-that-repeat",
-      "player": "interactive"
+      "path": "s5/07-rows-that-repeat"
     },
     {
       "id": "s5-08-two-tokens-out",
@@ -405,8 +398,7 @@
       "number": 8,
       "title": "Two tokens out",
       "duration": 40,
-      "path": "s5/08-two-tokens-out",
-      "player": "interactive"
+      "path": "s5/08-two-tokens-out"
     },
     {
       "id": "s5-09-back-to-the-search",
@@ -414,8 +406,7 @@
       "number": 9,
       "title": "Back to the search",
       "duration": 64,
-      "path": "s5/09-back-to-the-search",
-      "player": "interactive"
+      "path": "s5/09-back-to-the-search"
     }
   ]
 }

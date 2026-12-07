@@ -6,7 +6,6 @@ export default {
   number: 8,
   title: 'Two tokens out',
   kind: 'teaching',
-  player: 'interactive',
   duration: 40,
   beats: [
     {

@@ -6,7 +6,6 @@ export default {
   number: 5,
   title: 'Columns with lanes',
   kind: 'teaching',
-  player: 'interactive',
   duration: 54,
   beats: [
     {

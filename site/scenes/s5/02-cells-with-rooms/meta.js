@@ -6,7 +6,6 @@ export default {
   number: 2,
   title: 'Cells with rooms',
   kind: 'teaching',
-  player: 'interactive',
   duration: 58,
   beats: [
     {
@@ -43,7 +42,7 @@ export default {
       t: 38.4,
       end: 47.6,
       tag: '05 · FEWER NEURONS PER WORD',
-      plain: 'Each word uses about 2 percent of a layer\'s neurons. The dense model used all of them.',
+      plain: "Each word uses about 2 percent of a layer's neurons. The dense model used all of them.",
       caption: '7,040 of 328,320 neurons per layer, about 2.1%. Qwen3-4B runs all 9,728 per layer.',
     },
     {

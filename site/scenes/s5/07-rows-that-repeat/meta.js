@@ -6,7 +6,6 @@ export default {
   number: 7,
   title: 'Rows that repeat',
   kind: 'teaching',
-  player: 'interactive',
   duration: 54,
   beats: [
     {

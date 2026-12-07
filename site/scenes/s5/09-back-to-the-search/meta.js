@@ -6,7 +6,6 @@ export default {
   number: 9,
   title: 'Back to the search',
   kind: 'teaching',
-  player: 'interactive',
   duration: 64,
   beats: [
     {

@@ -6,7 +6,6 @@ export default {
   number: 1,
   title: 'Every neuron, once',
   kind: 'teaching',
-  player: 'interactive',
   duration: 44,
   beats: [
     {

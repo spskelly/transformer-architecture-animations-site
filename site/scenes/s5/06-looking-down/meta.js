@@ -6,7 +6,6 @@ export default {
   number: 6,
   title: 'Looking back down the column',
   kind: 'teaching',
-  player: 'interactive',
   duration: 54,
   beats: [
     {
