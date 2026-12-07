@@ -6,7 +6,6 @@ export default {
   number: 1,
   title: 'The cost of looking back',
   kind: 'teaching',
-  player: 'interactive',
   duration: 44,
   beats: [
     {

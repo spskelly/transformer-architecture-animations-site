@@ -1,9 +1,9 @@
 {
   "schema": "transformer-animations-publication-v1",
-  "at_utc": "2026-12-07T03:36:10.877Z",
+  "at_utc": "2026-12-07T04:35:08.765Z",
   "scene_count": 51,
-  "payload_file_count": 337,
-  "payload_bytes": 24760748,
+  "payload_file_count": 338,
+  "payload_bytes": 24787506,
   "files": [
     {
       "path": ".nojekyll",
@@ -152,8 +152,8 @@
     },
     {
       "path": "scenes/manifest.json",
-      "bytes": 9751,
-      "sha256": "5c2798827d9f13b242ce217925cd14524cad7c4c0c8135a4db011d401e64884f"
+      "bytes": 9720,
+      "sha256": "a05025b77360438ec660aed996e55f4774f24ae7b0bb43ff90f22a740ecf9916"
     },
     {
       "path": "scenes/s1/01-tokens/cues.js",
@@ -761,14 +761,19 @@
       "sha256": "a9ca878ac5b506ff6fdeb36aaa29cbb2e71830aae74b5ae7a269bebace1a909a"
     },
     {
+      "path": "scenes/s4/01-two-costs-across/cues.js",
+      "bytes": 9556,
+      "sha256": "1ba0a077b2c24e601ebe90d90d2755ec8a4101705fed89e0a800a300966a1439"
+    },
+    {
       "path": "scenes/s4/01-two-costs-across/meta.js",
-      "bytes": 2055,
-      "sha256": "3bc3271cb7d301d1c1fe61568ad282611ccd64c997787a41fdf7193da73b17e0"
+      "bytes": 2030,
+      "sha256": "5902cc93ead90e84619d03d07c58236799df16cba71ec10507672eef19425149"
     },
     {
       "path": "scenes/s4/01-two-costs-across/scene.js",
-      "bytes": 5680,
-      "sha256": "06c985361be8e4f02c480a10d5c831342340c0dbf0b6edc3018d87ca19ae4734"
+      "bytes": 22938,
+      "sha256": "93291d46e6b240621c7940341cdde089d178549c51e6c06018068b43f0e8b69c"
     },
     {
       "path": "scenes/s4/02-thinner-strip/meta.js",
