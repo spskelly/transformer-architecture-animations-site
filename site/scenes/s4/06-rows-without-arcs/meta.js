@@ -6,7 +6,6 @@ export default {
   number: 6,
   title: 'Rows without arcs',
   kind: 'teaching',
-  player: 'interactive',
   duration: 66,
   beats: [
     {

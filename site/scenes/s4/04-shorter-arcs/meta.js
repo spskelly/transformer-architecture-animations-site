@@ -6,7 +6,6 @@ export default {
   number: 4,
   title: 'Shorter arcs',
   kind: 'teaching',
-  player: 'interactive',
   duration: 50,
   beats: [
     {

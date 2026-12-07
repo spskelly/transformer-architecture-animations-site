@@ -6,7 +6,6 @@ export default {
   number: 7,
   title: 'All of it at once',
   kind: 'teaching',
-  player: 'interactive',
   duration: 56,
   beats: [
     {

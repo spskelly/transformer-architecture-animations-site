@@ -6,7 +6,6 @@ export default {
   number: 3,
   title: 'Fewer copies',
   kind: 'teaching',
-  player: 'interactive',
   duration: 48,
   beats: [
     {

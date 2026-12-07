@@ -6,7 +6,6 @@ export default {
   number: 2,
   title: 'A thinner cache',
   kind: 'teaching',
-  player: 'interactive',
   duration: 58,
   beats: [
     {

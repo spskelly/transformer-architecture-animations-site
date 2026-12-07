@@ -6,7 +6,6 @@ export default {
   number: 5,
   title: 'Chosen arcs',
   kind: 'teaching',
-  player: 'interactive',
   duration: 54,
   beats: [
     {

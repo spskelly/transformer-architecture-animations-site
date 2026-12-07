@@ -294,8 +294,7 @@
       "number": 2,
       "title": "A thinner cache",
       "duration": 58,
-      "path": "s4/02-thinner-strip",
-      "player": "interactive"
+      "path": "s4/02-thinner-strip"
     },
     {
       "id": "s4-03-fewer-copies",
@@ -303,8 +302,7 @@
       "number": 3,
       "title": "Fewer copies",
       "duration": 48,
-      "path": "s4/03-fewer-copies",
-      "player": "interactive"
+      "path": "s4/03-fewer-copies"
     },
     {
       "id": "s4-04-shorter-arcs",
@@ -312,8 +310,7 @@
       "number": 4,
       "title": "Shorter arcs",
       "duration": 50,
-      "path": "s4/04-shorter-arcs",
-      "player": "interactive"
+      "path": "s4/04-shorter-arcs"
     },
     {
       "id": "s4-05-chosen-arcs",
@@ -321,8 +318,7 @@
       "number": 5,
       "title": "Chosen arcs",
       "duration": 54,
-      "path": "s4/05-chosen-arcs",
-      "player": "interactive"
+      "path": "s4/05-chosen-arcs"
     },
     {
       "id": "s4-06-rows-without-arcs",
@@ -330,8 +326,7 @@
       "number": 6,
       "title": "Rows without arcs",
       "duration": 66,
-      "path": "s4/06-rows-without-arcs",
-      "player": "interactive"
+      "path": "s4/06-rows-without-arcs"
     },
     {
       "id": "s4-07-the-stack",
@@ -339,8 +334,7 @@
       "number": 7,
       "title": "All of it at once",
       "duration": 56,
-      "path": "s4/07-the-stack",
-      "player": "interactive"
+      "path": "s4/07-the-stack"
     },
     {
       "id": "s5-01-two-costs-up",
