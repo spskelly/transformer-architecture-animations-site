@@ -522,11 +522,11 @@ function drawTimeline() {
   const focused = inCard ? inCard.mech
     : document.activeElement && host.contains(document.activeElement) ? document.activeElement.dataset.mech : null;
   // a busy year gets a wider column, so its entries sit side by side instead of in one tall stack:
-  // k = entries per row in that year's busiest cell, 1 to 4 (one per 6 entries), each slot 112 px
+  // k = entries per row in that year's busiest cell, 1 to 4 (one per 6 entries), each slot 136 px
   const head = narrow ? 104 : 140;
   const ks = t.years.map((_, i) => Math.min(4, Math.max(1, ...t.lanes.map((l) => Math.ceil(l.cells[i].length / 6)))));
-  host.style.gridTemplateColumns = t.lanes.length ? `${head}px ${ks.map((k) => `minmax(${k * 112}px, ${k}fr)`).join(' ')}` : '1fr';
-  host.style.minWidth = t.lanes.length ? `${head + ks.reduce((n, k) => n + k * 112, 0)}px` : '';
+  host.style.gridTemplateColumns = t.lanes.length ? `${head}px ${ks.map((k) => `minmax(${k * 136}px, ${k}fr)`).join(' ')}` : '1fr';
+  host.style.minWidth = t.lanes.length ? `${head + ks.reduce((n, k) => n + k * 136, 0)}px` : '';
   const kids = [];
   if (t.lanes.length === 0) {
     kids.push(el('div', { class: 'timeline-empty', style: { gridColumn: '1 / -1' }, text: 'No entry here has a checked date.' }));

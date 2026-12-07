@@ -215,8 +215,8 @@ export async function loadSceneData(scene, { root = SITE_ROOT, fetchImpl = fetch
 
 const CSS = `
 .pl-hud { position:fixed; font-family:var(--pl-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--pl-dim); pointer-events:none; z-index:2; }
-.pl-hud-tl { top:22px; left:28px; }
-.pl-hud-tr { top:22px; right:28px; color:var(--pl-attention); }
+.pl-hud-tl { top:12px; left:20px; }
+.pl-hud-tr { top:12px; right:20px; color:var(--pl-attention); }
 .pl-controls { position:fixed; left:50%; bottom:30px; width:min(880px,86vw); transform:translateX(-50%); display:flex; align-items:center; gap:18px; z-index:2; }
 .pl-btn { height:34px; border-radius:17px; border:1px solid var(--pl-line); background:var(--pl-btn-bg); color:var(--pl-ink); cursor:pointer; display:grid; place-items:center; padding:0; font-family:var(--pl-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
 .pl-play { width:34px; }
@@ -237,6 +237,16 @@ const CSS = `
   .pl-btn { height:28px; border-radius:14px; font-size:10px; }
   .pl-play { width:28px; }
   .pl-theme, .pl-track { height:26px; padding:0 9px; font-size:10px; }
+}
+@media (max-width: 540px) {
+  .pl-hud { top:7px; font-size:8px; letter-spacing:.08em; max-width:45vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pl-hud-tl { left:10px; }
+  .pl-hud-tr { right:10px; }
+  .pl-controls { bottom:6px; width:calc(100vw - 18px); gap:6px; }
+  .pl-btn { height:24px; border-radius:12px; font-size:8.5px; letter-spacing:.08em; }
+  .pl-play { width:24px; }
+  .pl-theme, .pl-track { height:22px; padding:0 7px; font-size:8.5px; }
+  .pl-time { font-size:9px; letter-spacing:.03em; min-width:54px; }
 }
 `;
 

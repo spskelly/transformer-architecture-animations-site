@@ -1,9 +1,9 @@
 {
   "schema": "transformer-animations-publication-v1",
-  "at_utc": "2026-12-07T01:44:16.230Z",
+  "at_utc": "2026-12-07T01:53:19.001Z",
   "scene_count": 35,
   "payload_file_count": 194,
-  "payload_bytes": 3956453,
+  "payload_bytes": 3957272,
   "files": [
     {
       "path": ".nojekyll",
@@ -82,13 +82,13 @@
     },
     {
       "path": "core/player.js",
-      "bytes": 23369,
-      "sha256": "f2ac35ff03651420fd072a61e358b74cfc06dfd9e4d3497e7f992e2a7b4b2408"
+      "bytes": 23912,
+      "sha256": "1b9083545aee9dc825fdda71c34bec98f142df68967f8cf135bdc311b1cbf235"
     },
     {
       "path": "core/runner.js",
-      "bytes": 23689,
-      "sha256": "7b45e924982e01703b905dffaae23aaef5ecaeccb6e9c18276b9c8e39bbe4e9f"
+      "bytes": 23963,
+      "sha256": "62694e2e82b5c0e1eb69efe166c75c0e9d206eb9eafc79022438f19bd879c20f"
     },
     {
       "path": "core/series2-grid.js",
@@ -778,12 +778,12 @@
     {
       "path": "site/field-guide-page.js",
       "bytes": 39918,
-      "sha256": "da371cd67e14d726a604cba6b02a64310844f04c274c5e48ec0647fddf6c9e07"
+      "sha256": "214a854fbaf565c0264d9381e391b80f5d6be6ca01975b49c16ace4b5d3bd298"
     },
     {
       "path": "site/field-guide.html",
-      "bytes": 23303,
-      "sha256": "f906ec779bf150444d996911979582bcfb202610b2c30a33c589cdc37b57e752"
+      "bytes": 23305,
+      "sha256": "bab408b23fec2d3dc1ba68b15bf5e84d07a56bd234b976adf9d3b2b8d52bb2ab"
     },
     {
       "path": "site/field-guide.js",

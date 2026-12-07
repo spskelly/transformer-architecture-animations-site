@@ -118,6 +118,14 @@ const CSS = `
 .rn-chip-term { display:inline; font-family:var(--rn-mono); font-size:.85em; letter-spacing:.08em; color:var(--rn-flow); margin-right:.6em; }
 .rn-chip-def { display:inline; color:var(--rn-ink); opacity:.82; }
 .rn-fade { position:absolute; inset:0; pointer-events:none; background:var(--rn-bg); opacity:1; }
+@container (max-width: 540px) {
+  .rn-caption { bottom:36px; width:92cqw; }
+  .rn-cap-tag { font-size:7.5px; margin-bottom:3px; letter-spacing:.16em; }
+  .rn-cap-text { font-size:10.5px; line-height:1.25; }
+}
+@container (max-height: 280px) {
+  .rn-chips { display:none; }
+}
 `;
 
 function ensureStyle() {
