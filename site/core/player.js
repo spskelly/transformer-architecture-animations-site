@@ -32,6 +32,8 @@ export const SRC_ALLOW = /^(?:scenes|tests\/fixtures\/scenes)\/(?:[A-Za-z0-9_-]+
 
 const ICON_PLAY = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>';
 const ICON_PAUSE = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zm4.4 0h2.6v9H6.9z" fill="currentColor"/></svg>';
+const ICON_FS_ENTER = '<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 5.2V1.5h3.7M8.8 1.5h3.7v3.7M12.5 8.8v3.7H8.8M5.2 12.5H1.5V8.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_FS_EXIT = '<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.2 1.5v3.7H1.5M12.5 5.2H8.8V1.5M8.8 12.5V8.8h3.7M1.5 8.8h3.7v3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /**
  * Parse the player query string. Never throws; problems come back in `warnings`.
@@ -220,8 +222,8 @@ const CSS = `
 .pl-hud-tr { top:12px; right:20px; color:var(--pl-attention); }
 .pl-controls { position:fixed; left:50%; bottom:30px; width:min(880px,86vw); transform:translateX(-50%); display:flex; align-items:center; gap:18px; z-index:2; }
 .pl-btn { height:34px; border-radius:17px; border:1px solid var(--pl-line); background:var(--pl-btn-bg); color:var(--pl-ink); cursor:pointer; display:grid; place-items:center; padding:0; font-family:var(--pl-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
-.pl-play { width:34px; }
-.pl-play svg { pointer-events:none; }
+.pl-play, .pl-fs { width:34px; flex:none; }
+.pl-play svg, .pl-fs svg { pointer-events:none; }
 .pl-theme, .pl-track, .pl-voice { padding:0 12px; }
 .pl-voice[aria-pressed="true"] { border-color:var(--pl-flow); color:var(--pl-flow); }
 .pl-btn:hover, .pl-btn:focus-visible { border-color:var(--pl-flow); outline:none; }
@@ -238,7 +240,7 @@ const CSS = `
 @media (max-width: 860px) {
   .pl-controls { bottom:10px; gap:10px; }
   .pl-btn { height:28px; border-radius:14px; font-size:10px; }
-  .pl-play { width:28px; }
+  .pl-play, .pl-fs { width:28px; }
   .pl-theme, .pl-track, .pl-voice { height:26px; padding:0 9px; font-size:10px; }
 }
 @media (max-width: 540px) {
@@ -247,7 +249,7 @@ const CSS = `
   .pl-hud-tr { right:10px; }
   .pl-controls { bottom:6px; width:calc(100vw - 18px); gap:6px; }
   .pl-btn { height:24px; border-radius:12px; font-size:8.5px; letter-spacing:.08em; }
-  .pl-play { width:24px; }
+  .pl-play, .pl-fs { width:24px; }
   .pl-theme, .pl-track, .pl-voice { height:22px; padding:0 7px; font-size:8.5px; }
   .pl-time { font-size:9px; letter-spacing:.03em; min-width:54px; }
 }
@@ -343,6 +345,11 @@ export function mountPlayer(runner, scene, opts = {}) {
   trackBtn.type = 'button';
   const themeBtn = el('button', 'pl-btn pl-theme', controls);
   themeBtn.type = 'button';
+  const fsBtn = el('button', 'pl-btn pl-fs', controls);
+  fsBtn.type = 'button';
+  fsBtn.title = 'Fullscreen (F)';
+  fsBtn.setAttribute('aria-label', 'Enter fullscreen');
+  fsBtn.innerHTML = ICON_FS_ENTER;
   root.append(hudL, hudR, controls);
   if (opts.ui === false) root.classList.add('pl-noui');
 
@@ -398,16 +405,56 @@ export function mountPlayer(runner, scene, opts = {}) {
     syncUI();
   };
 
+  const isEmbedded = typeof window !== 'undefined' && window.parent && window.parent !== window;
+  const postParent = (msg) => {
+    if (!isEmbedded) return;
+    try {
+      const origin = typeof location !== 'undefined' && location.origin && location.origin !== 'null' ? location.origin : '*';
+      window.parent.postMessage(msg, origin);
+    } catch { /* cross-origin parent */ }
+  };
+  let isFs = false;
+  const syncFsUi = (on) => {
+    isFs = Boolean(on);
+    fsBtn.innerHTML = isFs ? ICON_FS_EXIT : ICON_FS_ENTER;
+    fsBtn.setAttribute('aria-label', isFs ? 'Exit fullscreen' : 'Enter fullscreen');
+    fsBtn.setAttribute('aria-pressed', String(isFs));
+  };
+  const toggleFullscreen = () => {
+    if (isEmbedded) {
+      postParent({ type: 'taa:fullscreen' });
+      return;
+    }
+    if (typeof document === 'undefined') return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+  };
+  const onFsChange = () => {
+    if (!isEmbedded && typeof document !== 'undefined') syncFsUi(Boolean(document.fullscreenElement));
+  };
+  const onParentMessage = (ev) => {
+    if (!ev || !ev.data || typeof ev.data !== 'object') return;
+    if (ev.data.type === 'taa:fullscreen-state') syncFsUi(Boolean(ev.data.active));
+  };
+  if (typeof document !== 'undefined') document.addEventListener('fullscreenchange', onFsChange);
+  if (typeof window !== 'undefined') window.addEventListener('message', onParentMessage);
+
   const setPlaying = (on) => {
+    if (on && t >= duration - 0.05) t = 0;
     playing = on;
     last = null;
     dirty = true;
+    if (on) postParent({ type: 'taa:activity' });
     voice.unlock(t, on);
     syncUI();
   };
   const seek = (x) => {
     t = fit(x);
     dirty = true;
+    postParent({ type: 'taa:activity' });
     voice.seek(t, playing && !dragging);
   };
   const toggle = () => setPlaying(!playing);
@@ -440,6 +487,7 @@ export function mountPlayer(runner, scene, opts = {}) {
   voiceBtn.addEventListener('click', (ev) => { voice.toggle(t, playing); if (ev.detail > 0) voiceBtn.blur(); });
   trackBtn.addEventListener('click', (ev) => { toggleTrack(); if (ev.detail > 0) trackBtn.blur(); });
   themeBtn.addEventListener('click', (ev) => { toggleTheme().catch(() => {}); if (ev.detail > 0) themeBtn.blur(); });
+  fsBtn.addEventListener('click', (ev) => { toggleFullscreen(); if (ev.detail > 0) fsBtn.blur(); });
   const scrubTo = (ev) => {
     const r = scrub.getBoundingClientRect();
     seek(clamp((ev.clientX - r.left) / r.width) * duration);
@@ -474,6 +522,9 @@ export function mountPlayer(runner, scene, opts = {}) {
       toggleTrack();
     } else if (ev.key === 'm' || ev.key === 'M') {
       voice.toggle(t, playing);
+    } else if (ev.key === 'f' || ev.key === 'F') {
+      ev.preventDefault();
+      toggleFullscreen();
     } else if (ev.target === scrub && ev.code === 'Home') {
       ev.preventDefault();
       seek(0);
@@ -495,7 +546,13 @@ export function mountPlayer(runner, scene, opts = {}) {
       const dt = last === null ? 0 : Math.min(MAX_DT, Math.max(0, (now - last) / 1000));
       if (dt > 0) {
         t += dt;
-        if (t >= duration) { t = 0; voice.seek(0, playing); }   // spike: loop
+        if (t >= duration) {
+          t = duration;
+          playing = false;
+          voice.stop();
+          if (typeof opts.onEnd === 'function') opts.onEnd();
+          postParent({ type: 'taa:ended', scene: scene.id });
+        }
         dirty = true;
       }
     }
@@ -541,6 +598,8 @@ export function mountPlayer(runner, scene, opts = {}) {
       stopped = true;
       cancelAnimationFrame(rafId);
       voice.dispose();
+      if (typeof document !== 'undefined') document.removeEventListener('fullscreenchange', onFsChange);
+      window.removeEventListener('message', onParentMessage);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKeyUp);
       hudL.remove(); hudR.remove(); controls.remove();

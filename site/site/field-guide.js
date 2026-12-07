@@ -209,6 +209,12 @@ export function modelParts(model, data = registries) {
 }
 
 // view(rawState, data): everything the page draws. `data` defaults to the shipped registries.
+// what a deployed entry is checked as used in (use.what, owner ruling 2026-12-07); checkData refuses a deployed entry
+// without it, so the fallback only shows on bad data.
+function useText(m) {
+  return isObject(m.use) && filled(m.use.what) ? `used in ${m.use.what.trim()}` : 'deployed: no use named in the checked sources';
+}
+
 export function view(rawState, data = registries) {
   const { PARTS: P, PART_ORDER: ORDER, FAMILIES: F, MECHANISMS: M, MODELS: MS, TAGS: T, TAG_ORDER: TO, STRIP: ST, SERIES: SE, UNIVERSAL: U, PAPER: PP } = data;
   const CT = Array.isArray(data.CHECKED_TAGS) ? data.CHECKED_TAGS : [];
@@ -265,9 +271,16 @@ export function view(rawState, data = registries) {
   const exampleOf = (m) => {
     if (typeof m.example === 'string' && m.example.trim() !== '') return { example: m.example, exampleNote: false };
     if (m.model && typeof m.model.name === 'string' && m.model.name.trim() !== '') return { example: m.model.name, exampleNote: false };
-    if (m.state === 'deployed') return { example: 'widely deployed method; no single model config checked', exampleNote: true };
+    if (m.state === 'deployed') return { example: useText(m), exampleNote: true };
     return { example: m.state === 'research' ? 'no released model checked in these sources'
       : 'shipped: no model named in the checked sources', exampleNote: true };
+  };
+  // the citation list a reader can open: the entry's facts, then its use.facts rows (deployed), each id once
+  const citeText = (m) => {
+    if (!isObject(m.use) || !filled(m.use.facts)) return m.facts;
+    const seen = [];
+    for (const x of `${m.facts ?? ''},${m.use.facts}`.split(',').map((t) => t.trim())) if (x !== '' && !seen.includes(x)) seen.push(x);
+    return seen.join(', ');
   };
   const stateLabel = (st) => (st === 'research' ? 'no released model checked' : st === 'deployed' ? 'deployed tool' : st);
 
@@ -276,7 +289,7 @@ export function view(rawState, data = registries) {
     const on = s.mech === id;
     return { id, name: m.name, whenText: monthText(m.when), cuts: m.cuts, cost: m.cost, note: m.note ?? null, state: m.state,
       partName: has(P, partIn(data, id)) ? P[partIn(data, id)].name : '', ...exampleOf(m),
-      stateText: stateLabel(m.state), tag: m.tag, bg: T[m.tag].bg, fg: T[m.tag].fg, facts: m.facts,
+      stateText: stateLabel(m.state), tag: m.tag, bg: T[m.tag].bg, fg: T[m.tag].fg, facts: citeText(m),
       modelName: m.model && m.model.name ? m.model.name : null, onPage: MS.some((md) => used(md, id)),
       revertsName: m.reverts && has(M, m.reverts) ? M[m.reverts].name : null, paper: paperOf(m), origin: originOf(m), scene: m.scene, on, opacity: dimmed(id) ? DIM.entry : 1, color: colorOf(id) };
   };
@@ -320,7 +333,7 @@ export function view(rawState, data = registries) {
     const m = M[id];
     if (s.tag && m.tag === s.tag) tagCount += 1;
     return { id, name: m.name, partName: P[partIn(data, id)].name, whenText: monthText(m.when), cuts: m.cuts, note: m.note ?? null,
-      ...exampleOf(m), paper: paperOf(m), origin: originOf(m), facts: m.facts,
+      ...exampleOf(m), paper: paperOf(m), origin: originOf(m), facts: citeText(m),
       scene: m.scene, hasScene: typeof m.scene === 'string' && m.scene !== '', tag: m.tag, bg: T[m.tag].bg, fg: T[m.tag].fg,
       on: s.mech === id, opacity: dimmed(id) ? DIM.index : 1 };
   });
@@ -331,7 +344,7 @@ export function view(rawState, data = registries) {
     const m = M[s.mech];
     const n = models.filter((x) => x.hit).length;
     const text = m.state === 'research' ? 'no released model checked'
-      : m.state === 'deployed' ? (n > 0 ? `used by ${n} of ${MS.length} models on this page` : 'widely deployed method; no card on this page')
+      : m.state === 'deployed' ? (n > 0 ? `used by ${n} of ${MS.length} models on this page` : useText(m))
         : n === 0 && m.state === 'shipped' && m.model && m.model.name ? `shipped in ${m.model.name}, which has no card on this page`
           : `used by ${n} of ${MS.length} models on this page`;
     mechStatus = { name: m.name, color: colorOf(s.mech), text, paper: paperOf(m), origin: originOf(m) };
@@ -750,6 +763,15 @@ export function checkData(data = registries) {
       else if (!filled(m.model.name)) bad(`${at}: model has no name`);
     } else if (m.state === 'research' && m.model !== null && m.model !== undefined) {
       bad(`${at}: research with a model`);
+    }
+    // deployed needs evidence the way shipped does (owner ruling 2026-12-07): where it is used and the rows that show it.
+    // The facts test checks that a cited row is quoted and tagged code, config, doc or standard.
+    if (m.state === 'deployed') {
+      if (!isObject(m.use)) bad(`${at}: deployed with no use`);
+      else if (!filled(m.use.what)) bad(`${at}: use has no what`);
+      else if (!filled(m.use.facts)) bad(`${at}: use has no fact id`);
+    } else if ((m.state === 'shipped' || m.state === 'research') && m.use !== null && m.use !== undefined) {
+      bad(`${at}: use on a ${m.state} entry`);
     }
     const primary = partOf(m);
     if (m.part2 !== null && m.part2 !== undefined) {
