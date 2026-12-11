@@ -1,6 +1,6 @@
 // Field guide data (site/index.html after the rebuild). Every value here comes from a fact sheet:
 // docs/field-guide/facts-*.md (O ids: the 2017 paper; A, M, L, C, P, H, T, U and Q ids: Attention, Memory, MLP, The column, Position, Shape, Tokens in, Tokens out and Precision; R ids:
-// origins for parts with no live sheet) and
+// origins for parts with no live sheet; V ids: checkpoint-specific model cards) and
 // docs/storyboards/series1-facts.md (B ids), series45-facts.md (F ids), series6-facts.md (G ids).
 // The `facts` field on each part, mechanism and model card names the rows it rests on; change a value here
 // only after the fact sheet changes. Evidence tags follow the fact sheets; `config` is the field guide's
@@ -1258,6 +1258,23 @@ export const MODELS = freezeDeep([
     strip: 'AAAA', stripNote: 'all attention',
     uses: ['rmsnorm', 'pre-norm', 'head-norm', 'swiglu', 'no-bias', 'qknorm', 'rope', 'gqa', 'tied', 'decoder-only'],
     rows: [r('Attention', '32 query heads share 8 KV heads of 128', 'doc'), r('Position', 'RoPE on queries and keys inside attention', 'code'), r('Norm', 'RMSNorm before each block, and per head on Q and K', 'code'), r('Feed-fwd', 'SwiGLU, 9,728 neurons per layer', 'code'), r('Output', 'lm_head is the embedding table (tied)', 'code'), r('Cache', '144 KB per token, 14.7 GB at 100k', 'doc')] },
+  { name: 'OLMoE-1B-7B-0924', meta: 'Sep 2024 · 7B MoE, ~1B active · 16 layers', role: 'open MoE', roleColor: u, facts: 'V1.1.1, V1.1.2', dateFacts: 'V1.1.1',
+    strip: 'AAAA', stripNote: 'all attention', layers: 16,
+    uses: ['moe', 'rope', 'decoder-only'],
+    rows: [r('Attention', '16 query heads and 16 KV heads (multi-head attention)', 'config'),
+      r('Feed-fwd', '64 experts, 8 selected per token; intermediate width 1,024', 'config'),
+      r('Position', 'RoPE, base 10,000; 4,096-token context', 'config'),
+      r('Output', 'separate input embeddings and output head (untied)', 'config'),
+      r('Precision', 'BF16 checkpoint', 'config')] },
+  { name: 'IBM Granite-4.0-H-Tiny', meta: 'Oct 2025 · 7B hybrid MoE · 40 layers', role: 'Mamba-2 + MoE', roleColor: u, facts: 'V1.2.1, V1.2.2', dateFacts: 'V1.2.1',
+    strip: 'LLLLLALLLL', stripNote: '×4', layers: 40,
+    uses: ['nemotron-h', 'gqa', 'moe', 'swiglu', 'rmsnorm', 'nope-hybrid', 'tied', 'decoder-only'],
+    rows: [r('Attention', '36 Mamba-2 layers + 4 attention layers; 12 query / 4 KV heads of 128', 'config'),
+      r('Feed-fwd', '64 routed experts, 6 selected per token, plus a shared branch; SwiGLU', 'config'),
+      r('Position', 'no positional embeddings (NoPE); 131,072-token context', 'config'),
+      r('Norm', 'RMSNorm', 'config'),
+      r('Output', 'input embeddings and output head share weights', 'config'),
+      r('Precision', 'BF16 checkpoint', 'config')] },
   { name: 'GPT-2', meta: 'decoder-only · 1,024 context', role: 'early decoder', roleColor: d, facts: 'T1.8.1, P1.3.4, L1.1.4, C1.2.3, C1.2.4, H1.2.3',
     strip: 'AAAA', stripNote: 'all attention',
     uses: ['byte-level-bpe', 'learned-absolute', 'gelu', 'pre-norm', 'head-norm', 'decoder-only'],
