@@ -1253,10 +1253,10 @@ export const STRIP = freezeDeep({
 
 const r = (k, v, tag) => ({ k, v, tag });
 
-// a card's meta line carries a date only when dateFacts names a checked row that states it (final review I-3,
-// 2026-12-04): Qwen3-4B ('2025'), Qwen3.8-27B ('Aug 2026') and both Gemma 4 cards ('Apr 2026') had none and lost theirs.
+// Every card's month and year is backed by a checked dateFacts row.
+// Labels distinguish introduction, API launch, report and repository dates where needed.
 export const MODELS = freezeDeep([
-  { name: 'Qwen3-4B', meta: '4B dense · 36 layers', role: 'baseline', roleColor: d, facts: 'B1.1-B1.6, B2-B4',
+  { name: 'Qwen3-4B', meta: 'Apr 2025 · 4B dense · 36 layers', role: 'baseline', roleColor: d, facts: 'B1.1-B1.6, B2-B4, V3.1', dateFacts: 'V3.1',
     strip: 'AAAA', stripNote: 'all attention',
     uses: ['rmsnorm', 'pre-norm', 'head-norm', 'swiglu', 'no-bias', 'qknorm', 'rope', 'gqa', 'tied', 'decoder-only'],
     rows: [r('Attention', '32 query heads share 8 KV heads of 128', 'doc'), r('Position', 'RoPE on queries and keys inside attention', 'code'), r('Norm', 'RMSNorm before each block, and per head on Q and K', 'code'), r('Feed-fwd', 'SwiGLU, 9,728 neurons per layer', 'code'), r('Output', 'lm_head is the embedding table (tied)', 'code'), r('Cache', '144 KB per token, 14.7 GB at 100k', 'doc')] },
@@ -1279,7 +1279,7 @@ export const MODELS = freezeDeep([
       r('Scaling', 'embeddings ×12, residual updates ×0.22, attention scores ×0.0078125, logits ÷6', 'code'),
       r('Output', 'input embeddings and output head share weights', 'config'),
       r('Precision', 'BF16 checkpoint', 'config')] },
-  { name: 'GPT-2', meta: 'decoder-only · 1,024 context', role: 'early decoder', roleColor: d, facts: 'T1.8.1, P1.3.4, L1.1.4, C1.2.3, C1.2.4, H1.2.3',
+  { name: 'GPT-2', meta: 'introduced Feb 2019 · decoder-only · 1,024 context', role: 'early decoder', roleColor: d, facts: 'T1.8.1, P1.3.4, L1.1.4, C1.2.3, C1.2.4, H1.2.3, V3.2', dateFacts: 'V3.2',
     strip: 'AAAA', stripNote: 'all attention',
     uses: ['byte-level-bpe', 'learned-absolute', 'gelu', 'pre-norm', 'head-norm', 'decoder-only'],
     rows: [r('Tokens in', 'byte-level BPE, 50,257 entries', 'doc'),
@@ -1295,7 +1295,7 @@ export const MODELS = freezeDeep([
       r('Output', '1 sequential multi-token prediction (MTP) module', 'config'),
       r('Precision', 'FP8 mixed-precision training (E4M3, 128x128 weight blocks)', 'config'),
       r('Cache', '69 KB per token (576 numbers per layer), 7.03 GB at 100k', 'derived')] },
-  { name: 'Qwen3.8-27B', meta: '27B dense · 64 layers', role: 'anchor', roleColor: u, facts: 'F16',
+  { name: 'Qwen3.8-27B', meta: 'Aug 2026 · 27B dense · 64 layers', role: 'anchor', roleColor: u, facts: 'F16, V3.3', dateFacts: 'V3.3',
     strip: 'LLLA', stripNote: '×16',
     uses: ['linear', 'gatedattn', 'gqa', 'qknorm', 'rope', 'partial-rotary', 'rmsnorm', 'mtp', 'decoder-only'],
     rows: [r('Attention', '48 Gated DeltaNet + 16 gated attention, 24 Q / 4 KV of 256', 'config'), r('Feed-fwd', 'dense', 'config'), r('Residual', 'one stream', 'config'), r('Extras', '1 MTP layer', 'config'), r('Cache', '64 KB per token, 6.6 GB at 100k', 'derived')] },
@@ -1303,16 +1303,15 @@ export const MODELS = freezeDeep([
     strip: 'LLLS', stripNote: '×12',
     uses: ['linear', 'qsa', 'gqa', 'rope', 'partial-rotary', 'moe', 'deepseekmoe', 'lanes', 'ngram-tables', 'mtp', 'decoder-only'],
     rows: [r('Attention', 'Gated DeltaNet + QSA, top 2,048 in 4-token blocks', 'config'), r('Feed-fwd', '512 experts, 10 routed + 1 shared', 'config'), r('Residual', 'Gated Residual, 4 branches', 'code'), r('Extras', '51B bigram and trigram table, kept in host memory', 'code'), r('Cache', '24 KB per token + indexer keys', 'derived')] },
-  // F11.7 (secondary) was the only source of its date ('early Nov 2026'); dropped 2026-12-04.
-  { name: 'Kimi K3.1 Pro', meta: '2.8T MoE, 104B active · 93 layers', role: 'hybrid + sparse', roleColor: a, facts: 'F11.1-F11.6, F11.8-F11.12, F12.3, G2.2, G5.3',
+  { name: 'Kimi K3.1 Pro', meta: 'API launch Oct 2026 · 2.8T MoE, 104B active · 93 layers', role: 'hybrid + sparse', roleColor: a, facts: 'F11.1-F11.6, F11.8-F11.12, F12.3, G2.2, G5.3, V3.4', dateFacts: 'V3.4',
     strip: 'LLLS', stripNote: '69 + 24',
     uses: ['kda', 'sparse', 'gatedattn', 'mla', 'nope-hybrid', 'moe', 'deepseekmoe', 'latentmoe', 'rmsnorm', 'attnres', 'fp4', 'fp4-experts', 'qat', 'decoder-only'],
     rows: [r('Attention', '69 KDA + 24 gated DSA, top 2,048, no RoPE', 'config'), r('Feed-fwd', 'LatentMoE, 896 experts, 16 + 2 shared, 2× squeeze', 'config'), r('Residual', 'Attention Residuals: blocks of 12, at most 9 sources', 'code'), r('Precision', 'MXFP4 weights in groups of 32, MXFP8 activations, trained in (QAT)', 'config'), r('Cache', '33 KB per token at bf16; about 30 KB with FP8 indexer keys', 'derived')] },
-  { name: 'Gemma 4 E4B', meta: '8B (4.5B effective) · 42 layers', role: 'on-device', roleColor: d, facts: 'F15, V1.3.1',
+  { name: 'Gemma 4 E4B', meta: 'Apr 2026 · 8B (4.5B effective) · 42 layers', role: 'on-device', roleColor: d, facts: 'F15, V1.3.1, V3.5', dateFacts: 'V3.5',
     strip: 'WWWWWA', window: 512, // F15.8: 512 tokens in E4B
     uses: ['window', 'kvshare', 'rope', 'p-rope', 'rope-base-per-layer', 'rmsnorm', 'sandwich-norm', 'per-layer-embeddings', 'mtp', 'decoder-only'],
     rows: [r('Attention', 'layers 25 to 42 reuse layer 23 and 24 caches', 'code'), r('Feed-fwd', 'dense + 2.8B per-layer embeddings', 'paper'), r('Norm', 'RMSNorm before and after attention and feed-forward, before each residual add', 'code'), r('Cache', '24 of 42 layers produce cache', 'code')] },
-  { name: 'Gemma 4 31B', meta: '31B dense · 60 layers', role: 'dense', roleColor: d, facts: 'F15, V1.3.1',
+  { name: 'Gemma 4 31B', meta: 'Apr 2026 · 31B dense · 60 layers', role: 'dense', roleColor: d, facts: 'F15, V1.3.1, V3.5', dateFacts: 'V3.5',
     strip: 'WWWWWA', window: 1024, // F15.8: 1,024 in 31B
     uses: ['window', 'kveqv', 'qknorm', 'rope', 'p-rope', 'rope-base-per-layer', 'rmsnorm', 'sandwich-norm', 'mtp', 'decoder-only'],
     rows: [r('Attention', 'global layers reuse key projection as values', 'code'), r('Feed-fwd', 'dense', 'config'), r('Norm', 'RMSNorm before and after attention and feed-forward, before each residual add', 'code'), r('Position', 'p-RoPE (p = 0.25, base 1M) on global layers; RoPE (base 10k) on local layers', 'config')] },
