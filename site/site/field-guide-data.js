@@ -199,6 +199,10 @@ export const MECHANISMS = freezeDeep({
     tag: 'code', facts: 'F9.2, F16.2', dateFacts: 'A4.15.1, A4.15.2', paper: { arxiv: '2306.12929' }, model: { name: 'Qwen3.8-27B', facts: 'F16.2' }, example: 'Qwen3.8-27B', scene: 's5-09', series: 5 }),
   kveqv: mech({ name: 'Keys as values', family: 'head-sharing-and-mixing', when: '2026-06', cuts: 'drops the value projection and reuses the key projection as values in global layers; both lists are still cached separately after diverging norms and RoPE', state: 'shipped',
     tag: 'code', facts: 'F15.3', dateFacts: 'A4.16.1, A4.16.2', paper: { arxiv: '2606.04032' }, model: { name: 'Gemma 4 31B', facts: 'F15.3' }, example: 'Gemma 4 31B', scene: 's4-03', series: 4 }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  gatedv: mech({ name: 'Self-gated values (GatedV)', family: 'head-sharing-and-mixing', when: '2026-11', paper: { arxiv: '2611.02145' }, state: 'research',
+    cuts: 'a SiLU (a smooth gating function) is applied to the values, and only the values, before attention adds them up; no trainable parameters are added',
+    tag: 'paper', facts: 'A4.17.1', dateFacts: 'A4.17.1' }),
   // window is the sheet's A1.6 (Gemma 3's 5 local : 1 global, Mar 2025); the 2023 sliding window is mistral-window.
   window: mech({ name: '5 local : 1 global layers', family: 'fixed-patterns', part2: 'memory', when: '2025-03', paper: { arxiv: '2503.19786' }, cuts: 'five local sliding-window layers for every global layer', state: 'shipped',
     tag: 'config', facts: 'F3.1, F15.1, F15.8', dateFacts: 'A1.6.1', model: { name: 'Gemma 4', facts: 'F15.1' }, example: 'Gemma 4', scene: 's4-04', series: 4 }),
@@ -261,6 +265,18 @@ export const MECHANISMS = freezeDeep({
     cuts: 'an indexer picks whole 4-token blocks of earlier keys up to 2,048 tokens per query, and attention reads only those; every key and value stays in the cache',
     tag: 'paper', facts: 'A2.7.3, A2.8.7, A2.8.8, F10.4, F10.21, A2.7.5', dateFacts: 'A2.7.1', paper: { arxiv: '2608.30320' }, model: { name: 'Qwen3.8-Flash-Next', facts: 'F10.4' },
     example: 'Qwen3.8-Flash-Next, Qwen4-35B-A3B' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'multi-layer-indexer': mech({ name: 'Multi-layer indexer', family: 'chosen-by-content', when: '2026-11', paper: { arxiv: '2611.03768' }, state: 'research',
+    cuts: 'in sparse attention that uses an indexer (a small scorer that picks which earlier positions to read), a layer can attend over the selection made by the previous indexer layer',
+    tag: 'paper', facts: 'A2.10.1', dateFacts: 'A2.10.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  msa2: mech({ name: 'MiniMax Sparse Attention 2 (MSA2)', family: 'chosen-by-content', note: 'Research here because only the MSA2 paper was read; MiniMax-M4 weights and config were not checked.', when: '2026-12', paper: { arxiv: '2612.07395' }, state: 'research',
+    cuts: 'the second version of MiniMax Sparse Attention, which its paper says is deployed in every attention layer of MiniMax-M4',
+    tag: 'paper', facts: 'A2.11.1', dateFacts: 'A2.11.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'latent-sparse-attention': mech({ name: 'Latent Sparse Attention (LSA)', family: 'chosen-by-content', when: '2026-10', paper: { arxiv: '2610.42147' }, state: 'research',
+    cuts: 'keys are clustered in a hierarchy in a learned latent space, the route the paper takes toward attention that costs less than quadratic in context length',
+    tag: 'paper', facts: 'A2.12.1', dateFacts: 'A2.12.1' }),
 
   // A3 a fixed-size running state (also changes Memory)
   'linear-attention': mech({ name: 'Linear attention (kernel feature maps)', family: 'running-state', part2: 'memory', when: '2020-06', paper: { arxiv: '2006.16236' }, state: 'research',
@@ -367,6 +383,10 @@ export const MECHANISMS = freezeDeep({
   'minicpm-sala': mech({ name: 'Sparse and linear layers (MiniCPM-SALA)', family: 'running-state', part2: 'memory', when: '2026-02', paper: { arxiv: '2602.11761' }, state: 'shipped',
     cuts: 'sparse-attention and Lightning linear-attention layers in one model, converted from a pretrained Transformer; the config has 8 sparse and 24 linear layers of 32',
     tag: 'paper', facts: 'A5.12.1, A5.12.2', dateFacts: 'A5.12.1', model: { name: 'MiniCPM-SALA', facts: 'A5.12.2' } }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'solar-delta-attention': mech({ name: 'Solar Delta Attention', family: 'running-state', when: '2026-12', paper: { arxiv: '2612.08728' }, state: 'research',
+    cuts: 'a delta-rule linear attention layer with one decay gate (how fast the running state forgets) for each group of 16 key channels',
+    tag: 'paper', facts: 'A3.13.1', dateFacts: 'A3.13.1' }),
 
   // Memory
   kvcache: mech({ name: 'KV cache', family: 'the-cache-itself', when: '2017-09', cuts: 'caches each earlier token’s key and value vectors across generation steps', state: 'shipped',
@@ -477,6 +497,10 @@ export const MECHANISMS = freezeDeep({
   repo: mech({ name: 'Positions from the hidden state (RePo)', family: 'position-from-content', when: '2025-12', paper: { arxiv: '2512.14391' }, state: 'research',
     cuts: 'a module assigns each token a position value in continuous space from its hidden state; tested by continued pretraining of OLMo-2 1B and 7B',
     tag: 'paper', facts: 'P1.11.2, P1.11.3, P1.11.4', dateFacts: 'P1.11.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'cd-rope': mech({ name: 'Convolutional Dynamic RoPE (CD-RoPE)', family: 'position-from-content', when: '2026-12', paper: { arxiv: '2612.00675' }, state: 'research',
+    cuts: 'the rotary time index is warped according to the local acoustic context of the speech input',
+    tag: 'paper', facts: 'P1.13.1', dateFacts: 'P1.13.1' }),
   // P2 rotation inside attention
   rope: mech({ name: 'RoPE', family: 'rotation-in-attention', when: '2021-04', cuts: 'the absolute position is encoded with a rotation matrix, so position enters inside attention', state: 'shipped',
     tag: 'paper', facts: 'R1.2.1, B3.1, F15.6, P2.15.3, P2.15.6', dateFacts: 'R1.2.1', paper: { arxiv: '2104.09864' }, model: { name: 'Qwen3-4B', facts: 'B3.1' }, example: 'Qwen3-4B, Gemma 4 (local layers; p-RoPE on global layers)', series: 1 }),
@@ -790,6 +814,10 @@ export const MECHANISMS = freezeDeep({
   geonorm: mech({ name: 'Updates along a sphere (GeoNorm)', family: 'replacing-the-norm', when: '2026-01', paper: { arxiv: '2601.22095' }, state: 'research',
     cuts: 'normalization is replaced by geodesic updates on a sphere, so every hidden state keeps a constant length; a later paper (2026) builds a family of such norms',
     tag: 'paper', facts: 'C1.16.1, C1.16.2', dateFacts: 'C1.16.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  lens: mech({ name: 'Learnable normalization states (LENS)', family: 'replacing-the-norm', when: '2026-11', paper: { arxiv: '2611.20331' }, state: 'research',
+    cuts: 'LENSNorm takes the place of LayerNorm and works from two scalar normalization states; the paper also replaces the softmax',
+    tag: 'paper', facts: 'C1.20.1', dateFacts: 'C1.20.1' }),
 
   // C2 what each block adds
   adapters: mech({ name: 'Adapters', family: 'what-blocks-add', when: '2019-02', paper: { arxiv: '1902.00751' }, state: 'deployed',
@@ -874,6 +902,10 @@ export const MECHANISMS = freezeDeep({
   ouro: mech({ name: 'Looped LM with learned depth (Ouro)', family: 'reusing-layers', when: '2025-10', paper: { arxiv: '2510.25741' }, state: 'shipped',
     cuts: 'a looped language model pretrained with an entropy-regularized objective that learns how much depth to use; Ouro-1.4B runs its layers for 4 loop steps',
     tag: 'paper', facts: 'C3.17.1, C3.17.2', dateFacts: 'C3.17.1', model: { name: 'Ouro-1.4B', facts: 'C3.17.2' }, example: 'Ouro-1.4B' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  arloop: mech({ name: 'Looped transformer with attention residuals (ARLoop)', family: 'reusing-layers', when: '2026-11', paper: { arxiv: '2611.05234' }, state: 'research',
+    cuts: 'a looped transformer (shared layers applied repeatedly) in which the input of each layer is gathered selectively by attention over model depth',
+    tag: 'paper', facts: 'C3.28.1', dateFacts: 'C3.28.1' }),
   'loop-mup': mech({ name: 'Residual scaling for loops (Loop-muP)', family: 'scaled-updates', when: '2026-06', paper: { arxiv: '2606.18524' }, state: 'research',
     cuts: 'in a model looped N times, each residual update is multiplied by 1/N so the learning rate stays independent of N',
     tag: 'paper', facts: 'C3.19.1, C3.19.2', dateFacts: 'C3.19.1' }),
@@ -926,6 +958,10 @@ export const MECHANISMS = freezeDeep({
   gaterq: mech({ name: 'Per-row precision for lookup tables (GateRQ)', family: 'lookup-tables', part2: 'precision', when: '2026-10', paper: { arxiv: '2610.35985' }, state: 'research',
     cuts: 'each table row is stored as a ladder of 1-bit residual codes, and level 1 is kept in GPU memory to compute the gate (the weight that scales each retrieved row); without retraining, it cuts GPU table memory by 7.8x on DeepSeek-V4.1-Flash',
     tag: 'paper', facts: 'T1.17.1, T1.17.2, Q2.18.1, Q2.18.2', dateFacts: 'T1.17.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'ngram-ple': mech({ name: 'Per-layer n-gram embeddings (N-gram PLE)', family: 'lookup-tables', when: '2026-12', paper: { arxiv: '2612.13575' }, state: 'research',
+    cuts: 'a per-layer embedding whose tables are indexed by local n-grams (short runs of neighboring tokens)',
+    tag: 'paper', facts: 'T1.18.1', dateFacts: 'T1.18.1' }),
   // T1 cutting text into tokens. Byte-level BPE is undated: its only checked source is the GPT-2 model card.
   unigram: mech({ name: 'Unigram language-model tokenizer', family: 'cutting-text', when: '2018-04', paper: { arxiv: '1804.10959' }, state: 'deployed',
     cuts: 'a subword segmentation algorithm based on a unigram language model (one that scores each piece on its own, ignoring its neighbors), under which multiple segmentations are possible even with the same vocabulary',
@@ -937,6 +973,10 @@ export const MECHANISMS = freezeDeep({
   'byte-level-bpe': mech({ name: 'Byte-level BPE', family: 'cutting-text', when: null, state: 'shipped',
     cuts: 'a byte-level version of byte-pair encoding (BPE: start from single symbols and keep merging the most frequent adjacent pair into a new one); GPT-2 uses it with a vocabulary of 50,257. Undated, because the only checked source is the GPT-2 model card',
     tag: 'doc', facts: 'T1.8.1', model: { name: 'GPT-2', facts: 'T1.8.1' }, example: 'GPT-2 (50,257 entries)' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'implicit-neural-tokenizers': mech({ name: 'Implicit Neural Tokenizers', family: 'cutting-text', when: '2026-12', paper: { arxiv: '2612.26601' }, state: 'research',
+    cuts: 'a neural tokenizer trained end to end by reinforcement learning',
+    tag: 'paper', facts: 'T1.21.1', dateFacts: 'T1.21.1' }),
   // T1 the embedding table. Over-encoding also cites the MLP sheet's rows for it (L4.5).
   'hash-embeddings': mech({ name: 'Hash embeddings', family: 'embedding-table', when: '2017-09', paper: { arxiv: '1709.03933' }, state: 'research',
     cuts: 'each token is represented by k vectors selected by the hashing trick (a hash function of the token gives their positions) from a shared pool of B vectors, and one k-dimensional weight vector (a list of k numbers), so huge vocabularies of millions of tokens fit; benchmarked on text classification',
@@ -967,6 +1007,14 @@ export const MECHANISMS = freezeDeep({
   'h-net': mech({ name: 'Learned chunking (H-Net)', family: 'bytes-and-patches', when: '2025-07', paper: { arxiv: '2507.07955' }, state: 'shipped',
     cuts: 'segmentation strategies (where to cut the byte stream into chunks) that depend on content and context are learned jointly with the rest of the model',
     tag: 'paper', facts: 'T1.14.1, T1.14.2', dateFacts: 'T1.14.1', model: { name: 'hnet_2stage_XL', facts: 'T1.14.2' }, example: 'hnet_1stage_L to hnet_2stage_XL (four checkpoints)' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'one-byte-one-token': mech({ name: 'One byte per token, converted from a subword model', family: 'bytes-and-patches', when: '2026-11', paper: { arxiv: '2611.13607' }, state: 'research',
+    cuts: 'an already trained 27B subword model is converted to read one byte per token, without a patching structure or a local encoder',
+    tag: 'paper', facts: 'T1.19.1', dateFacts: 'T1.19.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'lossless-subband-bytes': mech({ name: 'Lossless subband byte model', family: 'bytes-and-patches', when: '2026-11', paper: { arxiv: '2611.05255' }, state: 'research',
+    cuts: 'a causal, lossless subband architecture for byte-level autoregressive language modeling',
+    tag: 'paper', facts: 'T1.20.1', dateFacts: 'T1.20.1' }),
   // T1 learned and continuous inputs, with the reasoning-feedback paper from T2.11.
   'prompt-tuning': mech({ name: 'Learned soft prompts (prompt tuning)', family: 'soft-inputs', when: '2021-04', paper: { arxiv: '2104.08691' }, state: 'research',
     cuts: 'learned soft-prompt vectors are concatenated to the embedded input to condition a frozen language model for a specific downstream task',
@@ -1024,6 +1072,10 @@ export const MECHANISMS = freezeDeep({
   'vector-index-head': mech({ name: 'A vector index in place of the output projection', family: 'output-layer', when: null, paper: { arxiv: '2608.27460' }, state: 'research',
     cuts: 'the dense vocabulary projection is replaced with an HNSW-based vector index (a graph for fast approximate nearest-neighbor search), so the output head retrieves only a small candidate set of high-scoring tokens',
     tag: 'paper', facts: 'U1.14.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'twin-embeddings': mech({ name: 'Twin embeddings with tied unembeddings', family: 'output-layer', part2: 'tokens-in', when: '2026-11', paper: { arxiv: '2611.10556' }, state: 'research',
+    cuts: 'a tied model (one that uses the same table to read tokens in and to score tokens out) shares two vocabulary tables between its input and its output',
+    tag: 'paper', facts: 'U1.16.1', dateFacts: 'U1.16.1' }),
   'image-tokens-out': mech({ name: 'Image tokens predicted in one stream with text', family: 'codes-as-outputs', when: '2021-02', paper: { arxiv: '2102.12092' }, state: 'research',
     cuts: 'each 256×256 image is compressed into a 32×32 grid of image tokens (8,192 values each), and the model autoregressively predicts text and image tokens in a single stream',
     note: 'The Transformers Chameleon doc (U1.3.5) describes image generation from discrete image tokens, but also says the image generation module is not released yet, so no use is claimed.',
@@ -1081,6 +1133,10 @@ export const MECHANISMS = freezeDeep({
     cuts: 'a parallel backbone plus lightweight first-order sequential module drafts tokens while adapting verification length per request from estimated prefix survival probabilities',
     note: 'Target model stays frozen during training. The paper reports co-deployment with DeepSeek-V4-Flash and V4-Pro previews; no drafter weights were checked.',
     tag: 'paper', facts: 'U2.11.1, U2.11.2, U2.11.3', dateFacts: 'U2.11.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'mtp-drafter': mech({ name: 'Multi-token prediction drafter on an existing backbone', family: 'drafters', when: '2026-11', paper: { arxiv: '2611.25813' }, state: 'research',
+    cuts: 'a multi-token prediction architecture that extends an existing backbone model, built to produce the drafts that speculative decoding then checks',
+    tag: 'paper', facts: 'U2.21.1', dateFacts: 'U2.21.1' }),
   // undated: the Hy4-flash card states no month. Shipped from the card's release sentence (U2.19.1).
   'shared-cache-drafter': mech({ name: 'Built-in drafter sharing the target’s cache (Hy4 flash DFly2)', family: 'drafters', part2: 'memory', when: null, state: 'shipped',
     cuts: 'a built-in 5-layer drafter (DFly2, 0.85B) shares the target model’s KV cache directly so no separate drafter cache is maintained',
@@ -1144,6 +1200,10 @@ export const MECHANISMS = freezeDeep({
   'four-over-six': mech({ name: 'Adaptive block scale for NVFP4 (Four Over Six)', family: 'low-bit-weights', when: '2025-12', paper: { arxiv: '2512.02010' }, state: 'research',
     cuts: 'some NVFP4 blocks are adaptively scaled to smaller FP4 values; tested in pre-training experiments with the Nemotron 3 Nano 30B-A3B model architecture',
     tag: 'paper', facts: 'Q2.7.1, Q2.7.2', dateFacts: 'Q2.7.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  'fr-fp4': mech({ name: 'Fault-resilient FP4 (FR-FP4)', family: 'low-bit-weights', when: '2026-12', paper: { arxiv: '2612.15379' }, state: 'research',
+    cuts: 'an FP4 (4-bit floating-point) quantization format built to tolerate faults, balancing model accuracy, numerical fidelity and fault resilience',
+    tag: 'paper', facts: 'Q1.18.1', dateFacts: 'Q1.18.1' }),
 
   // Q1 rounding weights after training. k-quants and i-quants come from llama.cpp pull requests (no paper).
   hawq: mech({ name: 'Bits chosen per layer (HAWQ)', family: 'rounding-after-training', when: '2019-04', paper: { arxiv: '1905.03696' }, state: 'research',
@@ -1217,6 +1277,10 @@ export const MECHANISMS = freezeDeep({
   'mxfp4-moe-comm': mech({ name: 'FP8 expert compute with MXFP4 activations and communication', family: 'low-bit-training', when: '2026-03', paper: { arxiv: '2603.02731' }, state: 'research',
     cuts: 'core MoE (mixture-of-experts) computations are executed in FP8, while activations and expert-parallel communication (tokens sent between the devices that hold different experts) are compressed using MXFP4',
     tag: 'paper', facts: 'Q2.22.1', dateFacts: 'Q2.22.1' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  fp4quant: mech({ name: 'FP4 communication compression (FP4Quant)', family: 'low-bit-training', when: '2026-11', paper: { arxiv: '2611.04323' }, state: 'research',
+    cuts: 'FP4 compression in micro-groups for what model-parallel LLM training sends between devices',
+    tag: 'paper', facts: 'Q2.24.1', dateFacts: 'Q2.24.1' }),
 
   // Q2 one-bit and ternary weights (TriLM and BitNet b1.58 2B4T checkpoints are folded into bitnet-b158 as shipped evidence)
   bitnet: mech({ name: 'One-bit weights trained from scratch (BitNet)', family: 'ternary-weights', when: '2023-10', paper: { arxiv: '2310.11453' }, state: 'research',
@@ -1232,6 +1296,10 @@ export const MECHANISMS = freezeDeep({
   'bitnet-v2': mech({ name: 'Hadamard transform before 4-bit activations (BitNet v2)', family: 'ternary-weights', when: '2025-04', paper: { arxiv: '2504.18415' }, state: 'research',
     cuts: 'H-BitLinear, a module applying an online Hadamard transformation (computed as the model runs) prior to activation quantization, for native 4-bit activations in 1-bit LLMs',
     tag: 'paper', facts: 'Q2.4.2', dateFacts: 'Q2.4.2' }),
+  // added 2026-12-18 (search sweep, 18 Oct to 18 Dec 2026); quote verified by check-fact-quotes on 2026-12-21.
+  ternix: mech({ name: 'Ternary weights with shared scales (Ternix)', family: 'ternary-weights', when: '2026-11', paper: { arxiv: '2611.36480' }, state: 'research',
+    cuts: 'ternary connections are learned jointly with shared group and source scales, across all text parameters',
+    tag: 'paper', facts: 'Q2.25.1', dateFacts: 'Q2.25.1' }),
 
   // Q2 formats chosen by layer role. Undated: no checked row dates the first such release.
   'fp4-experts': mech({ name: '4-bit experts, other layers left out of the 4-bit quantization', family: 'formats-by-role', when: null, state: 'shipped',
