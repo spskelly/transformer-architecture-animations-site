@@ -45,6 +45,12 @@
   .filters button:hover { border-color:var(--accent); }
   .filters button[aria-pressed="true"] { border-color:var(--accent); background:var(--chip); color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   .filters i { display:inline-block; width:10px; height:10px; border-radius:2px; border:2px solid; }
+  .cardf { align-items:center; gap:8px 16px; }
+  .cardf .fgroup { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .cardf .flabel { font-size:11px; color:var(--dim); }
+  .cardf button:disabled { opacity:.4; cursor:default; }
+  .cardf button:disabled:hover { border-color:var(--line2); }
+  .chip2.reference { display:inline-block; margin-top:4px; }
   .filters .k { font-size:11px; color:var(--dim); }
   #model-count { margin:0 0 10px; }
 
@@ -275,8 +281,10 @@
 
   <section aria-labelledby="h-models">
     <div class="head"><h2 id="h-models">Models</h2><span class="note">Nine tiles = the nine parts; a lit tile is a part the model changed. Pick a tile for details.</span></div>
+    <div class="filters cardf" id="card-filters" aria-label="Filter models by date and design"></div>
     <div class="filters" id="model-filters" role="group" aria-label="Show models by layer kind"></div>
     <p class="note" id="model-count" hidden></p>
+    <p class="note" id="card-empty" hidden>No models match these filters. Turn one off, or pick All.</p>
     <div class="cards" id="cards"></div>
   </section>
 

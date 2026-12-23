@@ -30,7 +30,7 @@
 //   - An opened link with a mechanism (such as an old #mech=gqa) scrolls once, on load, to the first shown of
 //     its lineage entry, its timeline entry and its index row.
 
-let view, toggle, parseHash, toHash, checkData, sortIndex, sceneRefs, timeline, partMechs, countText, UNCATALOGED, modelTile, timelineDetail, layerFilters, layerMatch, filterNote, filterSelection, matchMechanism;
+let view, toggle, parseHash, toHash, checkData, sortIndex, sceneRefs, timeline, partMechs, countText, UNCATALOGED, modelTile, timelineDetail, layerFilters, layerMatch, filterNote, filterSelection, matchMechanism, cardFilters, filterCards, normalizeCards, parseCards;
 let PARTS, SERIES, STRIP, MODELS;
 let loadManifest;
 
@@ -74,7 +74,7 @@ const refs = {
 const single = (s) => (s.mech && s.model ? toggle(s, 'model', s.model) : s);
 
 function writeHash() {
-  history.replaceState(null, '', toHash(state) || location.pathname + location.search);
+  history.replaceState(null, '', toHash({ ...state, cards: cardSel }) || location.pathname + location.search);
 }
 
 function render() {
@@ -111,6 +111,8 @@ function clearSelection() {
 
 function fromHash() {
   state = single(parseHash(location.hash));
+  cardSel = parseCards(location.hash);
+  applyCardVisibility();
   writeHash();
   render();
 }
@@ -151,20 +153,65 @@ function buildFilters() {
 function setLayerKind(code) {
   layerKind = code;
   for (const b of document.querySelectorAll('#model-filters button')) b.setAttribute('aria-pressed', String(b.dataset.kind === code));
+  applyCardVisibility();
+}
+
+// The card filters (owner, 2026-12-22): When and Design buttons derived from the cards. State in the hash as
+// cards=<ids>. A card shows when the layer kind filter and the card filters both keep it; the reference card is
+// kept by the card filters, never hidden by them. Filtering never moves the page.
+let cardSel = [];
+let cardButtons = [];
+function buildCardFilters() {
+  const host = document.getElementById('card-filters');
+  cardButtons = cardFilters(MODELS);
+  const groups = [['when', 'When'], ['design', 'Design']];
+  const all = el('button', { type: 'button', 'data-card-filter': '', 'aria-pressed': 'true', 'aria-label': `All models: ${MODELS.length}`, click: (ev) => setCardSel([], ev.currentTarget) },
+    'All', el('span', { class: 'k mono', text: String(MODELS.length) }));
+  const kids = [el('div', { class: 'fgroup' }, all)];
+  for (const [g, label] of groups) {
+    kids.push(el('div', { class: 'fgroup', role: 'group', 'aria-label': label }, el('span', { class: 'flabel mono', text: label }),
+      cardButtons.filter((b) => b.group === g).map((b) => el('button', { type: 'button', 'data-card-filter': b.id, 'aria-pressed': 'false',
+        'aria-label': `${b.label}: ${b.count} model${b.count === 1 ? '' : 's'}`, disabled: b.count === 0 ? '' : null,
+        click: (ev) => setCardSel(cardSel.includes(b.id) ? cardSel.filter((x) => x !== b.id) : [...cardSel, b.id], ev.currentTarget) },
+      b.label, el('span', { class: 'k mono', text: String(b.count) })))));
+  }
+  host.replaceChildren(...kids);
+}
+function setCardSel(ids, anchor = null) {
+  const top0 = anchor ? anchor.getBoundingClientRect().top : null;
+  cardSel = normalizeCards(ids, cardButtons);
+  applyCardVisibility();
+  writeHash();
+  if (top0 === null) return;
+  const dy = anchor.getBoundingClientRect().top - top0;
+  if (Math.abs(dy) >= 1) scrollBy(0, dy);
+}
+function applyCardVisibility() {
+  for (const b of document.querySelectorAll('#card-filters button')) {
+    const id = b.dataset.cardFilter;
+    b.setAttribute('aria-pressed', String(id === '' ? cardSel.length === 0 : cardSel.includes(id)));
+  }
+  const keep = new Set(filterCards(MODELS, cardSel));
   let shown = 0;
   for (const { a, model } of refs.cards) {
-    a.hidden = !layerMatch(model, code, STRIP);
+    a.hidden = !layerMatch(model, layerKind, STRIP) || !keep.has(model);
     if (!a.hidden) shown += 1;
   }
+  const active = layerKind !== '' || cardSel.length > 0;
   const note = document.getElementById('model-count');
-  note.textContent = code ? filterNote(shown, refs.cards.length) || '' : '';
-  note.hidden = !code;
-  // a selected model whose card is now hidden is cleared, so the bar never names a hidden card; the filter stays
-  const next = filterSelection(state, code);
-  if (state && next.model !== state.model) {
-    state = next;
-    writeHash();
-    render();
+  note.textContent = active ? filterNote(shown, refs.cards.length) || '' : '';
+  note.hidden = !active;
+  const reference = refs.cards.filter(({ model }) => model.reference === true);
+  const empty = document.getElementById('card-empty');
+  empty.hidden = !(active && shown - reference.filter(({ a }) => !a.hidden).length === 0);
+  // a selected model whose card is now hidden is cleared, so the bar never names a hidden card; the filters stay
+  if (state && state.model) {
+    const i = view(state).models.findIndex((m) => m.on);
+    if (i >= 0 && refs.cards[i].a.hidden) {
+      state = toggle(state, 'model', state.model);
+      writeHash();
+      render();
+    }
   }
 }
 
@@ -355,7 +402,7 @@ function buildCards(v) {
       el('p', { class: 'reading', 'aria-hidden': 'true', text: p.text })] : [];
     const a = el('article', {},
       el('div', { class: 'top' },
-        el('div', {}, el('h3', {}, btn), el('div', { class: 'meta', text: m.meta })),
+        el('div', {}, el('h3', {}, btn), el('div', { class: 'meta', text: m.meta }), m.reference ? el('span', { class: 'chip2 reference', text: 'reference: the 2017 design' }) : null),
         el('span', { class: 'role mono', text: m.role, style: { color: m.roleColor, borderColor: m.roleColor } })),
       el('div', { class: 'mini', role: 'group', 'aria-label': `Parts: ${litNames.length ? `changes ${litNames.join(', ')}` : 'changes none of the nine parts'}` },
         tiles, el('span', { class: 'count mono', text: `${litNames.length} of ${m.parts.length} parts changed` })),
@@ -716,7 +763,7 @@ function showProblems(problems) {
 }
 
 async function load() {
-  ({ view, toggle, parseHash, toHash, checkData, sortIndex, sceneRefs, timeline, partMechs, countText, UNCATALOGED, modelTile, timelineDetail, layerFilters, layerMatch, filterNote, filterSelection, matchMechanism } = await import('./field-guide.js'));
+  ({ view, toggle, parseHash, toHash, checkData, sortIndex, sceneRefs, timeline, partMechs, countText, UNCATALOGED, modelTile, timelineDetail, layerFilters, layerMatch, filterNote, filterSelection, matchMechanism, cardFilters, filterCards, normalizeCards, parseCards } = await import('./field-guide.js'));
   ({ PARTS, SERIES, STRIP, MODELS } = await import('./field-guide-data.js'));
   ({ loadManifest } = await import('./browser.js'));
 }
@@ -725,13 +772,16 @@ function start() {
   const problems = checkData();
   if (problems.length) return showProblems(problems);
   state = single(parseHash(location.hash));
+  cardSel = parseCards(location.hash);
   const first = view(state);
   buildHeader(first);
   buildChips(first);
   buildLineages(first);
   buildCards(first);
   buildFilters();
+  buildCardFilters();
   buildIndex(first);
+  applyCardVisibility();
   writeHash();
   apply(first);
   addEventListener('hashchange', fromHash);

@@ -39,7 +39,7 @@ const has = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
 const slug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const MODEL_SLUGS = new Set(MODELS.map((m) => slug(m.name)));
 
-const HASH_KEYS = ['part', 'mech', 'model', 'tag', 'by'];
+const HASH_KEYS = ['part', 'mech', 'model', 'tag', 'by', 'cards'];
 const HASH_LIMIT = 300;
 
 // a mechanism's primary part: through its family, or directly for the baseline mechanisms
@@ -96,12 +96,14 @@ export function designPart(hash) {
 
 export function toHash(state) {
   const s = normalizeState(state);
+  const cards = normalizeCards(state && state.cards);
   const parts = [];
   if (s.part) parts.push(`part=${s.part}`);
   if (s.mech) parts.push(`mech=${s.mech}`);
   if (s.model) parts.push(`model=${s.model}`);
   if (s.tag) parts.push(`tag=${s.tag}`);
   if (s.by !== 'part') parts.push(`by=${s.by}`);
+  if (cards.length) parts.push(`cards=${cards.join(',')}`);
   return parts.length ? `#${parts.join('&')}` : '';
 }
 
@@ -137,7 +139,7 @@ export function toggle(state, kind, id) {
 // field-guide.html; only registry ids survive. null when the hash names no field guide key.
 export function forwardTarget(hash) {
   if (Object.keys(hashPairs(hash)).length === 0) return null;
-  return './field-guide.html' + toHash(parseHash(hash));
+  return './field-guide.html' + toHash({ ...parseHash(hash), cards: parseCards(hash) });
 }
 
 // a card's `lacks` lists the universal mechanisms it does not have (the 2017 card lacks kvcache); absent means none.
@@ -561,6 +563,95 @@ export function filterSelection(state, code, models = registries.MODELS, kinds =
   if (!s.model) return s;
   const m = Array.isArray(models) ? models.find((x) => isObject(x) && slug(x.name) === s.model) : null;
   return m && layerMatch(m, code, kinds) ? s : normalizeState({ ...s, model: null });
+}
+// ---- model card filters (owner, 2026-12-22) ----
+// Two groups of toggle buttons, all derived from the cards, never from a list of names. When: one button per year
+// found in the meta lines, plus 'recent' (dated within 2 months of the newest dated card). Design: dense, moe,
+// running, windowed, sparse, looped, lowbit. OR inside a group, AND across groups; the reference card always stays.
+// cardDate(card): { year, month } from the meta line ('Apr 2025 ...'; month is null for a year alone), or null.
+const CARD_MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+export function cardDate(card) {
+  const meta = isObject(card) && typeof card.meta === 'string' ? card.meta : '';
+  const ym = /\b(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? )?(20\d\d|19\d\d)\b/i.exec(meta);
+  if (!ym) return null;
+  return { year: Number(ym[2]), month: ym[1] ? CARD_MONTHS.indexOf(ym[1].toLowerCase()) : null };
+}
+const monthIndex = (d) => (d && d.month !== null ? d.year * 12 + d.month : null);
+// newestDate(cards): the latest month found in any card's meta line, as a month count; null when no card has one.
+export function newestDate(cards) {
+  const all = (Array.isArray(cards) ? cards : []).map((c) => monthIndex(cardDate(c))).filter((n) => n !== null);
+  return all.length ? Math.max(...all) : null;
+}
+export const RECENT_MONTHS = 2; // 'Last 2 months': a card is recent when its month is 0 to 2 months before the newest card's
+// Low-bit rule: the card uses a mechanism whose family is low-bit-weights, low-bit-training, ternary-weights or
+// rounding-after-training (the 4-bit and ternary families of Precision).
+const LOW_BIT_FAMILIES = ['low-bit-weights', 'low-bit-training', 'ternary-weights', 'rounding-after-training'];
+export const DESIGN_FILTERS = Object.freeze([
+  ['dense', 'Dense'], ['moe', 'MoE'], ['running', 'Running state'], ['windowed', 'Windowed attention'],
+  ['sparse', 'Sparse attention'], ['looped', 'Looped'], ['lowbit', 'Low-bit'],
+]);
+export const RECENT_ID = 'recent';
+// cardFacets(card, newest, mechanisms): the filter ids the card matches, years and recent first. Junk gives [].
+export function cardFacets(card, newest = null, mechanisms = registries.MECHANISMS) {
+  if (!isObject(card)) return [];
+  const out = [];
+  const date = cardDate(card);
+  if (date) out.push(String(date.year));
+  const idx = monthIndex(date);
+  if (idx !== null && Number.isInteger(newest) && newest - idx >= 0 && newest - idx <= RECENT_MONTHS) out.push(RECENT_ID);
+  const uses = Array.isArray(card.uses) ? card.uses.filter((u) => typeof u === 'string') : [];
+  const strip = typeof card.strip === 'string' ? card.strip : '';
+  const moe = uses.includes('moe') || /\bMoE\b/.test(typeof card.meta === 'string' ? card.meta : '');
+  const famOf = (u) => (isObject(mechanisms) && has(mechanisms, u) && isObject(mechanisms[u]) ? mechanisms[u].family : null);
+  if (!moe) out.push('dense');
+  if (moe) out.push('moe');
+  if (/[LP]/.test(strip)) out.push('running');
+  if (strip.includes('W')) out.push('windowed');
+  if (strip.includes('S')) out.push('sparse');
+  if ((isObject(card.loop)) || uses.includes('loop')) out.push('looped');
+  if (uses.some((u) => LOW_BIT_FAMILIES.includes(famOf(u)))) out.push('lowbit');
+  return out;
+}
+const isRef = (c) => isObject(c) && c.reference === true;
+// cardFilters(cards): the buttons: { id, group: 'when' | 'design', label, count }. Years oldest first, then recent;
+// the count is over the cards other than the reference. A year found only on the reference card gets no button.
+export function cardFilters(cards, mechanisms = registries.MECHANISMS) {
+  const list = (Array.isArray(cards) ? cards : []).filter(isObject);
+  const newest = newestDate(list);
+  const rest = list.filter((c) => !isRef(c));
+  const held = rest.map((c) => cardFacets(c, newest, mechanisms));
+  const count = (id) => held.filter((h) => h.includes(id)).length;
+  const years = [...new Set(held.flatMap((h) => h.filter((id) => /^\d{4}$/.test(id))))].sort();
+  const button = (group, id, label) => ({ id, group, label, count: count(id) });
+  return [...years.map((y) => button('when', y, y)), button('when', RECENT_ID, `Last ${RECENT_MONTHS} months`),
+    ...DESIGN_FILTERS.map(([id, label]) => button('design', id, label))];
+}
+// normalizeCards(ids, buttons): the ids that name a button with at least one card, once each, in button order.
+// Anything that is not a list, and any unknown id, is dropped.
+export function normalizeCards(ids, buttons = cardFilters(MODELS)) {
+  if (!Array.isArray(ids)) return [];
+  const want = new Set(ids.filter((x) => typeof x === 'string'));
+  return buttons.filter((b) => b.count > 0 && want.has(b.id)).map((b) => b.id);
+}
+// parseCards(hash): the 'cards=a,b' value of a hash, normalized against the registry cards.
+export function parseCards(hash) {
+  const raw = hashPairs(hash).cards;
+  return normalizeCards(typeof raw === 'string' ? raw.split(',') : []);
+}
+// filterCards(cards, selection, mechanisms): the cards that stay. No selection keeps every card; the reference card
+// always stays. Inside a group the choices are OR, across the two groups AND; a card with no date matches no When button.
+export function filterCards(cards, selection, mechanisms = registries.MECHANISMS) {
+  const list = (Array.isArray(cards) ? cards : []).filter(isObject);
+  const sel = Array.isArray(selection) ? selection.filter((x) => typeof x === 'string') : [];
+  const designIds = DESIGN_FILTERS.map(([id]) => id);
+  const design = sel.filter((id) => designIds.includes(id));
+  const when = sel.filter((id) => id === RECENT_ID || /^\d{4}$/.test(id));
+  const newest = newestDate(list);
+  return list.filter((c) => {
+    if (isRef(c)) return true;
+    const f = cardFacets(c, newest, mechanisms);
+    return (!when.length || when.some((id) => f.includes(id))) && (!design.length || design.some((id) => f.includes(id)));
+  });
 }
 export function filterNote(shown, total) {
   const ok = (n) => Number.isInteger(n) && n >= 0;
