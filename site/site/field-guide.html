@@ -231,6 +231,7 @@
     dl > div .tag { grid-column:2; justify-self:start; }
     .chips button { padding:4px 10px; font-size:12px; }
   }
+  body:not([data-state="loading"]) #loading { display: none; }
 </style>
 <script type="module" src="./field-guide-page.js"></script>
 </head>
@@ -252,7 +253,10 @@
     </div>
   </header>
 
-  <div class="problems" id="problems" role="alert" hidden><h2>The guide's data failed its check, so the guide is not drawn</h2><ul id="problem-list"></ul></div>
+  <p id="loading" class="note">Loading the field guide…</p>
+  <noscript><p class="note">This page draws the field guide with JavaScript. Turn JavaScript on to see the parts, mechanisms and model cards.</p></noscript>
+
+  <div class="problems" id="problems" role="alert" hidden><h2 id="problems-title"></h2><ul id="problem-list"></ul></div>
 
   <div class="bar" id="bar" aria-live="polite"></div>
 
@@ -278,7 +282,7 @@
 
   <section aria-labelledby="h-index">
     <div class="head"><h2 id="h-index">Every mechanism</h2><span class="note">With a part picked, only the entries that change it.</span></div>
-    <p id="scenes-note" class="note" hidden>Scene links are unavailable: the scene list did not load.</p>
+    <p id="scenes-note" class="note" hidden></p>
     <div class="search-row">
       <input id="index-search" type="search" placeholder="Filter mechanisms by name, change, model or fact id" aria-label="Filter mechanisms">
       <button type="button" id="index-search-clear" hidden>Clear filter</button>

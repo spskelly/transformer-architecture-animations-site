@@ -222,6 +222,7 @@ document.addEventListener('keydown', (e) => {
 
 function showProblems(problems) {
   document.getElementById('problem-list').replaceChildren(...problems.map((p) => el('li', { text: p })));
+  document.getElementById('problems-title').textContent = 'The data failed its check, so the drawings are not shown';
   document.getElementById('problems').hidden = false;
   document.getElementById('layout').hidden = true;
   for (const id of ['grid', 'figure', 'parts', 'panel', 'grid-caption', 'figure-caption']) document.getElementById(id).replaceChildren();

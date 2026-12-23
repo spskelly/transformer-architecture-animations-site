@@ -21,6 +21,7 @@ const ICON_PAUSE = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden=
 
 function showError(msg) {
   const box = $('scene-error');
+  box.querySelector('h1').textContent = 'Scene could not be loaded';
   box.querySelector('pre').textContent = msg;
   box.hidden = false;
   document.body.dataset.state = 'error';

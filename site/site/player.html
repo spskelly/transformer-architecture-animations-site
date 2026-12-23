@@ -33,14 +33,15 @@
 </head>
 <body data-state="loading">
 <div id="stage"></div>
-<div id="webgl-error" class="page-error" role="alert" hidden><h1>WebGL unavailable</h1><p></p></div>
-<div id="scene-error" class="page-error" role="alert" hidden><h1>Scene could not be shown</h1><pre></pre></div>
+<div id="webgl-error" class="page-error" role="alert" hidden><h1></h1><p></p></div>
+<div id="scene-error" class="page-error" role="alert" hidden><h1></h1><pre></pre></div>
 <script type="module">
 import { mountScene } from '../core/runner.js';
 import { mountPlayer, parsePlayerParams, loadScene, loadSceneData } from '../core/player.js';
 
 const showError = (id, message) => {
   const box = document.getElementById(id);
+  box.querySelector('h1').textContent = id === 'webgl-error' ? 'WebGL unavailable' : 'Scene could not be shown';
   box.querySelector('p, pre').textContent = message;
   box.hidden = false;
   document.body.dataset.state = 'error';

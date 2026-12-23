@@ -199,7 +199,11 @@ async function fillScenes() {
   } catch {
     document.body.dataset.scenes = 'failed';
   }
-  if (document.body.dataset.scenes === 'failed') document.getElementById('scenes-note').hidden = false;
+  if (document.body.dataset.scenes === 'failed') {
+    const note = document.getElementById('scenes-note');
+    note.textContent = 'Scene links are unavailable: the scene list did not load.';
+    note.hidden = false;
+  }
   sceneList = scenes;
   for (const { n, scene } of sceneHosts) n.replaceChildren(...sceneLinks(scene, scenes));
   sceneHosts.length = 0;
@@ -703,6 +707,7 @@ document.addEventListener('keydown', (e) => {
 function showProblems(problems) {
   const list = document.getElementById('problem-list');
   list.replaceChildren(...problems.map((p) => el('li', { text: p })));
+  document.getElementById('problems-title').textContent = 'The guide’s data failed its check, so the guide is not drawn';
   document.getElementById('problems').hidden = false;
   document.getElementById('bar').hidden = true;
   for (const s of document.querySelectorAll('section')) s.hidden = true;

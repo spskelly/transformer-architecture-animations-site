@@ -79,7 +79,9 @@ async function seriesSection() {
     result = { ok: false, cards: [] };
   }
   document.getElementById('series').replaceChildren(...result.cards.map(card));
-  document.getElementById('series-note').hidden = result.ok;
+  const seriesNote = document.getElementById('series-note');
+  seriesNote.textContent = result.ok ? '' : 'The scene list did not load, so the series cannot be shown.';
+  seriesNote.hidden = result.ok;
   document.body.dataset.series = result.ok ? 'ready' : 'failed';
   // the cards did not exist when the browser looked for the #series-<n> target: scroll to it now. The hash
   // only picks among the anchors just drawn (seriesAnchor, site/home.js), never used as a selector.
