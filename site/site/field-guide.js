@@ -486,6 +486,28 @@ export function layerFacts(card, kinds = registries.STRIP) {
   return out;
 }
 
+// groupRuns(runs): walks the runs left to right; where a group of 2 or more runs repeats at least MIN_REPEATS times
+// in a row, it becomes one { runs, times } entry (the longest stretch wins, the shorter group on a tie); every
+// other run is { runs: [run], times: 1 }. Runs match on kind and length.
+const LONG_RUNS = 8;
+const MIN_REPEATS = 3;
+function groupRuns(runs) {
+  const same = (a, b) => a.code === b.code && a.n === b.n;
+  const out = [];
+  let i = 0;
+  while (i < runs.length) {
+    let best = null;
+    for (let u = 2; i + u * MIN_REPEATS <= runs.length; u += 1) {
+      let k = 1;
+      while (i + (k + 1) * u <= runs.length && runs.slice(i + k * u, i + (k + 1) * u).every((r, j) => same(r, runs[i + j]))) k += 1;
+      if (k >= MIN_REPEATS && (!best || u * k > best.u * best.k)) best = { u, k };
+    }
+    if (best) { out.push({ runs: runs.slice(i, i + best.u), times: best.k }); i += best.u * best.k; }
+    else { out.push({ runs: [runs[i]], times: 1 }); i += 1; }
+  }
+  return out;
+}
+
 export function stripReading(strip, note, kinds = registries.STRIP, card = null) {
   if (typeof strip !== 'string' || strip === '' || !isObject(kinds)) return null;
   const codes = [...strip];
@@ -503,6 +525,17 @@ export function stripReading(strip, note, kinds = registries.STRIP, card = null)
   let text = runs.length === 1 ? `every layer is ${nameOf(runs[0].code)}${seen(runs[0])}`
     : runs.map((r) => `${r.n} ${nameOf(r.code)} layer${r.n === 1 ? '' : 's'}${seen(r)}`).join(', then ');
   let left = typeof note === 'string' && note.trim() !== '' ? note.trim() : null;
+  // a long pattern with no note says each repeating group once, then the totals (owner feedback 2026-12-22: the
+  // INTELLECT-4 and LFM3 cards read run by run, over 800 characters)
+  if (left === null && runs.length >= LONG_RUNS) {
+    const said = (r) => `${r.n} ${nameOf(r.code)} layer${r.n === 1 ? '' : 's'}${seen(r)}`;
+    const groups = groupRuns(runs);
+    if (groups.some((g) => g.times > 1)) {
+      text = groups.map((g) => (g.times > 1 ? `${g.times} times (${g.runs.map(said).join(', then ')})` : said(g.runs[0]))).join(', then ');
+      const kinds = [...new Set(codes)].map((c) => `${codes.filter((x) => x === c).length} ${nameOf(c)}`);
+      text += `; ${kinds.slice(0, -1).join(', ')} and ${kinds.at(-1)} layers in all`;
+    }
+  }
   const kindsInOrder = [...new Set(codes)];
   const rep = left && REPEAT.exec(left);
   const tot = left && TOTALS.exec(left);

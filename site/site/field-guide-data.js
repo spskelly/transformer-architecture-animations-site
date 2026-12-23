@@ -592,6 +592,9 @@ export const MECHANISMS = freezeDeep({
     cuts: 'pretrains on a mixture of denoising tasks (rebuilding corrupted text) with mode switching: fine-tuning is associated with specific pre-training schemes, and pre-training feeds an extra paradigm token',
     note: 'The paper releases UL2 20B checkpoints; google/ul2 ships as a 32-encoder / 32-decoder T5-style model.',
     tag: 'paper', facts: 'H1.4.5, H1.4.7, H1.1.2', dateFacts: 'H1.4.5', model: { name: 'google/ul2', facts: 'H1.1.2' }, example: 'google/ul2' }),
+  'block-causal-mask': mech({ name: 'Block-causal mask (block diffusion)', family: 'one-stack-masks', when: '2025-03', paper: { arxiv: '2503.09573' }, state: 'shipped',
+    cuts: 'one stack with a block-causal attention mask: tokens in a block attend to every earlier block and to the whole of their own block, so a block can be filled in at once while earlier blocks stay cached',
+    tag: 'paper', facts: 'H1.4.8, H1.4.9', dateFacts: 'H1.4.9', model: { name: 'ZAYA1.5-8B-Diffusion', facts: 'V5.33.4' }, example: 'ZAYA1.5-8B-Diffusion' }),
   // H1 a causal encoder feeds the decoder. The DeepSeek report says it adopts the design, so no paper link.
   'causal-encoder-decoder': mech({ name: 'Causal encoder-decoder (DeepSeek-V4.1-Flash)', family: 'encoder-feeds-decoder', part2: 'memory', when: '2026-09', state: 'shipped',
     cuts: 'a causal encoder (each position sees only earlier ones) of 20 layers and a decoder of 20 layers, and the decoder’s global keys and values (those read by attention over the whole context) are projected from the final encoder hidden states; dated from the DeepSeek-V4.1-Flash report, which adopts it',
@@ -1471,10 +1474,10 @@ export const MODELS = freezeDeep([
       r('Precision', 'BF16 checkpoint', 'doc'),
       r('Cache', '24 KB per token at bf16 from the 12 gated-attention layers, 2.46 GB at 100k; KDA layers keep a fixed-size state', 'derived')] },
   // beam: added 2026-12-22 (card research batch)
-  { name: 'Beam 1.0', meta: 'report Nov 2026 · 501B MoE, 23B active · 52 layers', role: 'sliding + global MoE', roleColor: u, facts: 'V5.2.1-V5.2.5', dateFacts: 'V5.2.1',
+  { name: 'Beam 1.0', meta: 'report Nov 2026 · 501B MoE, 23B active · 52 layers', role: 'sliding + global MoE', roleColor: u, facts: 'V5.2.1-V5.2.6', dateFacts: 'V5.2.1',
     strip: 'WWWWWA', stripNote: '43 + 9', layers: 52, window: 512,
-    uses: ['gqa', 'gatedattn', 'window', 'moe', 'logit-softcap', 'rope', 'rmsnorm', 'bf16', 'decoder-only'],
-    rows: [r('Attention', 'gated GQA: 48 query heads, 8 KV heads of 128; 43 sliding-window layers (512), 9 full', 'config'), r('Feed-fwd', '3 dense layers, then 49 MoE: 256 experts, 8 per token, width 2,560', 'config'), r('Position', 'RoPE base 10,000 listed for sliding layers only; null for full-attention layers', 'config'), r('Output', 'logits soft-capped at 30; untied head', 'config'), r('Precision', 'BF16 reference; FP8 and NVFP4 numerics also released', 'doc'), r('Cache', '36 KB per token at bf16 from 9 full layers, 3.69 GB at 100k; 43 sliding layers keep at most 512 tokens (90.2 MB)', 'derived')] },
+    uses: ['gqa', 'gatedattn', 'window', 'moe', 'logit-softcap', 'rope', 'rmsnorm', 'bf16', 'decoder-only', 'dflash'],
+    rows: [r('Attention', 'gated GQA: 48 query heads, 8 KV heads of 128; 43 sliding-window layers (512), 9 full', 'config'), r('Feed-fwd', '3 dense layers, then 49 MoE: 256 experts, 8 per token, width 2,560', 'config'), r('Position', 'RoPE base 10,000 listed for sliding layers only; null for full-attention layers', 'config'), r('Output', 'logits soft-capped at 30; untied head', 'config'), r('Precision', 'BF16 reference; FP8 and NVFP4 numerics also released', 'doc'), r('Drafter', 'served with a separate 1.93B-parameter speculative decoding drafter, DFlash 2', 'doc'), r('Cache', '36 KB per token at bf16 from 9 full layers, 3.69 GB at 100k; 43 sliding layers keep at most 512 tokens (90.2 MB)', 'derived')] },
   // domyn-edge: added 2026-12-22 (card research batch)
   { name: 'Domyn-Edge-Base', meta: 'Oct 2026 · 4B dense · 36 layers', role: 'windowed + NoPE', roleColor: a, facts: 'V5.24.1-V5.24.4', dateFacts: 'V5.24.1',
     strip: 'WWWA', stripNote: '24 + 12', layers: 36, window: 1024,
@@ -1817,7 +1820,7 @@ export const MODELS = freezeDeep([
   // zaya1-5: added 2026-12-22 (card research batch)
   { name: 'ZAYA1.5-8B-Diffusion', meta: 'repo created Dec 2026 · diffusion LM, 8.8B MoE, 1.3B active · 40 layers', role: 'diffusion LM', roleColor: u, facts: 'V5.33.1-V5.33.7', dateFacts: 'V5.33.1',
     strip: 'AAAA', stripNote: 'all CCA attention', layers: 40,
-    uses: ['decoder-only', 'cca', 'moe', 'rope', 'partial-rotary', 'tied'],
+    uses: ['block-causal-mask', 'block-diffusion', 'cca', 'moe', 'rope', 'partial-rotary', 'tied'],
     rows: [r('Shape', 'a diffusion language model: it does not generate left to right one token at a time; it drafts a block by one-step masked diffusion and verifies it causally in the same pass (7 drafts per pass)', 'doc'),
       r('Attention', 'compressed convolutional attention in all 40 layers; 8 query / 2 KV heads of 128', 'doc'),
       r('Feed-fwd', '16 experts per layer, 1 selected per token', 'config'),
