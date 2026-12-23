@@ -1,9 +1,9 @@
 {
   "schema": "transformer-animations-publication-v1",
-  "at_utc": "2026-12-23T00:48:16.709Z",
+  "at_utc": "2026-12-23T01:32:20.682Z",
   "scene_count": 51,
   "payload_file_count": 353,
-  "payload_bytes": 25318086,
+  "payload_bytes": 25319197,
   "files": [
     {
       "path": ".nojekyll",
@@ -1542,8 +1542,8 @@
     },
     {
       "path": "site/field-guide-data.js",
-      "bytes": 203640,
-      "sha256": "43d14ef785dad95963e0d3928205a5dbe2f51e6633600c93e45a8e2a29960f9f"
+      "bytes": 204751,
+      "sha256": "133042552b72cd93d3580de60c5c305432c75937b7c80fc758f2c90513103631"
     },
     {
       "path": "site/field-guide-drawing.js",
